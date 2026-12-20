@@ -88,7 +88,7 @@ const HIGHLIGHTS: { icon: LucideIcon; color: string; title: string; text: string
 function Logo({ light = false }: { light?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
-      {/* Ikon yang sama dengan aplikasi desktop dan Android. Alas putih di footer supaya dompet gelapnya tetap terlihat. */}
+      {/* Ikon yang sama dengan aplikasi desktop dan Android. Alas putih di footer supaya kotak navy-nya tetap terlihat di latar gelap. */}
       <Image src={appIcon} alt="" className={`size-10 shrink-0 ${light ? "rounded-[13px] bg-white p-1" : ""}`} />
       <b className={`text-lg font-extrabold tracking-tight whitespace-nowrap ${light ? "text-white" : ""}`}>{SITE_NAME}</b>
     </span>
