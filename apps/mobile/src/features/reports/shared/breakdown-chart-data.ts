@@ -1,11 +1,11 @@
 // Palet sama dengan desktop (cashflow-column.tsx).
 export const BREAKDOWN_COLORS = [
-  "#ef4444",
+  "#FF7A59",
   "#f97316",
   "#eab308",
   "#facc15",
   "#84cc16",
-  "#22c55e",
+  "#22B88F",
   "#38bdf8",
 ];
 

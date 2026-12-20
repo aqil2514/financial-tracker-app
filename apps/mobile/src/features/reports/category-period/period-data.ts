@@ -1,7 +1,7 @@
 import type { TransactionListItem } from "@/features/transactions/types";
 import type { BreakdownChartRow } from "../shared/breakdown-chart-data";
 
-export const PERIOD_COLORS = { income: "#22c55e", expense: "#ef4444" } as const;
+export const PERIOD_COLORS = { income: "#22B88F", expense: "#FF7A59" } as const;
 
 export interface PeriodSummary {
   income: number;

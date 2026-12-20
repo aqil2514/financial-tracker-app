@@ -35,7 +35,7 @@ export function ForexStats({ accountId, balance }: { accountId: string; balance:
   const value = unit * rate;
   const pl = value - balance;
   const plPercent = balance !== 0 ? (pl / balance) * 100 : 0;
-  const plColor = pl >= 0 ? "text-green-600" : "text-red-600";
+  const plColor = pl >= 0 ? "text-income" : "text-expense";
 
   // updated_at dari SQLite datetime('now') bernilai UTC, "Z" wajib supaya selisih ke sekarang benar.
   const updatedAgo = formatDistanceToNow(new Date(`${forexAccount.updated_at.replace(" ", "T")}Z`), {

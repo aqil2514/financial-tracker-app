@@ -17,14 +17,14 @@ export function ForexDetailStats({
   const { pl, percent, toneClass } = computePl(account.currentValue, account.balance);
 
   return (
-    <View className="rounded-lg border border-neutral-200 bg-white px-4 py-2">
+    <View className="rounded-3xl border border-neutral-100 bg-white px-4 py-2">
       <View className="flex-row flex-wrap">
         <StatItem label="Dipegang" value={`${formatUnit(account.remainingUnit)} ${account.currency}`} />
         <View className="w-1/2 gap-0.5 py-2 pr-2">
           <View className="flex-row items-center gap-1">
             <Text className="text-xs text-neutral-500">Kurs Terkini</Text>
             <Pressable onPress={onPressUpdateRate} hitSlop={8}>
-              <Ionicons name="create-outline" size={14} color="#737373" />
+              <Ionicons name="create-outline" size={14} color="#77758F" />
             </Pressable>
           </View>
           <Text className="font-medium text-neutral-900">{formatCurrencyPrecise(account.currentRate)}</Text>

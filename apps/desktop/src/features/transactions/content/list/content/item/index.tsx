@@ -6,7 +6,7 @@ import { ItemInfo } from "./info";
 
 export const TransactionListItem = ({ tx }: { tx: TransactionListRow }) => {
   return (
-    <div className="flex items-center justify-between rounded-lg border p-4">
+    <div className="bg-muted/50 hover:bg-muted flex items-center justify-between gap-3 rounded-2xl p-3.5 transition-colors">
       <ItemInfo tx={tx} />
       <ItemActions tx={tx} />
     </div>

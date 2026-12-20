@@ -16,13 +16,13 @@ export function PendingAttachmentThumbnail({
 
   return (
     <>
-      <View className="size-20 overflow-hidden rounded-lg border border-neutral-200">
+      <View className="size-20 overflow-hidden rounded-3xl border border-neutral-100 bg-white">
         {attachment.isPdf ? (
           <Pressable
             className="size-full items-center justify-center gap-1"
             onPress={() => new File(attachment.input.uri).preview()}
           >
-            <Ionicons name="document-text-outline" size={24} color="#737373" />
+            <Ionicons name="document-text-outline" size={24} color="#77758F" />
             <Text className="text-[10px] text-neutral-500">PDF</Text>
           </Pressable>
         ) : (

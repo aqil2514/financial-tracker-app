@@ -9,15 +9,15 @@ export function ForexAccountCard({ account, onPress }: { account: ForexAccountSu
   const { pl, percent, toneClass } = computePl(account.currentValue, account.balance);
 
   return (
-    <Pressable className="gap-3 rounded-lg border border-neutral-200 bg-white p-4" onPress={onPress}>
+    <Pressable className="gap-3 rounded-3xl border border-neutral-100 bg-white p-4" onPress={onPress}>
       <View className="flex-row items-center justify-between gap-2">
         <View className="flex-1 flex-row items-center gap-2">
-          <Ionicons name="cash-outline" size={18} color="#171717" />
+          <Ionicons name="cash-outline" size={18} color="#24223F" />
           <Text className="flex-1 font-semibold text-neutral-900" numberOfLines={1}>
             {account.name}
           </Text>
         </View>
-        <Ionicons name="chevron-forward" size={16} color="#737373" />
+        <Ionicons name="chevron-forward" size={16} color="#77758F" />
       </View>
 
       <View className="flex-row flex-wrap gap-1">

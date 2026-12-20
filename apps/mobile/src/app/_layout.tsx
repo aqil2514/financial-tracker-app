@@ -15,7 +15,16 @@ export default function RootLayout() {
         <AppDatabaseProvider>
           <CloudSyncProvider>
             <BottomSheetModalProvider>
-              <Stack>
+              {/* Warna header tema Kantong Warna untuk semua layar tumpuk. */}
+              <Stack
+                screenOptions={{
+                  headerStyle: { backgroundColor: "#F2F1F8" },
+                  headerTintColor: "#24223F",
+                  headerTitleStyle: { fontWeight: "800" },
+                  headerShadowVisible: false,
+                  contentStyle: { backgroundColor: "#F2F1F8" },
+                }}
+              >
                 <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
               </Stack>
             </BottomSheetModalProvider>

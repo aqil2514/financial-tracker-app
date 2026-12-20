@@ -102,7 +102,7 @@ export const ContactPickerSheet = forwardRef<ContactPickerSheetRef, ContactPicke
               disabled={isCreating}
               onPress={handleCreate}
             >
-              <Ionicons name="add-circle-outline" size={20} color="#171717" />
+              <Ionicons name="add-circle-outline" size={20} color="#24223F" />
               <Text className="text-neutral-900">
                 {isCreating ? "Menyimpan..." : `Buat kontak baru: "${search.trim()}"`}
               </Text>

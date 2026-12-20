@@ -63,7 +63,7 @@ function DebtSection({
   payTooltip: string;
   onPay: (() => void) | undefined;
 }) {
-  const toneClass = tone === "receivable" ? "text-green-600" : "text-red-600";
+  const toneClass = tone === "receivable" ? "text-income" : "text-expense";
 
   if (!hasData) {
     return (

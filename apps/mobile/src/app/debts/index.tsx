@@ -10,7 +10,7 @@ export default function DebtsSummaryPage() {
   return (
     <>
       <Stack.Screen options={{ title: "Ringkasan Kontak" }} />
-      <View className="flex-1 bg-white">
+      <View className="flex-1 bg-neutral-50">
         <ContactSummaryList
           summary={summary}
           isLoading={isLoading}

@@ -34,7 +34,7 @@ export function PurchaseRow({
             <StatusBadge status={purchase.status} />
           </View>
         </View>
-        <Ionicons name="chevron-forward" size={16} color="#a3a3a3" />
+        <Ionicons name="chevron-forward" size={16} color="#A5A3BA" />
       </View>
     </Pressable>
   );

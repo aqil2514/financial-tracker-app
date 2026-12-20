@@ -26,7 +26,7 @@ export function CategoryPeriodSummaryCards({ periodId }: { periodId: string }) {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-2xl font-semibold text-green-600">
+          <p className="text-2xl font-semibold text-income">
             {formatCurrency(data.income, "IDR")}
           </p>
         </CardContent>
@@ -39,7 +39,7 @@ export function CategoryPeriodSummaryCards({ periodId }: { periodId: string }) {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-2xl font-semibold text-red-600">
+          <p className="text-2xl font-semibold text-expense">
             {formatCurrency(data.expense, "IDR")}
           </p>
         </CardContent>
@@ -53,7 +53,7 @@ export function CategoryPeriodSummaryCards({ periodId }: { periodId: string }) {
         </CardHeader>
         <CardContent>
           <p
-            className={`text-2xl font-semibold ${isSurplus ? "text-green-600" : "text-red-600"}`}
+            className={`text-2xl font-semibold ${isSurplus ? "text-income" : "text-expense"}`}
           >
             {isSurplus ? "+" : "-"}
             {formatCurrency(Math.abs(net), "IDR")}

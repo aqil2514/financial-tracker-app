@@ -53,7 +53,7 @@ export function SortDropdown({ config, value, onChange }: SortDropdownProps) {
         accessibilityLabel="Urutkan"
         onPress={handlePresent}
       >
-        <Ionicons name="swap-vertical-outline" size={18} color="#171717" />
+        <Ionicons name="swap-vertical-outline" size={18} color="#24223F" />
         {value.length > 0 && (
           <View className="min-w-5 items-center rounded-full bg-neutral-900 px-1.5">
             <Text className="text-xs font-medium text-white">{value.length}</Text>

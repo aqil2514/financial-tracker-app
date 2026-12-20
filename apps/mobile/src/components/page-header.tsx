@@ -7,16 +7,17 @@ type PageHeaderProps = {
   actions?: ReactNode;
 };
 
+// Tema Kantong Warna: judul tebal di atas latar ungu muda, tanpa garis bawah.
 export function PageHeader({ title, actions }: PageHeaderProps) {
   const insets = useSafeAreaInsets();
 
   return (
     <View
-      style={{ paddingTop: insets.top }}
-      className="flex-row items-center justify-between border-b border-neutral-200 bg-white px-4 pb-3"
+      style={{ paddingTop: insets.top + 6 }}
+      className="flex-row items-center justify-between bg-neutral-50 px-5 pb-3"
     >
       {typeof title === "string" ? (
-        <Text className="text-2xl font-bold text-neutral-900">{title}</Text>
+        <Text className="text-[26px] font-extrabold text-neutral-900">{title}</Text>
       ) : (
         title
       )}

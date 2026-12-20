@@ -43,7 +43,7 @@ export function MonthNavigator({ month, onChange, allowAllTime = true }: MonthNa
   return (
     <View className="flex-row items-center gap-1">
       <Pressable className="p-1.5" hitSlop={6} onPress={() => onChange(shiftMonth(base, -1))}>
-        <Ionicons name="chevron-back" size={20} color="#171717" />
+        <Ionicons name="chevron-back" size={20} color="#24223F" />
       </Pressable>
       <Pressable className="min-w-24 items-center py-1" onPress={() => pickerRef.current?.present()}>
         <Text className="text-lg font-bold text-neutral-900">
@@ -51,7 +51,7 @@ export function MonthNavigator({ month, onChange, allowAllTime = true }: MonthNa
         </Text>
       </Pressable>
       <Pressable className="p-1.5" hitSlop={6} onPress={() => onChange(shiftMonth(base, 1))}>
-        <Ionicons name="chevron-forward" size={20} color="#171717" />
+        <Ionicons name="chevron-forward" size={20} color="#24223F" />
       </Pressable>
       <OptionPicker
         ref={pickerRef}

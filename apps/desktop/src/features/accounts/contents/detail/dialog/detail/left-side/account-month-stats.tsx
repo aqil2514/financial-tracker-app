@@ -31,13 +31,13 @@ export function AccountMonthStats({ accountId }: { accountId: string }) {
         icon={ArrowUpCircle}
         label="Pemasukan"
         value={formatCurrency(data.income, "IDR")}
-        className="text-green-600"
+        className="text-income"
       />
       <StatCard
         icon={ArrowDownCircle}
         label="Pengeluaran"
         value={formatCurrency(data.expense, "IDR")}
-        className="text-red-600"
+        className="text-expense"
       />
       <StatCard
         icon={ArrowLeftRight}

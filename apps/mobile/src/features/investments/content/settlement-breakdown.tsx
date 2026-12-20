@@ -9,7 +9,7 @@ export function SettlementBreakdown({ purchases }: { purchases: InvestmentPurcha
   const settled = sumBy("settled");
 
   return (
-    <View className="gap-2 rounded-lg border border-neutral-200 bg-white p-4">
+    <View className="gap-2 rounded-3xl border border-neutral-100 bg-white p-4">
       <Text className="font-semibold text-neutral-900">Pending vs Settled</Text>
       <View className="flex-row justify-between">
         <Text className="text-sm text-neutral-500">Pending</Text>

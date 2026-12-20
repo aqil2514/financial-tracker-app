@@ -57,7 +57,7 @@ export default function ContactDebtDetailPage() {
   return (
     <>
       <Stack.Screen options={{ title: contactName ?? "Detail Kontak" }} />
-      <ScrollView className="flex-1 bg-white" contentContainerClassName="gap-4 p-4">
+      <ScrollView className="flex-1 bg-neutral-50" contentContainerClassName="gap-4 p-4">
         {isLoading || !debts ? (
           <Text className="text-neutral-500">Memuat...</Text>
         ) : (

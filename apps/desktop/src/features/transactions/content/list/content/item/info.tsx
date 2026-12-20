@@ -25,9 +25,13 @@ export const ItemInfo = ({ tx }: { tx: TransactionListRow }) => {
 
   return (
     <div className="flex items-center gap-3">
-      <Icon className={`size-5 shrink-0 ${config.className}`} />
+      <span
+        className={`flex size-10 shrink-0 items-center justify-center rounded-2xl text-white ${config.bgClassName}`}
+      >
+        <Icon className="size-5" />
+      </span>
       <div className="space-y-1">
-        <p className="font-medium">{tx.note}</p>
+        <p className="font-semibold">{tx.note}</p>
         <div className="flex items-center gap-2">
           {categoryName(tx.category_id) && (
             <Badge variant="secondary">{categoryName(tx.category_id)}</Badge>
@@ -65,7 +69,7 @@ export const ItemInfo = ({ tx }: { tx: TransactionListRow }) => {
           )}
         </div>
         <div className="flex items-center gap-2">
-          <p className="text-sm">{accountLine}</p>
+          <p className="text-muted-foreground text-sm">{accountLine}</p>
           {groups.map((group) => (
             <Badge key={group} variant="outline" className="text-muted-foreground">
               {group}

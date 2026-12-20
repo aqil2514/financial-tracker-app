@@ -64,7 +64,7 @@ export function SalesHistoryTable({ accountId }: { accountId: string }) {
               </TableCell>
               <TableCell
                 className={`text-right font-medium ${
-                  sale.realized_pl == null ? "" : sale.realized_pl >= 0 ? "text-green-600" : "text-red-600"
+                  sale.realized_pl == null ? "" : sale.realized_pl >= 0 ? "text-income" : "text-expense"
                 }`}
               >
                 {sale.realized_pl == null

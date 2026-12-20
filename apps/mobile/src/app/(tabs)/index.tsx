@@ -4,7 +4,7 @@ import { DashboardContent } from "@/features/dashboard";
 
 export default function HomePage() {
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-neutral-50">
       <PageHeader title="Beranda" />
       <DashboardContent />
     </View>

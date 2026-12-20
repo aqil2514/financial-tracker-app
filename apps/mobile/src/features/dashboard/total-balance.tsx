@@ -9,13 +9,13 @@ export function TotalBalance() {
   const total = data.find((row) => row.account_type === "cash")?.total ?? 0;
 
   return (
-    <View className="gap-1 rounded-lg border border-neutral-200 p-4">
-      <Text className="text-sm text-neutral-500">Total Saldo</Text>
+    <View className="gap-1 rounded-3xl bg-white p-4">
+      <Text className="text-sm font-bold text-neutral-500">Total saldo</Text>
       {isLoading ? (
         <Skeleton className="h-8 w-48" />
       ) : (
         <Text
-          className={`text-3xl font-semibold ${total < 0 ? "text-red-600" : "text-neutral-900"}`}
+          className={`text-3xl font-extrabold ${total < 0 ? "text-red-600" : "text-neutral-900"}`}
           numberOfLines={1}
           adjustsFontSizeToFit
         >

@@ -18,7 +18,7 @@ export default function CashflowDetailPage() {
   const [month, setMonth] = useState(params.month);
 
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-neutral-50">
       <Stack.Screen
         options={{
           title: params.label,

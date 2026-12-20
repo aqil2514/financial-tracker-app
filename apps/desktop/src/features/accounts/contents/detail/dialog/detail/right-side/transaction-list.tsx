@@ -11,8 +11,8 @@ import { useAccountDetail } from "../detail-context";
 import type { TransactionWithRunningBalance } from "./running-balance-query";
 
 const typeConfig = {
-  income: { icon: ArrowUpCircle, className: "text-green-600" },
-  expense: { icon: ArrowDownCircle, className: "text-red-600" },
+  income: { icon: ArrowUpCircle, className: "text-income" },
+  expense: { icon: ArrowDownCircle, className: "text-expense" },
   transfer: { icon: ArrowLeftRight, className: "text-blue-600" },
 };
 

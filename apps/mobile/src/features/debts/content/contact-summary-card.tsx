@@ -14,7 +14,7 @@ export function ContactSummaryCard({
 
   return (
     <Pressable
-      className="gap-3 rounded-lg border border-neutral-200 bg-white p-4"
+      className="gap-3 rounded-3xl border border-neutral-100 bg-white p-4"
       onPress={onPress}
     >
       <View className="flex-row items-center justify-between gap-2">

@@ -45,7 +45,7 @@ export default function DebtsListPage() {
   return (
     <>
       <Stack.Screen options={{ title: "Utang Piutang" }} />
-      <View className="flex-1 bg-white">
+      <View className="flex-1 bg-neutral-50">
         <DebtList debts={debts} isLoading={isLoading} onPay={handlePay} onWriteOff={handleWriteOff} />
       </View>
     </>

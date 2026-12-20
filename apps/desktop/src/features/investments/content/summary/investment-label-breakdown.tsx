@@ -14,7 +14,7 @@ export function InvestmentLabelBreakdown({ rows }: { rows: InvestmentLabelBreakd
   return (
     <ul className="divide-y">
       {rows.map((row) => {
-        const plColor = row.totalPl >= 0 ? "text-green-600" : "text-red-600";
+        const plColor = row.totalPl >= 0 ? "text-income" : "text-expense";
 
         return (
           <li key={row.label} className="flex items-center justify-between gap-3 py-2 text-sm">

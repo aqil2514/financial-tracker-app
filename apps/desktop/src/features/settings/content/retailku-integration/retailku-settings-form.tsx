@@ -76,7 +76,7 @@ export function RetailkuSettingsForm() {
         )}
       </div>
       {testState.status === "success" && (
-        <p className="text-sm text-green-600">
+        <p className="text-sm text-income">
           Berhasil terhubung — {testState.toolCount} tools tersedia.
         </p>
       )}

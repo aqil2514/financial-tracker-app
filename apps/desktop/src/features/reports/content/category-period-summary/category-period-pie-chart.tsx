@@ -6,8 +6,9 @@ import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { QueryState } from "@/components/query-state";
 import { formatCurrency } from "@/lib/format-currency";
 import { useCategoryPeriodSummary } from "./use-category-period-summary";
+import { EXPENSE_COLOR, INCOME_COLOR } from "@/lib/kantong-palette";
 
-const COLORS = { income: "#22c55e", expense: "#ef4444" };
+const COLORS = { income: INCOME_COLOR, expense: EXPENSE_COLOR };
 
 function ChartTooltip({
   active,

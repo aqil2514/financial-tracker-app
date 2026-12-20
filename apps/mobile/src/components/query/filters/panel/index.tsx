@@ -73,7 +73,7 @@ function FilterPanelInner() {
         accessibilityLabel="Filter"
         onPress={handlePresent}
       >
-        <Ionicons name="options-outline" size={18} color="#171717" />
+        <Ionicons name="options-outline" size={18} color="#24223F" />
         {activeValue.length > 0 && (
           <View className="min-w-5 items-center rounded-full bg-neutral-900 px-1.5">
             <Text className="text-xs font-medium text-white">{activeValue.length}</Text>

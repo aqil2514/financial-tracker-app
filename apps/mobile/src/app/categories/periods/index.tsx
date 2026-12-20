@@ -12,7 +12,7 @@ export default function CategoryPeriodsPage() {
   return (
     <>
       <Stack.Screen options={{ title: "Periode Kategori" }} />
-      <View className="flex-1 bg-white">
+      <View className="flex-1 bg-neutral-50">
         <PeriodList periods={periods} isLoading={isLoading} />
 
         <Pressable

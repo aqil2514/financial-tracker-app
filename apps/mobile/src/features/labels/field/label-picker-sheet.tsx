@@ -100,7 +100,7 @@ export const LabelPickerSheet = forwardRef<LabelPickerSheetRef, LabelPickerSheet
               className="flex-row items-center gap-2 border-b border-neutral-100 py-3"
               onPress={handleCreate}
             >
-              <Ionicons name="add-circle-outline" size={20} color="#171717" />
+              <Ionicons name="add-circle-outline" size={20} color="#24223F" />
               <Text className="text-neutral-900">{`Buat label baru: "${typed}"`}</Text>
             </Pressable>
           )}
@@ -122,7 +122,7 @@ export const LabelPickerSheet = forwardRef<LabelPickerSheetRef, LabelPickerSheet
                     onPress={() => toggle(item)}
                   >
                     <Text className="text-neutral-900">{item}</Text>
-                    {isSelected && <Ionicons name="checkmark" size={20} color="#171717" />}
+                    {isSelected && <Ionicons name="checkmark" size={20} color="#24223F" />}
                   </Pressable>
                 );
               }}

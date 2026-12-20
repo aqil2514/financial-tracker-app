@@ -31,7 +31,7 @@ export function LabelList({ labels, isLoading, hasAnyLabel, onPress }: LabelList
           className="flex-row items-center gap-3 border-b border-neutral-100 px-4 py-3.5"
           onPress={() => onPress(item.id)}
         >
-          <Ionicons name="pricetag-outline" size={22} color="#737373" />
+          <Ionicons name="pricetag-outline" size={22} color="#77758F" />
           <View className="flex-1">
             <Text className="text-base text-neutral-900">{item.name}</Text>
             <Text className="text-sm text-neutral-500">{SCOPE_LABEL[item.scope]}</Text>

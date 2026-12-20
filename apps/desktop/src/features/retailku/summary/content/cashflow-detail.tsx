@@ -74,10 +74,10 @@ export function CashflowDetailTab() {
               <TableCell className="text-muted-foreground">
                 {row.sourceNumber ?? "—"}
               </TableCell>
-              <TableCell className="text-right text-green-600">
+              <TableCell className="text-right text-income">
                 {row.debit > 0 ? formatCurrency(row.debit, "IDR") : "-"}
               </TableCell>
-              <TableCell className="text-right text-red-600">
+              <TableCell className="text-right text-expense">
                 {row.credit > 0 ? formatCurrency(row.credit, "IDR") : "-"}
               </TableCell>
             </TableRow>

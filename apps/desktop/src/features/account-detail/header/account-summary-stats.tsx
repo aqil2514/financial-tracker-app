@@ -27,15 +27,15 @@ export function AccountSummaryStats({
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             <div>
               <p className="text-muted-foreground text-xs">Masuk</p>
-              <p className="font-medium text-green-600">{formatCurrency(data.income, "IDR")}</p>
+              <p className="font-medium text-income">{formatCurrency(data.income, "IDR")}</p>
             </div>
             <div>
               <p className="text-muted-foreground text-xs">Keluar</p>
-              <p className="font-medium text-red-600">{formatCurrency(data.expense, "IDR")}</p>
+              <p className="font-medium text-expense">{formatCurrency(data.expense, "IDR")}</p>
             </div>
             <div>
               <p className="text-muted-foreground text-xs">Total</p>
-              <p className={`font-medium ${net >= 0 ? "text-green-600" : "text-red-600"}`}>
+              <p className={`font-medium ${net >= 0 ? "text-income" : "text-expense"}`}>
                 {formatCurrency(net, "IDR")}
               </p>
             </div>

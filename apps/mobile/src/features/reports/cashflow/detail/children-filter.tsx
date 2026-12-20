@@ -14,7 +14,7 @@ export function ChildrenFilter({ options, value, allTotal, onChange }: ChildrenF
   if (options.length === 0) return null;
 
   return (
-    <View className="rounded-lg border border-neutral-200">
+    <View className="rounded-3xl border border-neutral-100 bg-white">
       <Row label="Semua" total={allTotal} active={value === null} onPress={() => onChange(null)} />
       {options.map((option) => (
         <Row

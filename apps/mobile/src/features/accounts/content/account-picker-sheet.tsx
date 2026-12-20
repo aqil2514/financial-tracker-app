@@ -242,7 +242,7 @@ export const AccountPickerSheet = forwardRef<AccountPickerSheetRef, AccountPicke
                 hitSlop={10}
                 onPress={openCreateGroup}
               >
-                <Ionicons name="add-circle-outline" size={20} color="#171717" />
+                <Ionicons name="add-circle-outline" size={20} color="#24223F" />
                 <Text className="text-sm font-medium text-neutral-900">Grup</Text>
               </Pressable>
             </View>
@@ -281,7 +281,7 @@ export const AccountPickerSheet = forwardRef<AccountPickerSheetRef, AccountPicke
                     className="flex-row items-center gap-2 border-b border-neutral-100 py-3"
                     onPress={() => handleSelectRoot(item)}
                   >
-                    <Ionicons name="add-circle-outline" size={18} color="#171717" />
+                    <Ionicons name="add-circle-outline" size={18} color="#24223F" />
                     <Text className="font-medium text-neutral-900">{item.name}</Text>
                   </Pressable>
                 ) : (
@@ -291,7 +291,7 @@ export const AccountPickerSheet = forwardRef<AccountPickerSheetRef, AccountPicke
                   >
                     <Text className="text-neutral-900">{item.name}</Text>
                     {item.kind === "group" && (
-                      <Ionicons name="chevron-forward" size={18} color="#a3a3a3" />
+                      <Ionicons name="chevron-forward" size={18} color="#A5A3BA" />
                     )}
                   </Pressable>
                 )
@@ -318,12 +318,12 @@ export const AccountPickerSheet = forwardRef<AccountPickerSheetRef, AccountPicke
             <View className="mb-2 flex-row items-center justify-between">
               <View className="flex-row items-center gap-2">
                 <Pressable hitSlop={10} onPress={() => childSheetRef.current?.dismiss()}>
-                  <Ionicons name="chevron-back" size={20} color="#171717" />
+                  <Ionicons name="chevron-back" size={20} color="#24223F" />
                 </Pressable>
                 <Text className="text-lg font-semibold text-neutral-900">{activeGroup?.name}</Text>
               </View>
               <Pressable hitSlop={10} onPress={() => activeGroup && openCreate(activeGroup.id)}>
-                <Ionicons name="add-circle-outline" size={24} color="#171717" />
+                <Ionicons name="add-circle-outline" size={24} color="#24223F" />
               </Pressable>
             </View>
             <BottomSheetFlatList

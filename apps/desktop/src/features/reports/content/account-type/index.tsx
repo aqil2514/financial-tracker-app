@@ -8,8 +8,9 @@ import { QueryState } from "@/components/query-state";
 import { formatCurrency } from "@/lib/format-currency";
 import { ACCOUNT_TYPE_OPTIONS } from "@/lib/account-types";
 import { useBalancesByAccountType } from "./use-balances-by-account-type";
+import { CHART_COLORS } from "@/lib/kantong-palette";
 
-const COLORS = ["#2563eb", "#f97316", "#22c55e", "#eab308", "#a855f7", "#ec4899"];
+const COLORS = CHART_COLORS;
 
 function accountTypeLabel(accountType: string) {
   return ACCOUNT_TYPE_OPTIONS.find((option) => option.value === accountType)?.label ?? accountType;
@@ -94,7 +95,7 @@ export function AccountTypeSection() {
                 // "agregat kekayaan tetap berbasis modal", lihat
                 // docs/concept/konsep-investasi.md).
                 const pl = row.total_market_value != null ? row.total_market_value - row.total : null;
-                const plColor = pl != null && pl >= 0 ? "text-green-600" : "text-red-600";
+                const plColor = pl != null && pl >= 0 ? "text-income" : "text-expense";
 
                 return (
                   <Card key={row.account_type}>

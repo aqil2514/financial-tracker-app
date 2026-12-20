@@ -42,7 +42,7 @@ export function InvestmentPlStats({ accountId, balance }: { accountId: string; b
   const marketValue = investmentAccount.current_market_value;
   const pl = marketValue - balance;
   const plPercent = balance !== 0 ? (pl / balance) * 100 : 0;
-  const plColor = pl >= 0 ? "text-green-600" : "text-red-600";
+  const plColor = pl >= 0 ? "text-income" : "text-expense";
 
   // Baris dengan unit NULL (order masih diproses, belum tahu unit
   // pastinya -- lihat migrasi 0038) di-skip dari SUM, bukan dianggap 0.

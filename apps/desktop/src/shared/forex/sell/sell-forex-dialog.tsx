@@ -114,7 +114,7 @@ function SellForexForm({ form, onSubmit, isPending, forexAccountId, currency }: 
         {unit > 0 && rate > 0 && !overSell && (
           <p>
             Rupiah diterima {formatCurrency(proceeds, "IDR")}, laba/rugi kurs{" "}
-            <span className={estimatedPl >= 0 ? "text-green-600" : "text-red-600"}>
+            <span className={estimatedPl >= 0 ? "text-income" : "text-expense"}>
               {estimatedPl >= 0 ? "+" : ""}
               {formatCurrency(estimatedPl, "IDR")}
             </span>

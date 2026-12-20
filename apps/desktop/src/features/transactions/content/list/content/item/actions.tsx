@@ -17,7 +17,7 @@ export const ItemActions = ({ tx }: { tx: TransactionListRow }) => {
   return (
     <div className="flex items-center gap-1">
       <div className="mr-2 text-right">
-        <p className={`font-medium ${config.className}`}>
+        <p className={`font-bold tabular-nums ${config.className}`}>
           {tx.type === "expense" ? "-" : tx.type === "income" ? "+" : ""}
           {formatCurrency(tx.amount, "IDR")}
         </p>

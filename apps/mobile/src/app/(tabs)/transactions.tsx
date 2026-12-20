@@ -54,7 +54,7 @@ export default function TransactionsPage() {
   }
 
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-neutral-50">
       <TransactionHeader
         month={month}
         onMonthChange={handleMonthChange}
@@ -73,7 +73,7 @@ export default function TransactionsPage() {
             onPress={() => setDay(null)}
           >
             <Text className="text-sm text-neutral-900">{formatDay(day)}</Text>
-            <Ionicons name="close" size={16} color="#171717" />
+            <Ionicons name="close" size={16} color="#24223F" />
           </Pressable>
         </View>
       )}

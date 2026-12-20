@@ -74,7 +74,7 @@ export default function WriteOffInvestmentPage() {
     <>
       <Stack.Screen options={{ title: "Write-off Unit" }} />
       <KeyboardAwareScrollView
-        className="flex-1 bg-white"
+        className="flex-1 bg-neutral-50"
         contentContainerClassName="gap-4 p-4 pb-12"
         bottomOffset={20}
       >

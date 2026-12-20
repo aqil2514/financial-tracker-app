@@ -3,7 +3,7 @@ import { DashboardContent, DashboardHeader } from "@/features/dashboard";
 
 export default function DashboardPage() {
   return (
-    <PageContainer>
+    <PageContainer maxWidth="6xl">
       <DashboardHeader />
       <DashboardContent />
     </PageContainer>

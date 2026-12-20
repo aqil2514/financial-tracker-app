@@ -13,6 +13,7 @@ import { CashflowTransactionRow } from "./cashflow-transaction-row";
 import { CashflowTransactionsDailyChart } from "./cashflow-transactions-daily-chart";
 import type { CashflowGroupBy } from "./use-cashflow-breakdown";
 import { useCashflowTransactions } from "./use-cashflow-transactions";
+import { EXPENSE_COLOR, INCOME_COLOR } from "@/lib/kantong-palette";
 
 export type CashflowDrillDownTarget = {
   type: "income" | "expense";
@@ -22,8 +23,8 @@ export type CashflowDrillDownTarget = {
 };
 
 const CHART_COLOR: Record<"income" | "expense", string> = {
-  income: "#16a34a",
-  expense: "#dc2626",
+  income: INCOME_COLOR,
+  expense: EXPENSE_COLOR,
 };
 
 // `childId` null sudah dipakai sbg "tidak ada anak terpilih" (tampilkan

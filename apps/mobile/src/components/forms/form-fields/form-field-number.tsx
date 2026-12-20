@@ -90,7 +90,7 @@ export function FormFieldNumber<TFieldValues extends FieldValues>({
                   disabled={disabled}
                   onPress={() => sheetRef.current?.present()}
                 >
-                  <Ionicons name="calculator-outline" size={20} color="#737373" />
+                  <Ionicons name="calculator-outline" size={20} color="#77758F" />
                 </Pressable>
               )}
             </View>

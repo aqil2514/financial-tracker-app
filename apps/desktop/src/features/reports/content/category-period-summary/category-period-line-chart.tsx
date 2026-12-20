@@ -8,8 +8,9 @@ import { formatCompactNotation } from "@/lib/format";
 import { formatCurrency } from "@/lib/format-currency";
 import { formatDate } from "@/lib/format-date";
 import { useCategoryPeriodTransactions } from "./use-category-period-transactions";
+import { EXPENSE_COLOR, INCOME_COLOR } from "@/lib/kantong-palette";
 
-const COLORS = { income: "#22c55e", expense: "#ef4444" };
+const COLORS = { income: INCOME_COLOR, expense: EXPENSE_COLOR };
 
 function ChartTooltip({
   active,

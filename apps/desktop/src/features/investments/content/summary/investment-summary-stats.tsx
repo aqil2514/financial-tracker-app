@@ -40,7 +40,7 @@ export function InvestmentSummaryStats({ investmentAccounts }: { investmentAccou
   );
   const totalPl = totalMarketValue - totalModal;
   const totalPlPercent = totalModal !== 0 ? (totalPl / totalModal) * 100 : 0;
-  const plColor = totalPl >= 0 ? "text-green-600" : "text-red-600";
+  const plColor = totalPl >= 0 ? "text-income" : "text-expense";
 
   return (
     <Card>

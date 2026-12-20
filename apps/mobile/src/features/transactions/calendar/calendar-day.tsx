@@ -25,14 +25,14 @@ export function CalendarDay({ date, summary, state, onPress, isSelected }: Calen
         paddingVertical: 6,
         borderRadius: 8,
         alignItems: "center",
-        backgroundColor: isSelected ? "#171717" : isToday ? "#f5f5f5" : "transparent",
+        backgroundColor: isSelected ? "#24223F" : isToday ? "#F2F1F8" : "transparent",
       }}
       onPress={() => onPress?.(date)}
     >
       <Text
         style={{
           fontSize: 14,
-          color: isSelected ? "#ffffff" : isOtherMonth ? "#d4d4d4" : "#171717",
+          color: isSelected ? "#ffffff" : isOtherMonth ? "#d4d4d4" : "#24223F",
         }}
       >
         {date.day}
@@ -56,7 +56,7 @@ export function CalendarDay({ date, summary, state, onPress, isSelected }: Calen
               style={{
                 fontSize: 9,
                 lineHeight: 11,
-                color: isSelected ? "#fca5a5" : "#dc2626",
+                color: isSelected ? "#fca5a5" : "#E5533D",
               }}
               numberOfLines={1}
             >

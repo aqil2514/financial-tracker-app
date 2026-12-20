@@ -20,7 +20,7 @@ export default function ContactsPage() {
   return (
     <>
       <Stack.Screen options={{ title: "Nama Pihak" }} />
-      <View className="flex-1 bg-white">
+      <View className="flex-1 bg-neutral-50">
         <View className="border-b border-neutral-100 px-4 py-3">
           <TextInput
             value={search}

@@ -12,8 +12,8 @@ const PAD = { left: 48, right: 12, top: 12, bottom: 28 };
 const PLOT_HEIGHT = HEIGHT - PAD.top - PAD.bottom;
 const ANIMATION_MS = 800;
 const BAR_GAP = 3;
-const INCOME_COLOR = "#16a34a";
-const EXPENSE_COLOR = "#dc2626";
+const INCOME_COLOR = "#22B88F";
+const EXPENSE_COLOR = "#FF7A59";
 const TOOLTIP = { width: 170, height: 66 };
 
 function clamp(value: number, min: number, max: number) {
@@ -34,7 +34,7 @@ export function MonthlyBarChart({ rows }: { rows: MonthlySummaryRow[] }) {
 
   return (
     <View
-      className="overflow-hidden rounded-lg border border-neutral-200 bg-white"
+      className="overflow-hidden rounded-3xl border border-neutral-100 bg-white"
       style={{ height: HEIGHT }}
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
     >
@@ -117,10 +117,10 @@ function BarCanvas({ rows, width }: { rows: MonthlySummaryRow[]; width: number }
               x2={width - PAD.right}
               y1={toY(tick)}
               y2={toY(tick)}
-              stroke="#e5e5e5"
+              stroke="#E3E1EE"
               strokeDasharray="3 3"
             />
-            <SvgText x={PAD.left - 8} y={toY(tick) + 4} fontSize={11} fill="#737373" textAnchor="end">
+            <SvgText x={PAD.left - 8} y={toY(tick) + 4} fontSize={11} fill="#77758F" textAnchor="end">
               {formatCurrencyShort(tick)}
             </SvgText>
           </G>
@@ -130,7 +130,7 @@ function BarCanvas({ rows, width }: { rows: MonthlySummaryRow[]; width: number }
           <G key={row.month}>
             {renderBar(row.income, bandCenter(index) - BAR_GAP / 2 - barWidth, INCOME_COLOR, index)}
             {renderBar(row.expense, bandCenter(index) + BAR_GAP / 2, EXPENSE_COLOR, index)}
-            <SvgText x={bandCenter(index)} y={HEIGHT - 8} fontSize={11} fill="#737373" textAnchor="middle">
+            <SvgText x={bandCenter(index)} y={HEIGHT - 8} fontSize={11} fill="#77758F" textAnchor="middle">
               {monthLabel(row.month)}
             </SvgText>
           </G>

@@ -52,19 +52,19 @@ export function ListCardContent() {
 
             return (
               <div key={group.dateKey} className="space-y-3">
-                <div className="bg-muted/50 sticky top-0 z-10 -mx-1 flex items-baseline justify-between rounded-md border-l-2 border-l-primary px-3 py-1.5 backdrop-blur-sm">
-                  <p className="text-sm font-semibold tracking-tight">
+                <div className="bg-card/90 sticky top-0 z-10 flex items-baseline justify-between px-1 pt-2 pb-1 backdrop-blur-sm">
+                  <p className="text-muted-foreground text-sm font-bold tracking-tight">
                     {formatDate(group.dateKey, "full-date")}
                   </p>
                   <p className="text-xs font-medium">
                     {income > 0 && (
-                      <span className="text-green-600">+{formatCurrency(income, "IDR")}</span>
+                      <span className="text-income">+{formatCurrency(income, "IDR")}</span>
                     )}
                     {income > 0 && expense > 0 && (
                       <span className="text-muted-foreground mx-1">·</span>
                     )}
                     {expense > 0 && (
-                      <span className="text-red-600">-{formatCurrency(expense, "IDR")}</span>
+                      <span className="text-expense">-{formatCurrency(expense, "IDR")}</span>
                     )}
                   </p>
                 </div>

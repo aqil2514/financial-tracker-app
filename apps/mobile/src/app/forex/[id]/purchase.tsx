@@ -72,7 +72,7 @@ export default function NewForexPurchasePage() {
   return (
     <>
       <Stack.Screen options={{ title: "Beli Valas" }} />
-      <KeyboardAwareScrollView className="flex-1 bg-white" contentContainerClassName="gap-4 p-4 pb-12" bottomOffset={20}>
+      <KeyboardAwareScrollView className="flex-1 bg-neutral-50" contentContainerClassName="gap-4 p-4 pb-12" bottomOffset={20}>
         {account ? (
           <>
             <Text className="text-sm text-neutral-500">Akun: {account.name}</Text>

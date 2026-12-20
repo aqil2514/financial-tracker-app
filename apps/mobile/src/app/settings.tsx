@@ -113,7 +113,7 @@ export default function SettingsPage() {
   return (
     <>
       <Stack.Screen options={{ title: "Settings" }} />
-      <KeyboardAwareScrollView className="flex-1 bg-white" contentContainerClassName="gap-4 p-4 pb-12" bottomOffset={20}>
+      <KeyboardAwareScrollView className="flex-1 bg-neutral-50" contentContainerClassName="gap-4 p-4 pb-12" bottomOffset={20}>
         <Text className="text-lg font-semibold text-neutral-900">Sinkronisasi cloud</Text>
         <Text className={`text-sm ${snapshot.status === "error" ? "text-red-600" : "text-neutral-600"}`}>
           {statusLabel(snapshot)}
