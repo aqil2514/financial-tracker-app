@@ -384,7 +384,7 @@ function Downloads() {
         pill="Unduh"
         pillClass="bg-white text-mint"
         title="Pilih perangkatmu"
-        lead="Gratis. Berkas desktop diambil langsung dari GitHub Releases."
+        lead="Gratis. Semua berkas diambil langsung dari GitHub Releases."
       />
       <div className="mt-10 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4 lg:gap-[18px]">
         {PLATFORMS.map((p) => {
@@ -417,8 +417,7 @@ function Downloads() {
       <p className="mt-5 text-center text-sm text-muted">
         <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">
           Semua versi di GitHub Releases
-        </a>{" "}
-        · Versi Android segera menyusul di sini.
+        </a>
       </p>
     </section>
   );

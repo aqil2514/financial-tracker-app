@@ -4,4 +4,4 @@ export const SITE_URL = "https://kantong-warna.vercel.app";
 export const SITE_NAME = "Kantong Warna";
 export const SITE_TITLE = `${SITE_NAME}: Aplikasi Pencatat Keuangan Pribadi Gratis`;
 export const SITE_DESCRIPTION =
-  "Aplikasi pencatat keuangan pribadi gratis untuk Windows, macOS, dan Linux; Android segera. Catat transaksi, utang-piutang, investasi, dan valas.";
+  "Aplikasi pencatat keuangan pribadi gratis untuk Windows, macOS, Linux, dan Android. Catat transaksi, utang-piutang, investasi, dan valas.";

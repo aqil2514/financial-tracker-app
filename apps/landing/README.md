@@ -23,9 +23,9 @@ npm run build:landing    # hasil statis di apps/landing/out/
 
 ## Tautan unduh
 
-Tombol unduh desktop (Windows, macOS, Linux) menuju halaman rilis terbaru di GitHub Releases, bukan ke nama berkas langsung, karena nama berkas ikut berubah tiap versi.
+Semua tombol unduh (Windows, macOS, Linux, Android) menuju halaman rilis terbaru di GitHub Releases, bukan ke nama berkas langsung, supaya tautannya tidak perlu diubah tiap versi.
 
-Android ditandai **Segera** karena APK saat ini hanya dibangun sebagai artifact GitHub Actions dan belum dilampirkan ke GitHub Releases. Setelah APK ikut dirilis, ubah `href` Android di `src/lib/links.ts` menjadi `RELEASES_URL`.
+APK Android dibangun lewat workflow "Build Mobile APK (Release)" yang terpisah dari rilis desktop. **Lampirkan APK-nya ke setiap rilis sebelum dipublikasikan**, kalau tidak tombol Android mengarah ke halaman tanpa APK.
 
 ## Deploy
 

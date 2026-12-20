@@ -16,7 +16,7 @@ function detect(): Platform["id"] | null {
 /**
  * Tombol unduh utama di hero. Saat build (HTML statis) labelnya "Unduh gratis"
  * dan menuju bagian #unduh; setelah halaman terbuka, label menyesuaikan sistem
- * operasi pengunjung. Platform yang belum ada di Releases (Android) tetap ke #unduh.
+ * operasi pengunjung. Platform tanpa tautan unduh tetap ke #unduh.
  */
 export function HeroDownloadButton() {
   const [platform, setPlatform] = useState<Platform | null>(null);
