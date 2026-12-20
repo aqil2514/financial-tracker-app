@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { SITE_NAME } from "@/lib/site";
 
@@ -6,6 +8,7 @@ import { SITE_NAME } from "@/lib/site";
 export const dynamic = "force-static";
 
 export function GET() {
+  const icon = readFileSync(join(process.cwd(), "src/app/icon.png"), "base64");
   return new ImageResponse(
     (
       <div
@@ -29,14 +32,11 @@ export function GET() {
               width: 108,
               height: 108,
               borderRadius: 34,
-              background: "linear-gradient(135deg, #ff7a59, #7c5cff)",
+              background: "#fff",
             }}
           >
-            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" />
-              <path d="M16 10h.01" />
-              <path d="M2 8v1a2 2 0 0 0 2 2h1" />
-            </svg>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`data:image/png;base64,${icon}`} width={84} height={84} alt="" />
           </div>
           <div style={{ fontSize: 52 }}>{SITE_NAME}</div>
         </div>

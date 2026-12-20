@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { Fragment } from "react";
+import appIcon from "@/app/icon.png";
 import {
   ArrowLeftRight,
   BadgeCheck,
@@ -86,12 +88,8 @@ const HIGHLIGHTS: { icon: LucideIcon; color: string; title: string; text: string
 function Logo({ light = false }: { light?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
-      <span
-        className="flex size-10 shrink-0 items-center justify-center rounded-[13px] text-white"
-        style={{ background: "linear-gradient(135deg, #ff7a59, #7c5cff)" }}
-      >
-        <PiggyBank className="size-[22px]" />
-      </span>
+      {/* Ikon yang sama dengan aplikasi desktop dan Android. Alas putih di footer supaya dompet gelapnya tetap terlihat. */}
+      <Image src={appIcon} alt="" className={`size-10 shrink-0 ${light ? "rounded-[13px] bg-white p-1" : ""}`} />
       <b className={`text-lg font-extrabold tracking-tight whitespace-nowrap ${light ? "text-white" : ""}`}>{SITE_NAME}</b>
     </span>
   );

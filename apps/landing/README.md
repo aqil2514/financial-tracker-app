@@ -33,4 +33,4 @@ Live di <https://financial-app-landing-five.vercel.app> (proyek Vercel `financia
 
 ## SEO
 
-Nama, judul, deskripsi, dan alamat situs ada di `src/lib/site.ts`. `robots.txt`, `sitemap.xml`, favicon (`src/app/icon.svg`), dan gambar Open Graph (`/og.png`) ikut dihasilkan saat build. Pratinjau berisi data karangan diberi `data-nosnippet` supaya tidak muncul di cuplikan hasil pencarian.
+Nama, judul, deskripsi, dan alamat situs ada di `src/lib/site.ts`. `robots.txt`, `sitemap.xml`, favicon (`src/app/icon.png`, salinan ikon aplikasi desktop), dan gambar Open Graph (`/og.png`) ikut dihasilkan saat build. Pratinjau berisi data karangan diberi `data-nosnippet` supaya tidak muncul di cuplikan hasil pencarian.
