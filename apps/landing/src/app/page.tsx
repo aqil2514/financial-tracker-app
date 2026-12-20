@@ -132,7 +132,7 @@ function Nav() {
 
 function Hero() {
   return (
-    <section className="mx-auto grid max-w-[1296px] items-center gap-10 px-5 pt-6 pb-16 md:px-8 lg:grid-cols-[480px_1fr] lg:pb-24">
+    <section className="mx-auto grid max-w-[1296px] items-center gap-10 overflow-x-clip px-5 pt-6 pb-16 md:px-8 lg:grid-cols-[480px_1fr] lg:pb-24">
       <div>
         <Pill className="bg-white text-grape">
           <Heart className="size-3.5" /> Gratis · open source (MIT)
