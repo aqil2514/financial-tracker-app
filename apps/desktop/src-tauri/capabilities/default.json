@@ -16,10 +16,6 @@
     "store:default",
     "dialog:default",
     "clipboard-manager:default",
-    "clipboard-manager:allow-read-image",
-    {
-      "identifier": "http:default",
-      "allow": [{ "url": "https://*" }]
-    }
+    "clipboard-manager:allow-read-image"
   ]
 }

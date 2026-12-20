@@ -16,7 +16,7 @@ npm run build:landing    # hasil statis di apps/landing/out/
 
 ## Struktur
 
-- `src/app/page.tsx` — seluruh bagian halaman (nav, hero, fitur, utang-piutang, sinkron, asisten AI, Retailku, unduh, footer).
+- `src/app/page.tsx` — seluruh bagian halaman (nav, hero, fitur, utang-piutang, sinkron, asisten AI, unduh, footer).
 - `src/components/app-preview.tsx` — pratinjau layar Beranda versi desktop dan HP, digambar ulang dengan HTML (bukan screenshot).
 - `src/components/download-button.tsx` — tombol unduh di hero yang menyesuaikan sistem operasi pengunjung setelah halaman terbuka.
 - `src/lib/links.ts` — alamat repo, GitHub Releases, dan daftar platform unduhan.

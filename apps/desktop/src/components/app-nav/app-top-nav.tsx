@@ -12,15 +12,14 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { AppBrand } from "./brand";
-import { isGroupActive, isLinkActive, primaryNav, type NavGroup } from "./nav-config";
-import { useNavGroups } from "./use-nav-groups";
+import { isGroupActive, isLinkActive, navGroups, primaryNav, type NavGroup } from "./nav-config";
 
 const pillBase =
   "flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold whitespace-nowrap transition-colors";
 const pillIdle = "text-muted-foreground hover:bg-card hover:text-foreground";
 const pillActive = "bg-primary text-primary-foreground";
 
-function GroupMenu({ group, badge }: { group: NavGroup; badge?: number }) {
+function GroupMenu({ group }: { group: NavGroup }) {
   const pathname = usePathname();
   const active = isGroupActive(pathname, group);
 
@@ -29,11 +28,6 @@ function GroupMenu({ group, badge }: { group: NavGroup; badge?: number }) {
       <DropdownMenuTrigger className={`${pillBase} ${active ? pillActive : pillIdle} outline-none`}>
         <group.icon className="size-4" />
         {group.title}
-        {!!badge && (
-          <span className="bg-destructive rounded-full px-1.5 text-[10px] leading-4 text-white">
-            {badge}
-          </span>
-        )}
         <ChevronDown className="size-3.5 opacity-70" />
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-auto min-w-52 rounded-2xl p-1.5" sideOffset={8}>
@@ -54,7 +48,6 @@ function GroupMenu({ group, badge }: { group: NavGroup; badge?: number }) {
 /** Menu atas untuk layar md ke atas (desktop/tablet). */
 export function AppTopNav() {
   const pathname = usePathname();
-  const { groups, retailkuIssueCount } = useNavGroups();
 
   return (
     <header className="bg-card/95 sticky top-0 z-40 hidden border-b backdrop-blur md:block">
@@ -71,12 +64,8 @@ export function AppTopNav() {
               {item.title}
             </Link>
           ))}
-          {groups.map((group) => (
-            <GroupMenu
-              key={group.title}
-              group={group}
-              badge={group.title === "Retailku" ? retailkuIssueCount : undefined}
-            />
+          {navGroups.map((group) => (
+            <GroupMenu key={group.title} group={group} />
           ))}
         </nav>
         <Button

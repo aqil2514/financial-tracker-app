@@ -11,26 +11,22 @@ import {
   TransactionsHeader,
   TransactionsPageProvider,
 } from "@/features/transactions";
-import { RetailkuDialogProvider, RetailkuPickerDialog } from "@/shared/retailku";
 
 export default function TransactionsPage() {
   return (
     <TransactionsPageProvider>
       <TransactionsDialogProvider>
-        <RetailkuDialogProvider>
-          <PageContainer maxWidth="6xl">
-            <TransactionsHeader />
-            <TransactionsContent />
-          </PageContainer>
+        <PageContainer maxWidth="6xl">
+          <TransactionsHeader />
+          <TransactionsContent />
+        </PageContainer>
 
-          <TransactionsDialogs />
-          <RetailkuPickerDialog />
+        <TransactionsDialogs />
 
-          <Suspense fallback={null}>
-            <DeepLinkEditDialog />
-            <DeepLinkCreateDialog />
-          </Suspense>
-        </RetailkuDialogProvider>
+        <Suspense fallback={null}>
+          <DeepLinkEditDialog />
+          <DeepLinkCreateDialog />
+        </Suspense>
       </TransactionsDialogProvider>
     </TransactionsPageProvider>
   );
