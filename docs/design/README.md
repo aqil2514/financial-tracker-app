@@ -10,10 +10,10 @@ Dipilih 20 Des 2026 dari tiga arah (Hijau Tenang, Gelap Padat, Kantong Warna). D
 
 | File | Isi |
 | --- | --- |
-| [`aplikasi-kantong-warna/1-dashboard.png`](aplikasi-kantong-warna/1-dashboard.png) | Beranda desktop: menu atas tanpa sidebar, ringkasan bulan ini, akun sebagai kantong berwarna, amplop pengeluaran. |
+| [`aplikasi-kantong-warna/1-dashboard.png`](aplikasi-kantong-warna/1-dashboard.png) | Beranda desktop: menu atas tanpa sidebar, uang aman dibelanjakan bulan ini, kekayaan bersih, akun sebagai kantong berwarna, amplop anggaran, transaksi terbaru. |
 | [`aplikasi-kantong-warna/2-transaksi.png`](aplikasi-kantong-warna/2-transaksi.png) | Halaman transaksi desktop dengan tampilan kalender. |
 | [`aplikasi-kantong-warna/3-laporan.png`](aplikasi-kantong-warna/3-laporan.png) | Halaman laporan desktop: treemap pengeluaran dan ringkasan "cerita bulan ini". |
-| [`aplikasi-kantong-warna/4-hp.png`](aplikasi-kantong-warna/4-hp.png) | Tampilan HP (Android): beranda, transaksi, dan menu bawah. |
+| [`aplikasi-kantong-warna/4-hp.png`](aplikasi-kantong-warna/4-hp.png) | Tampilan HP (Android), empat layar: Beranda, Transaksi, Catat transaksi, dan Anggaran. |
 
 Catatan penerapan: aplikasi belum punya data anggaran per kategori, jadi "amplop" di kode menampilkan porsi pengeluaran per kategori, bukan sisa anggaran seperti di mockup.
 
