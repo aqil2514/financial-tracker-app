@@ -162,15 +162,17 @@ function Hero() {
         </div>
       </div>
 
-      {/* Desktop: jendela aplikasi + HP + kantong melayang. HP saja di layar kecil. */}
-      <div data-nosnippet className="relative hidden h-[700px] lg:block">
-        <DesktopPreview className="absolute w-[760px]" style={{ top: 40, left: 0 }} />
-        <PhonePreview className="absolute" style={{ top: 200, right: -16 }} />
-        <PocketCard pocket={POCKETS[2]} className="absolute w-[190px] -rotate-[8deg]" style={{ top: -4, left: -32 }} />
+      {/* Desktop: jendela aplikasi + HP + kantong melayang. HP saja di layar kecil.
+          Kedua kantong melayang di ruang kosong di atas jendela, jadi tidak
+          menutupi isi tangkapan layar (tab Beranda dan lainnya). */}
+      <div data-nosnippet className="relative hidden h-[800px] lg:block">
+        <DesktopPreview className="absolute w-[760px]" style={{ top: 100, left: 0 }} />
+        <PhonePreview className="absolute" style={{ top: 260, right: -16 }} />
+        <PocketCard pocket={POCKETS[2]} className="absolute w-[190px] -rotate-[8deg]" style={{ top: -10, left: -24 }} />
         <PocketCard
           pocket={{ ...POCKETS[1], name: "Tabungan", icon: PiggyBank }}
           className="absolute w-[180px] rotate-6"
-          style={{ top: -24, right: 32 }}
+          style={{ top: -18, right: 32 }}
         />
       </div>
       <div className="relative text-center lg:hidden">

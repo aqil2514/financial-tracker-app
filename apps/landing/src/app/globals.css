@@ -42,19 +42,23 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* "Bibir" kantong: lengkung terang di bagian atas kartu berwarna. */
-.pocket {
-  position: relative;
-  overflow: hidden;
-}
-.pocket::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 2.25rem;
-  background: rgb(255 255 255 / 0.15);
-  border-radius: inherit;
-  border-bottom-left-radius: 50% 100%;
-  border-bottom-right-radius: 50% 100%;
-  pointer-events: none;
+/* "Bibir" kantong: lengkung terang di bagian atas kartu berwarna.
+   Ditaruh di layer components supaya utilitas Tailwind seperti `absolute`
+   tetap menang (CSS di luar layer selalu mengalahkan utilitas). */
+@layer components {
+  .pocket {
+    position: relative;
+    overflow: hidden;
+  }
+  .pocket::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2.25rem;
+    background: rgb(255 255 255 / 0.15);
+    border-radius: inherit;
+    border-bottom-left-radius: 50% 100%;
+    border-bottom-right-radius: 50% 100%;
+    pointer-events: none;
+  }
 }
