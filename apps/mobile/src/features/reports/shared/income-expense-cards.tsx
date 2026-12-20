@@ -13,7 +13,7 @@ export function IncomeExpenseCards({ income, expense, isLoading }: IncomeExpense
     return (
       <View className="flex-row gap-2">
         {[0, 1, 2].map((i) => (
-          <View key={i} className="flex-1 gap-2 rounded-lg border border-neutral-200 p-3">
+          <View key={i} className="flex-1 gap-2 rounded-3xl border border-neutral-100 bg-white p-3">
             <Skeleton className="h-3 w-16" />
             <Skeleton className="h-5 w-full" />
           </View>
@@ -40,7 +40,7 @@ export function IncomeExpenseCards({ income, expense, isLoading }: IncomeExpense
 
 function SummaryCard({ label, value, tone }: { label: string; value: string; tone: string }) {
   return (
-    <View className="flex-1 gap-1 rounded-lg border border-neutral-200 p-3">
+    <View className="flex-1 gap-1 rounded-3xl border border-neutral-100 bg-white p-3">
       <Text className="text-xs text-neutral-500">{label}</Text>
       <Text className={`font-semibold ${tone}`} numberOfLines={1} adjustsFontSizeToFit>
         {value}

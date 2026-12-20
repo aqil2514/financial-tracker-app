@@ -53,7 +53,7 @@ function MenuRow({ item }: { item: MenuItem }) {
     return (
       <View className="flex-row items-center justify-between border-b border-neutral-100 px-4 py-3.5 opacity-50">
         <View className="flex-row items-center gap-3">
-          <Ionicons name={item.icon} size={18} color="#171717" />
+          <Ionicons name={item.icon} size={18} color="#24223F" />
           <Text className="text-base text-neutral-900">{item.title}</Text>
         </View>
         <Text className="text-xs text-neutral-500">Segera</Text>
@@ -64,7 +64,7 @@ function MenuRow({ item }: { item: MenuItem }) {
   return (
     <Link href={item.href} asChild>
       <Pressable className="flex-row items-center gap-3 border-b border-neutral-100 px-4 py-3.5">
-        <Ionicons name={item.icon} size={18} color="#171717" />
+        <Ionicons name={item.icon} size={18} color="#24223F" />
         <Text className="text-base text-neutral-900">{item.title}</Text>
         {item.badge && (
           <Text className={`ml-auto text-xs ${item.badge.tone === "error" ? "text-red-600" : "text-neutral-500"}`}>
@@ -86,7 +86,7 @@ function MenuGroupSection({ group }: { group: MenuGroup }) {
         onPress={() => setOpen((prev) => !prev)}
       >
         <View className="flex-row items-center gap-3">
-          <Ionicons name={group.icon} size={18} color="#171717" />
+          <Ionicons name={group.icon} size={18} color="#24223F" />
           <Text className="text-base font-semibold text-neutral-900">{group.title}</Text>
         </View>
         <Text className="text-lg text-neutral-500">{open ? "⌄" : "›"}</Text>
@@ -115,7 +115,7 @@ export default function MorePage() {
   const syncBadge = useSyncBadge();
 
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-neutral-50">
       <PageHeader title="Lainnya" />
       <ScrollView className="flex-1" contentContainerClassName="py-3">
         <View className="mb-4 border-y border-neutral-200">

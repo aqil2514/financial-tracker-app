@@ -30,7 +30,7 @@ export function LabelForm({
                   className="flex-row items-center gap-1.5 rounded-md border border-red-200 px-4 py-3"
                   onPress={onDelete}
                 >
-                  <Ionicons name="trash-outline" size={18} color="#dc2626" />
+                  <Ionicons name="trash-outline" size={18} color="#E5533D" />
                   <Text className="font-medium text-red-600">Hapus</Text>
                 </Pressable>
                 <Pressable

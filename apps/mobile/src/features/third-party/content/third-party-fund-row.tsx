@@ -29,7 +29,7 @@ export function ThirdPartyFundRow({
         <Ionicons
           name={isIn ? "arrow-down-circle-outline" : "arrow-up-circle-outline"}
           size={22}
-          color={isIn ? "#16a34a" : "#dc2626"}
+          color={isIn ? "#13A37C" : "#E5533D"}
         />
         <View className="flex-1 gap-0.5">
           <Text className="text-sm font-medium text-neutral-900" numberOfLines={1}>
@@ -53,7 +53,7 @@ export function ThirdPartyFundRow({
         <Badge label={label} />
       </View>
       <Pressable hitSlop={8} onPress={onDelete}>
-        <Ionicons name="trash-outline" size={18} color="#dc2626" />
+        <Ionicons name="trash-outline" size={18} color="#E5533D" />
       </Pressable>
     </Pressable>
   );

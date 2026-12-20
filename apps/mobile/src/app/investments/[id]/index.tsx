@@ -25,7 +25,7 @@ export default function InvestmentDetailPage() {
     return (
       <>
         <Stack.Screen options={{ title: "Detail Investasi" }} />
-        <View className="flex-1 items-center justify-center bg-white px-4">
+        <View className="flex-1 items-center justify-center bg-neutral-50 px-4">
           <Text className="text-center text-neutral-500">
             {isLoading ? "Memuat..." : "Akun tidak ditemukan."}
           </Text>
@@ -58,7 +58,7 @@ export default function InvestmentDetailPage() {
     <>
       <Stack.Screen options={{ title: account.name }} />
       <ScrollView
-        className="flex-1 bg-white"
+        className="flex-1 bg-neutral-50"
         contentContainerClassName="gap-4 p-4"
         contentContainerStyle={{ paddingBottom: insets.bottom + 16 }}
       >

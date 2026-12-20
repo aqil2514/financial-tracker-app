@@ -86,7 +86,7 @@ export default function SellForexPage() {
   return (
     <>
       <Stack.Screen options={{ title: "Jual Valas" }} />
-      <KeyboardAwareScrollView className="flex-1 bg-white" contentContainerClassName="gap-4 p-4 pb-12" bottomOffset={20}>
+      <KeyboardAwareScrollView className="flex-1 bg-neutral-50" contentContainerClassName="gap-4 p-4 pb-12" bottomOffset={20}>
         {holding ? (
           <>
             <Text className="text-sm text-neutral-500">Akun: {holding.name}</Text>

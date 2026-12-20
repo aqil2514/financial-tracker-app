@@ -11,7 +11,7 @@ export function TrendCard() {
 
   return (
     <View className="gap-2">
-      <Text className="text-sm font-semibold text-neutral-500">Tren {MONTHS} Bulan Terakhir</Text>
+      <Text className="text-base font-extrabold text-neutral-900">Arus kas {MONTHS} bulan</Text>
       {isLoading ? (
         <Skeleton className="h-[200px] w-full rounded-lg" />
       ) : isEmpty ? (
@@ -20,8 +20,8 @@ export function TrendCard() {
         <>
           <MonthlyBarChart rows={data} />
           <View className="flex-row items-center justify-center gap-4">
-            <Legend color="#16a34a" label="Pemasukan" />
-            <Legend color="#dc2626" label="Pengeluaran" />
+            <Legend color="#22B88F" label="Pemasukan" />
+            <Legend color="#FF7A59" label="Pengeluaran" />
           </View>
         </>
       )}

@@ -20,7 +20,7 @@ export function CategoryListItem({
 
   return (
     <Pressable
-      className="flex-row items-center justify-between rounded-lg border border-neutral-200 bg-white p-3"
+      className="flex-row items-center justify-between rounded-3xl border border-neutral-100 bg-white p-3"
       onPress={() =>
         router.push({ pathname: "/categories/[id]/edit", params: { id: category.id } })
       }

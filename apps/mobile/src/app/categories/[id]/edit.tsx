@@ -98,7 +98,7 @@ export default function EditCategoryPage() {
     <>
       <Stack.Screen options={{ title: "Edit Kategori" }} />
       <KeyboardAwareScrollView
-        className="flex-1 bg-white"
+        className="flex-1 bg-neutral-50"
         contentContainerClassName="p-4 pb-12"
         bottomOffset={20}
       >

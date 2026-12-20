@@ -32,7 +32,7 @@ export function ForexPurchaseRowItem({
           <Text className="text-sm font-medium text-neutral-900">{formatCurrency(purchase.amount)}</Text>
           {purchase.isDirect && <Badge label="Langsung" />}
         </View>
-        {onPress && <Ionicons name="chevron-forward" size={16} color="#a3a3a3" />}
+        {onPress && <Ionicons name="chevron-forward" size={16} color="#A5A3BA" />}
       </View>
     </Pressable>
   );
@@ -66,7 +66,7 @@ export function ForexSaleRowItem({
           <Text className={`text-sm font-medium ${toneClass}`}>{formatSignedCurrency(sale.realizedPl)}</Text>
           <Text className="text-xs text-neutral-500">Average cost {formatCurrencyPrecise(sale.averageCost)}</Text>
         </View>
-        {onPress && <Ionicons name="chevron-forward" size={16} color="#a3a3a3" />}
+        {onPress && <Ionicons name="chevron-forward" size={16} color="#A5A3BA" />}
       </View>
     </Pressable>
   );

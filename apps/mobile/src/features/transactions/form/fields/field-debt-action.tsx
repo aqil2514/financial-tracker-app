@@ -50,7 +50,7 @@ export function FieldDebtAction({ control, ongoingDebts, direction }: FieldDebtA
                       <Ionicons
                         name={isChecked ? "checkbox" : "square-outline"}
                         size={20}
-                        color={isChecked ? "#171717" : "#a3a3a3"}
+                        color={isChecked ? "#24223F" : "#A5A3BA"}
                       />
                       <Text className="text-neutral-900">{formatDebtDate(debt.date)}</Text>
                     </View>

@@ -24,7 +24,7 @@ export function IconPickerField() {
               className="flex-row items-center gap-2 self-start rounded-md border border-neutral-300 px-3 py-2"
               onPress={() => sheetRef.current?.present()}
             >
-              {createElement(SelectedIcon, { size: 18, color: "#171717" })}
+              {createElement(SelectedIcon, { size: 18, color: "#24223F" })}
               <Text className="text-neutral-900">{field.value ?? "Pilih icon..."}</Text>
             </Pressable>
 
@@ -57,7 +57,7 @@ export function IconPickerField() {
                           sheetRef.current?.dismiss();
                         }}
                       >
-                        {createElement(OptionIcon, { size: 20, color: selected ? "white" : "#171717" })}
+                        {createElement(OptionIcon, { size: 20, color: selected ? "white" : "#24223F" })}
                       </Pressable>
                     );
                   })}

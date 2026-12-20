@@ -63,7 +63,7 @@ export function CategoryPeriodSection() {
             {formatShortDate(period.startDate)} - {formatShortDate(period.endDate)}
           </Text>
         </View>
-        <Ionicons name="chevron-down" size={18} color="#737373" />
+        <Ionicons name="chevron-down" size={18} color="#77758F" />
       </Pressable>
       <OptionPicker
         ref={pickerRef}
@@ -110,7 +110,7 @@ function PeriodPie({ summary }: { summary: { income: number; expense: number } }
   const rows = toPeriodPieRows(summary);
 
   return (
-    <View className="gap-3 rounded-lg border border-neutral-200 p-3">
+    <View className="gap-3 rounded-3xl border border-neutral-100 bg-white p-3">
       <BreakdownPie rows={rows} selectedKey={selectedKey} onSelect={setSelectedKey} />
 
       {rows.map((row) => {

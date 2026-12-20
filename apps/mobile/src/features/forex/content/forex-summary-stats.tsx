@@ -10,7 +10,7 @@ export function ForexSummaryStats({ accounts }: { accounts: ForexAccountSummary[
   const { pl, percent, toneClass } = computePl(totalValue, totalModal);
 
   return (
-    <View className="flex-row flex-wrap rounded-lg border border-neutral-200 bg-white px-4 py-2">
+    <View className="flex-row flex-wrap rounded-3xl border border-neutral-100 bg-white px-4 py-2">
       <StatItem label="Total Modal" value={formatCurrency(totalModal)} />
       <StatItem label="Total Nilai Terkini" value={formatCurrency(totalValue)} />
       <StatItem label="Total Unrealized P/L" value={formatSignedCurrency(pl)} toneClass={toneClass} />

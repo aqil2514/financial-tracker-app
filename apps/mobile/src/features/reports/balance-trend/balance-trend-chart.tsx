@@ -22,7 +22,7 @@ const MAX_X_LABELS = 5;
 const ANIMATION_MS = 1000;
 const TOOLTIP_WIDTH = 150;
 const TOOLTIP_HEIGHT = 48;
-const COLOR = "#2563eb";
+const COLOR = "#3FA9F5";
 
 interface BalanceTrendChartProps {
   points: BalanceTrendPoint[];
@@ -40,7 +40,7 @@ export function BalanceTrendChart({ points, granularity }: BalanceTrendChartProp
 
   return (
     <View
-      className="overflow-hidden rounded-lg border border-neutral-200 bg-white"
+      className="overflow-hidden rounded-3xl border border-neutral-100 bg-white"
       style={{ height: HEIGHT }}
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
     >
@@ -137,10 +137,10 @@ function BalanceTrendCanvas({ points, granularity, width }: BalanceTrendChartPro
               x2={width - PAD.right}
               y1={toY(tick)}
               y2={toY(tick)}
-              stroke="#e5e5e5"
+              stroke="#E3E1EE"
               strokeDasharray="3 3"
             />
-            <SvgText x={PAD.left - 8} y={toY(tick) + 4} fontSize={11} fill="#737373" textAnchor="end">
+            <SvgText x={PAD.left - 8} y={toY(tick) + 4} fontSize={11} fill="#77758F" textAnchor="end">
               {formatCurrencyShort(tick)}
             </SvgText>
           </G>
@@ -152,7 +152,7 @@ function BalanceTrendCanvas({ points, granularity, width }: BalanceTrendChartPro
             x={coords[index].x}
             y={HEIGHT - 8}
             fontSize={11}
-            fill="#737373"
+            fill="#77758F"
             textAnchor="middle"
           >
             {formatPointLabel(points[index].label, granularity)}
@@ -182,7 +182,7 @@ function BalanceTrendCanvas({ points, granularity, width }: BalanceTrendChartPro
               x2={coords[activeIndex].x}
               y1={PAD.top}
               y2={PAD.top + PLOT_HEIGHT}
-              stroke="#a3a3a3"
+              stroke="#A5A3BA"
               strokeDasharray="3 3"
             />
             <Circle

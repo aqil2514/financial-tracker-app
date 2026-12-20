@@ -69,7 +69,7 @@ export default function EditContactPage() {
     <>
       <Stack.Screen options={{ title: "Edit Kontak" }} />
       <KeyboardAwareScrollView
-        className="flex-1 bg-white"
+        className="flex-1 bg-neutral-50"
         contentContainerClassName="p-4 pb-12"
         bottomOffset={20}
       >

@@ -64,7 +64,7 @@ export function DebtListItem({
           <Ionicons
             name="chevron-down"
             size={16}
-            color="#737373"
+            color="#77758F"
             style={{ transform: [{ rotate: isExpanded ? "180deg" : "0deg" }] }}
           />
           <View className="flex-1">
@@ -91,7 +91,7 @@ export function DebtListItem({
         </View>
         {debt.status === "ongoing" && (
           <Pressable className="p-1" onPress={openActions} hitSlop={10}>
-            <Ionicons name="ellipsis-vertical" size={18} color="#737373" />
+            <Ionicons name="ellipsis-vertical" size={18} color="#77758F" />
           </Pressable>
         )}
       </Pressable>

@@ -18,7 +18,7 @@ export function AccountAccordionSection({
   const totalBalance = section.data.reduce((sum, account) => sum + account.balance, 0);
 
   return (
-    <View className="overflow-hidden rounded-lg border border-neutral-200">
+    <View className="overflow-hidden rounded-3xl border border-neutral-100 bg-white">
       <Pressable
         className="flex-row items-center justify-between bg-neutral-50 px-3 py-3"
         onPress={() => setOpen((prev) => !prev)}
@@ -28,10 +28,10 @@ export function AccountAccordionSection({
           <Text className="font-medium text-neutral-700">{formatCurrency(totalBalance)}</Text>
           {section.groupId != null && (
             <Pressable hitSlop={10} onPress={() => onEditGroup(section.groupId!)}>
-              <Ionicons name="pencil-outline" size={16} color="#737373" />
+              <Ionicons name="pencil-outline" size={16} color="#77758F" />
             </Pressable>
           )}
-          <Ionicons name={open ? "chevron-up" : "chevron-down"} size={18} color="#737373" />
+          <Ionicons name={open ? "chevron-up" : "chevron-down"} size={18} color="#77758F" />
         </View>
       </Pressable>
 

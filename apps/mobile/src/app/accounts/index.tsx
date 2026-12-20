@@ -20,7 +20,7 @@ export default function AccountsPage() {
   return (
     <>
       <Stack.Screen options={{ title: "Akun" }} />
-      <View className="flex-1 bg-white">
+      <View className="flex-1 bg-neutral-50">
         <View className="flex-row items-center justify-between border-b border-neutral-100 px-4 py-2">
           <Text className="text-sm text-neutral-700">
             Tampilkan akun nonaktif{inactiveCount > 0 ? ` (${inactiveCount})` : ""}

@@ -15,7 +15,7 @@ export function PeriodCard({ period }: { period: CategoryPeriodListItem }) {
 
   return (
     <Pressable
-      className="gap-2 rounded-lg border border-neutral-200 bg-white p-3"
+      className="gap-2 rounded-3xl border border-neutral-100 bg-white p-3"
       onPress={() =>
         router.push({ pathname: "/categories/periods/[id]/edit", params: { id: period.id } })
       }

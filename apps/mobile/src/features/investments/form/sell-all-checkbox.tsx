@@ -19,7 +19,7 @@ export function SellAllCheckbox({ checked, remainingUnit, unitLabel, onChange }:
       disabled={disabled}
       onPress={() => onChange(!checked)}
     >
-      <Ionicons name={checked ? "checkbox" : "square-outline"} size={22} color={checked ? "#171717" : "#737373"} />
+      <Ionicons name={checked ? "checkbox" : "square-outline"} size={22} color={checked ? "#24223F" : "#77758F"} />
       <Text className="text-sm text-neutral-700">
         {`Semua unit (${formatUnit(remainingUnit)} ${unitLabel || "unit"})`}
       </Text>

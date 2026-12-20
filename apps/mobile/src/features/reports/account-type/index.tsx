@@ -8,7 +8,7 @@ import { BreakdownPie } from "../shared/breakdown-pie";
 import { useBalancesByAccountType } from "./use-balances-by-account-type";
 
 // Palet sama dengan desktop (account-type/index.tsx).
-const ACCOUNT_TYPE_COLORS = ["#2563eb", "#f97316", "#22c55e", "#eab308", "#a855f7", "#ec4899"];
+const ACCOUNT_TYPE_COLORS = ["#3FA9F5", "#f97316", "#22B88F", "#eab308", "#a855f7", "#ec4899"];
 
 export function AccountTypeSection() {
   const { data: balances, isLoading } = useBalancesByAccountType();
@@ -26,11 +26,11 @@ export function AccountTypeSection() {
   if (isLoading) {
     return (
       <View className="gap-4">
-        <View className="h-[180px] items-center justify-center rounded-lg border border-neutral-200 p-3">
+        <View className="h-[180px] items-center justify-center rounded-3xl border border-neutral-100 bg-white p-3">
           <Skeleton className="size-[150px] rounded-full" />
         </View>
         {[0, 1, 2].map((i) => (
-          <View key={i} className="gap-2 rounded-lg border border-neutral-200 p-3">
+          <View key={i} className="gap-2 rounded-3xl border border-neutral-100 bg-white p-3">
             <Skeleton className="h-4 w-24" />
             <Skeleton className="h-7 w-40" />
             <Skeleton className="h-4 w-20" />
@@ -46,7 +46,7 @@ export function AccountTypeSection() {
 
   return (
     <View className="gap-4">
-      <View className="rounded-lg border border-neutral-200 p-3">
+      <View className="rounded-3xl border border-neutral-100 bg-white p-3">
         <BreakdownPie rows={rows} selectedKey={selectedKey} onSelect={setSelectedKey} />
       </View>
 

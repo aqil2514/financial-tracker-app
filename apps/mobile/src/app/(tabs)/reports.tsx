@@ -25,7 +25,7 @@ export default function ReportsPage() {
   // Hanya Cashflow yang terikat bulan (navigator di header); tab lain memakai
   // saldo saat ini atau rentang sendiri.
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-neutral-50">
       <PageHeader
         title={
           tab === "cashflow" ? (

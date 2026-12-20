@@ -38,7 +38,7 @@ export default function NewCategoryPeriodPage() {
     <>
       <Stack.Screen options={{ title: "Tambah Periode" }} />
       <KeyboardAwareScrollView
-        className="flex-1 bg-white"
+        className="flex-1 bg-neutral-50"
         contentContainerClassName="p-4 pb-12"
         bottomOffset={20}
       >

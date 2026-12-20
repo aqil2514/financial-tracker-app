@@ -6,10 +6,10 @@ import type { ThirdPartyAccountSummary } from "@/shared/third-party-funds";
 
 export function ThirdPartyAccountCard({ account }: { account: ThirdPartyAccountSummary }) {
   return (
-    <View className="gap-2 rounded-lg border border-neutral-200 bg-white p-3">
+    <View className="gap-2 rounded-3xl border border-neutral-100 bg-white p-3">
       <View className="flex-row items-center justify-between gap-2">
         <View className="flex-1 flex-row items-center gap-2">
-          <Ionicons name="people-outline" size={18} color="#171717" />
+          <Ionicons name="people-outline" size={18} color="#24223F" />
           <Text className="flex-1 font-medium text-neutral-900" numberOfLines={1}>
             {account.name}
           </Text>

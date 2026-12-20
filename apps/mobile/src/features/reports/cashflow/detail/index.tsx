@@ -16,7 +16,7 @@ export interface CashflowDetailTarget {
   groupKey: string | null;
 }
 
-const CHART_COLOR = { income: "#16a34a", expense: "#dc2626" } as const;
+const CHART_COLOR = { income: "#13A37C", expense: "#E5533D" } as const;
 const TYPE_LABEL = { income: "Pemasukan", expense: "Pengeluaran" } as const;
 
 export function CashflowDetail({ target, month }: { target: CashflowDetailTarget; month: string }) {
@@ -78,7 +78,7 @@ export function CashflowDetail({ target, month }: { target: CashflowDetailTarget
         isLoading ? undefined : <Text className="py-4 text-center text-neutral-500">Tidak ada transaksi.</Text>
       }
       renderSectionHeader={({ section }) => (
-        <Text className="bg-white py-2 text-sm font-semibold text-neutral-500">
+        <Text className="bg-neutral-50 py-2 text-sm font-bold text-neutral-500">
           {formatDateLabel(section.title)}
         </Text>
       )}

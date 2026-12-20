@@ -58,7 +58,7 @@ export function NumpadCalculator({ initialValue, onSubmit }: NumpadCalculatorPro
 
   return (
     <View className="gap-2">
-      <View className="rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2">
+      <View className="rounded-3xl border border-neutral-100 bg-neutral-50 px-3 py-2">
         <Text className="text-right text-xs text-neutral-500" numberOfLines={1}>
           {expression || " "}
         </Text>

@@ -19,7 +19,7 @@ export function CashflowColumn({ title, rows, isLoading, onRowPress }: CashflowC
 
   if (isLoading) {
     return (
-      <View className="gap-3 rounded-lg border border-neutral-200 p-3">
+      <View className="gap-3 rounded-3xl border border-neutral-100 bg-white p-3">
         <View className="flex-row items-center justify-between">
           <Text className="text-sm text-neutral-500">{title}</Text>
           <Skeleton className="h-5 w-24" />
@@ -35,7 +35,7 @@ export function CashflowColumn({ title, rows, isLoading, onRowPress }: CashflowC
   }
 
   return (
-    <View className="gap-3 rounded-lg border border-neutral-200 p-3">
+    <View className="gap-3 rounded-3xl border border-neutral-100 bg-white p-3">
       <View className="flex-row items-center justify-between">
         <Text className="text-sm text-neutral-500">{title}</Text>
         <Text className="font-semibold text-neutral-900">{formatCurrency(total)}</Text>

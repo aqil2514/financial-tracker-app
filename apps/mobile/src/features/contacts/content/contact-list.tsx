@@ -30,7 +30,7 @@ export function ContactList({ contacts, isLoading, hasAnyContact, onPress }: Con
           className="flex-row items-center gap-3 border-b border-neutral-100 px-4 py-3.5"
           onPress={() => onPress(item.id)}
         >
-          <Ionicons name="person-circle-outline" size={28} color="#737373" />
+          <Ionicons name="person-circle-outline" size={28} color="#77758F" />
           <View className="flex-1">
             <Text className="text-base text-neutral-900">{item.name}</Text>
             {item.note && (

@@ -42,14 +42,14 @@ describe("toPeriodPieRows", () => {
       ["income", 75],
       ["expense", 25],
     ]);
-    expect(rows[0].color).toBe("#22c55e");
-    expect(rows[1].color).toBe("#ef4444");
+    expect(rows[0].color).toBe("#22B88F");
+    expect(rows[1].color).toBe("#FF7A59");
   });
 
   it("irisan bernilai 0 dibuang dan warna tidak bergeser", () => {
     const rows = toPeriodPieRows({ income: 0, expense: 300 });
     expect(rows).toHaveLength(1);
-    expect(rows[0]).toMatchObject({ group_key: "expense", percent: 100, color: "#ef4444" });
+    expect(rows[0]).toMatchObject({ group_key: "expense", percent: 100, color: "#FF7A59" });
   });
 
   it("kosong: tanpa irisan", () => {

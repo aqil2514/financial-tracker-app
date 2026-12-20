@@ -30,7 +30,7 @@ export function CategoryAccordionSection({
     : () => setOpen((prev) => !prev);
 
   return (
-    <View className="overflow-hidden rounded-lg border border-neutral-200">
+    <View className="overflow-hidden rounded-3xl border border-neutral-100 bg-white">
       <Pressable className="flex-row items-center justify-between bg-white px-3 py-3" onPress={headerPress}>
         <View className="flex-row items-center gap-2">
           {categoryId != null ? (
@@ -52,11 +52,11 @@ export function CategoryAccordionSection({
                 router.push({ pathname: "/categories/[id]/edit", params: { id: categoryId } })
               }
             >
-              <Ionicons name="pencil-outline" size={16} color="#737373" />
+              <Ionicons name="pencil-outline" size={16} color="#77758F" />
             </Pressable>
           )}
           {!section.isStandalone && (
-            <Ionicons name={open ? "chevron-up" : "chevron-down"} size={18} color="#737373" />
+            <Ionicons name={open ? "chevron-up" : "chevron-down"} size={18} color="#77758F" />
           )}
         </View>
       </Pressable>

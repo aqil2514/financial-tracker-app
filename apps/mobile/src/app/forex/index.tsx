@@ -14,14 +14,14 @@ export default function ForexPage() {
     <>
       <Stack.Screen options={{ title: "Valas" }} />
       {!isLoading && accounts.length === 0 ? (
-        <View className="flex-1 items-center justify-center bg-white px-4">
+        <View className="flex-1 items-center justify-center bg-neutral-50 px-4">
           <Text className="text-center text-neutral-500">
             Belum ada akun valas. Buat lewat menu Akun dengan tipe Valas.
           </Text>
         </View>
       ) : (
         <ScrollView
-          className="flex-1 bg-white"
+          className="flex-1 bg-neutral-50"
           contentContainerClassName="gap-4 p-4"
           contentContainerStyle={{ paddingBottom: insets.bottom + 16 }}
         >

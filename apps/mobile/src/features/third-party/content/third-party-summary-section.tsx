@@ -19,7 +19,7 @@ export function ThirdPartySummarySection({ summary }: { summary: ThirdPartySumma
   return (
     <View className="gap-3">
       {[...byContact.entries()].map(([contactId, entry]) => (
-        <View key={contactId} className="gap-1.5 rounded-lg border border-neutral-200 bg-white p-3">
+        <View key={contactId} className="gap-1.5 rounded-3xl border border-neutral-100 bg-white p-3">
           <View className="flex-row items-center justify-between">
             <Text className="flex-1 font-semibold text-neutral-900" numberOfLines={1}>
               {entry.name}

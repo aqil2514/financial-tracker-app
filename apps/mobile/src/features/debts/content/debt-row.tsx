@@ -30,7 +30,7 @@ export function DebtRow({ debt }: { debt: ContactDebtRow }) {
           <Ionicons
             name="chevron-down"
             size={16}
-            color="#737373"
+            color="#77758F"
             style={{ transform: [{ rotate: isExpanded ? "180deg" : "0deg" }] }}
           />
           <View>

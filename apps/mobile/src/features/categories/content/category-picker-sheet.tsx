@@ -227,7 +227,7 @@ export const CategoryPickerSheet = forwardRef<CategoryPickerSheetRef, CategoryPi
             <View className="mb-2 flex-row items-center justify-between">
               <Text className="text-lg font-semibold text-neutral-900">Pilih Kategori</Text>
               <Pressable hitSlop={10} onPress={() => openCreate(null)}>
-                <Ionicons name="add-circle-outline" size={24} color="#171717" />
+                <Ionicons name="add-circle-outline" size={24} color="#24223F" />
               </Pressable>
             </View>
             <View className="mb-2">
@@ -272,7 +272,7 @@ export const CategoryPickerSheet = forwardRef<CategoryPickerSheetRef, CategoryPi
                   >
                     <Text className="text-neutral-900">{item.name}</Text>
                     {item.has_children > 0 && (
-                      <Ionicons name="chevron-forward" size={18} color="#a3a3a3" />
+                      <Ionicons name="chevron-forward" size={18} color="#A5A3BA" />
                     )}
                   </Pressable>
                 )}
@@ -294,7 +294,7 @@ export const CategoryPickerSheet = forwardRef<CategoryPickerSheetRef, CategoryPi
             <View className="mb-2 flex-row items-center justify-between">
               <View className="flex-row items-center gap-2">
                 <Pressable hitSlop={10} onPress={() => childSheetRef.current?.dismiss()}>
-                  <Ionicons name="chevron-back" size={20} color="#171717" />
+                  <Ionicons name="chevron-back" size={20} color="#24223F" />
                 </Pressable>
                 <Text className="text-lg font-semibold text-neutral-900">{activeParent?.name}</Text>
               </View>
@@ -302,7 +302,7 @@ export const CategoryPickerSheet = forwardRef<CategoryPickerSheetRef, CategoryPi
                 hitSlop={10}
                 onPress={() => activeParent && openCreate(activeParent.id)}
               >
-                <Ionicons name="add-circle-outline" size={24} color="#171717" />
+                <Ionicons name="add-circle-outline" size={24} color="#24223F" />
               </Pressable>
             </View>
             <BottomSheetFlatList

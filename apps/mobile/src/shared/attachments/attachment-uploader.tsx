@@ -35,7 +35,7 @@ export function AttachmentUploader({ transactionId }: { transactionId: string })
           disabled={isAdding}
           onPress={() => sheetRef.current?.present()}
         >
-          <Ionicons name="add" size={20} color="#737373" />
+          <Ionicons name="add" size={20} color="#77758F" />
           <Text className="text-xs text-neutral-500">Tambah</Text>
         </Pressable>
       </View>

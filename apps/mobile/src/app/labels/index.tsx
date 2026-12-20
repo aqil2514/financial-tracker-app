@@ -20,7 +20,7 @@ export default function LabelsPage() {
   return (
     <>
       <Stack.Screen options={{ title: "Label" }} />
-      <View className="flex-1 bg-white">
+      <View className="flex-1 bg-neutral-50">
         <View className="border-b border-neutral-100 px-4 py-3">
           <TextInput
             value={search}

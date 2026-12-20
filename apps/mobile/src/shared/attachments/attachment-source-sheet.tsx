@@ -91,7 +91,7 @@ export const AttachmentSourceSheet = forwardRef<AttachmentSourceSheetRef, Attach
               className="flex-row items-center gap-3 rounded-md border border-neutral-200 px-4 py-3"
               onPress={() => handleSelect(source.key)}
             >
-              <Ionicons name={source.icon} size={20} color="#171717" />
+              <Ionicons name={source.icon} size={20} color="#24223F" />
               <Text className="text-neutral-900">{source.label}</Text>
             </Pressable>
           ))}

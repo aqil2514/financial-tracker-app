@@ -47,7 +47,7 @@ export function LineSeriesChart({ labels, titles, series, showLegend }: LineSeri
 
   return (
     <View
-      className="overflow-hidden rounded-lg border border-neutral-200 bg-white"
+      className="overflow-hidden rounded-3xl border border-neutral-100 bg-white"
       style={{ height }}
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
     >
@@ -146,10 +146,10 @@ function LineSeriesCanvas({
               x2={width - PAD.right}
               y1={toY(tick)}
               y2={toY(tick)}
-              stroke="#e5e5e5"
+              stroke="#E3E1EE"
               strokeDasharray="3 3"
             />
-            <SvgText x={PAD.left - 8} y={toY(tick) + 4} fontSize={11} fill="#737373" textAnchor="end">
+            <SvgText x={PAD.left - 8} y={toY(tick) + 4} fontSize={11} fill="#77758F" textAnchor="end">
               {formatCurrencyShort(tick)}
             </SvgText>
           </G>
@@ -161,7 +161,7 @@ function LineSeriesCanvas({
             x={toX(index)}
             y={HEIGHT - 8}
             fontSize={11}
-            fill="#737373"
+            fill="#77758F"
             textAnchor="middle"
           >
             {labels[index]}
@@ -174,7 +174,7 @@ function LineSeriesCanvas({
             x2={toX(activeIndex)}
             y1={PAD.top}
             y2={PAD.top + PLOT_HEIGHT}
-            stroke="#a3a3a3"
+            stroke="#A5A3BA"
             strokeDasharray="3 3"
           />
         )}

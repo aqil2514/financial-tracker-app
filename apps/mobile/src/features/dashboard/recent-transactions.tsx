@@ -8,7 +8,7 @@ export function RecentTransactions() {
 
   return (
     <View className="gap-2">
-      <Text className="text-sm font-semibold text-neutral-500">Transaksi Terbaru</Text>
+      <Text className="text-base font-extrabold text-neutral-900">Baru saja</Text>
       {isLoading ? (
         [0, 1, 2].map((i) => <Skeleton key={i} className="h-24 w-full rounded-lg" />)
       ) : transactions.length === 0 ? (
