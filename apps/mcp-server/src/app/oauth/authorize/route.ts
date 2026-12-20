@@ -14,7 +14,7 @@ function renderForm(params: {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hubungkan ke Financial App</title>
+  <title>Hubungkan ke Kantong Warna</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f5; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 1rem; }
@@ -31,7 +31,7 @@ function renderForm(params: {
 </head>
 <body>
   <div class="card">
-    <h1>Hubungkan ke Financial App</h1>
+    <h1>Hubungkan ke Kantong Warna</h1>
     <p>Masukkan token sinkronisasi (sama dengan yang dipakai di Settings aplikasi desktop) untuk melanjutkan.</p>
     <form method="GET" action="/oauth/authorize">
       <input type="hidden" name="redirect_uri" value="${params.redirectUri}">

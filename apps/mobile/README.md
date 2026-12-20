@@ -1,4 +1,4 @@
-# Finansial Tracker — Mobile
+# Kantong Warna — Mobile
 
 Versi mobile (Expo/React Native) dari aplikasi pelacak keuangan pribadi. Bagian dari monorepo `financial-app` (`apps/desktop`, `apps/mobile`, `apps/mcp-server`, `apps/worker`). Data tersimpan lokal via SQLite (`expo-sqlite`), tanpa cloud sync — murni on-device.
 

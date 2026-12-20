@@ -63,7 +63,7 @@ jobs:
         with:
           projectPath: apps/desktop
           tagName: ${{ github.ref_name }}
-          releaseName: "Financial App ${{ github.ref_name }}"
+          releaseName: "Kantong Warna ${{ github.ref_name }}"
           releaseBody: ${{ steps.release_notes.outputs.body }}
           releaseDraft: true
           prerelease: false

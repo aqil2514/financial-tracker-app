@@ -9,7 +9,7 @@ import { Toaster } from "@/components/ui/sonner";
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: "Financial App",
+  title: "Kantong Warna",
   description: "Personal finance tracker desktop app",
 };
 

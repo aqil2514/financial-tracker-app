@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Financial App",
+  "productName": "Kantong Warna",
   "version": "0.1.0",
   "identifier": "com.windows.financial-app",
   "build": {
@@ -13,7 +13,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "Financial App",
+        "title": "Kantong Warna",
         "width": 1100,
         "height": 720,
         "url": "/dashboard"
@@ -32,6 +32,11 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "windows": {
+      "wix": {
+        "upgradeCode": "78a38682-c516-58b8-a259-49ce3313325e"
+      }
+    }
   }
 }
