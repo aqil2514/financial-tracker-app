@@ -13,8 +13,8 @@ export function ChartTooltip({
   return (
     <div className="bg-popover rounded-lg border p-3 text-sm shadow-md">
       <p className="font-medium">{row.month}</p>
-      <p className="text-green-600">Pemasukan: {formatCurrency(row.income, "IDR")}</p>
-      <p className="text-red-600">Pengeluaran: {formatCurrency(row.expense, "IDR")}</p>
+      <p className="text-income">Pemasukan: {formatCurrency(row.income, "IDR")}</p>
+      <p className="text-expense">Pengeluaran: {formatCurrency(row.expense, "IDR")}</p>
     </div>
   );
 }

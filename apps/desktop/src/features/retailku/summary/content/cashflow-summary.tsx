@@ -68,10 +68,10 @@ export function CashflowSummaryTab() {
           {data.data.map((row) => (
             <TableRow key={row.date}>
               <TableCell>{row.date}</TableCell>
-              <TableCell className="text-right text-green-600">
+              <TableCell className="text-right text-income">
                 {formatCurrency(row.inflow, "IDR")}
               </TableCell>
-              <TableCell className="text-right text-red-600">
+              <TableCell className="text-right text-expense">
                 {formatCurrency(row.outflow, "IDR")}
               </TableCell>
               <TableCell className="text-right font-medium">
@@ -96,9 +96,9 @@ function SummaryCard({
 }) {
   const toneClass =
     tone === "income"
-      ? "text-green-600"
+      ? "text-income"
       : tone === "expense"
-        ? "text-red-600"
+        ? "text-expense"
         : "text-blue-600";
   return (
     <div className="rounded-lg border p-4">

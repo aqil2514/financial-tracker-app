@@ -61,7 +61,7 @@ function SummaryBlock({
   count: number;
   tone: "receivable" | "payable";
 }) {
-  const toneClass = tone === "receivable" ? "text-green-600" : "text-red-600";
+  const toneClass = tone === "receivable" ? "text-income" : "text-expense";
 
   return (
     <div className="space-y-1 rounded-md border p-3">

@@ -112,7 +112,7 @@ export function ThirdPartyFundList() {
           <ul className="divide-y">
             {funds.map((fund) => {
               const Icon = fund.direction === "in" ? ArrowUpCircle : ArrowDownCircle;
-              const iconColor = fund.direction === "in" ? "text-emerald-600" : "text-red-600";
+              const iconColor = fund.direction === "in" ? "text-emerald-600" : "text-expense";
               // Edit HANYA utk baris direct (income/expense, 1 baris per
               // transaksi) -- baris transfer (2 baris berpasangan out+in)
               // BELUM didukung dialog edit ringkas ini, lihat

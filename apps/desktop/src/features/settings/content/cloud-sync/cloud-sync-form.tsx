@@ -108,7 +108,7 @@ export function CloudSyncForm() {
         </Button>
       </div>
       {testState.status === "success" && (
-        <p className="text-sm text-green-600">Berhasil terhubung ke Worker.</p>
+        <p className="text-sm text-income">Berhasil terhubung ke Worker.</p>
       )}
       {testState.status === "error" && (
         <p className="text-destructive text-sm">
@@ -144,7 +144,7 @@ export function CloudSyncForm() {
           </p>
         )}
         {backfillState.status === "done" && (
-          <p className="text-sm text-green-600">
+          <p className="text-sm text-income">
             Selesai — {backfillState.summary.pushed} terkirim,{" "}
             {backfillState.summary.rejected} ditolak Worker,{" "}
             {backfillState.summary.failed} gagal (cek koneksi).

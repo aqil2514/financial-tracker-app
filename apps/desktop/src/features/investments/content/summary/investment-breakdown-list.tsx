@@ -24,7 +24,7 @@ export function InvestmentBreakdownList({ investmentAccounts }: { investmentAcco
       {investmentAccounts.map((account) => {
         const marketValue = marketValueByAccountId.get(account.id) ?? 0;
         const pl = marketValue - account.balance;
-        const plColor = pl >= 0 ? "text-green-600" : "text-red-600";
+        const plColor = pl >= 0 ? "text-income" : "text-expense";
 
         return (
           <li

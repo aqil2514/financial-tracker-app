@@ -4,6 +4,7 @@ import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis } from "recharts";
 
 import { useMonthlySummary } from "@/features/reports";
 import { ChartTooltip } from "./chart-tooltip";
+import { EXPENSE_COLOR, INCOME_COLOR } from "@/lib/kantong-palette";
 
 const MONTHS = 6;
 
@@ -18,11 +19,11 @@ export function ChartContent() {
 
   return (
     <ResponsiveContainer width="100%" height="100%">
-      <BarChart data={data}>
-        <XAxis dataKey="month" tick={{ fontSize: 12 }} />
-        <Tooltip content={<ChartTooltip />} />
-        <Bar dataKey="income" fill="#16a34a" radius={4} />
-        <Bar dataKey="expense" fill="#dc2626" radius={4} />
+      <BarChart data={data} barGap={4}>
+        <XAxis dataKey="month" tick={{ fontSize: 12 }} axisLine={false} tickLine={false} />
+        <Tooltip content={<ChartTooltip />} cursor={{ fill: "var(--muted)", radius: 12 }} />
+        <Bar dataKey="income" fill={INCOME_COLOR} radius={8} maxBarSize={22} />
+        <Bar dataKey="expense" fill={EXPENSE_COLOR} radius={8} maxBarSize={22} />
       </BarChart>
     </ResponsiveContainer>
   );

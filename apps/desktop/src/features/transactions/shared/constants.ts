@@ -4,16 +4,19 @@ export const typeConfig = {
   income: {
     label: "Pemasukan",
     icon: ArrowUpCircle,
-    className: "text-green-600",
+    className: "text-income",
+    bgClassName: "bg-mint",
   },
   expense: {
     label: "Pengeluaran",
     icon: ArrowDownCircle,
-    className: "text-red-600",
+    className: "text-expense",
+    bgClassName: "bg-coral",
   },
   transfer: {
     label: "Transfer",
     icon: ArrowLeftRight,
-    className: "text-blue-600",
+    className: "text-sky",
+    bgClassName: "bg-sky",
   },
 };

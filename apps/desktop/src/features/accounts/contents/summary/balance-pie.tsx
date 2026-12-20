@@ -6,9 +6,10 @@ import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { QueryState } from "@/components/query-state";
 import { formatCurrency } from "@/lib/format-currency";
 import { ChartTooltip } from "./chart-tooltip";
+import { CHART_COLORS } from "@/lib/kantong-palette";
 
 const TOP_N = 5;
-const COLORS = ["#2563eb", "#22c55e", "#f97316", "#eab308", "#a855f7"];
+const COLORS = CHART_COLORS;
 
 interface BalanceRow {
   name: string;

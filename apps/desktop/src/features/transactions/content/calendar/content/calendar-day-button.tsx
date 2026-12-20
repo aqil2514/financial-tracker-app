@@ -33,8 +33,8 @@ export function DayButtonWithSummary(props: DayButtonProps) {
             isSelected
               ? "text-primary-foreground"
               : dayNet >= 0
-                ? "text-green-600"
-                : "text-red-600"
+                ? "text-income"
+                : "text-expense"
           }`}
         >
           {dayNet >= 0 ? "+" : ""}

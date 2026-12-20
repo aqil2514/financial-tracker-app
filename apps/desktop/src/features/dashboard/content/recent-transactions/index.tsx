@@ -8,13 +8,15 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useRecentTransactions } from "./use-recent-transactions";
 import { ListContent } from "./list-content";
 
+const LIMIT = 7;
+
 export function RecentTransactionsCard() {
-  const { isLoading, error } = useRecentTransactions();
+  const { isLoading, error } = useRecentTransactions(LIMIT);
 
   return (
-    <Card>
+    <Card className="rounded-3xl">
       <CardHeader className="flex items-center justify-between">
-        <CardTitle>Transaksi Terbaru</CardTitle>
+        <CardTitle className="text-lg">Baru saja</CardTitle>
         <Button
           variant="ghost"
           size="sm"
@@ -24,7 +26,7 @@ export function RecentTransactionsCard() {
           Lihat semua
         </Button>
       </CardHeader>
-      <CardContent className="space-y-3">
+      <CardContent className="space-y-1">
         <QueryState isLoading={isLoading} error={error} />
         <ListContent />
       </CardContent>

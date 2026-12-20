@@ -28,7 +28,7 @@ export function ForexAccountCard({
   const hasRate = rate > 0;
   const value = unit * rate;
   const pl = value - account.balance;
-  const plColor = pl >= 0 ? "text-green-600" : "text-red-600";
+  const plColor = pl >= 0 ? "text-income" : "text-expense";
 
   return (
     <Card

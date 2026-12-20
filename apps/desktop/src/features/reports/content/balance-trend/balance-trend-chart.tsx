@@ -14,6 +14,7 @@ import { QueryState } from "@/components/query-state";
 import { formatCompactNotation } from "@/lib/format";
 import { formatCurrency } from "@/lib/format-currency";
 import type { BalanceTrendPoint, Granularity } from "./use-balance-trend";
+import { KANTONG } from "@/lib/kantong-palette";
 
 function formatPointLabel(label: string, granularity: Granularity) {
   if (granularity === "day") {
@@ -89,7 +90,7 @@ export function BalanceTrendChart({
                 <span className="text-muted-foreground text-sm">
                   {formatCurrency(first.balance, "IDR")} → {formatCurrency(last.balance, "IDR")}
                 </span>
-                <span className={`font-semibold ${isUp ? "text-green-600" : "text-red-600"}`}>
+                <span className={`font-semibold ${isUp ? "text-income" : "text-expense"}`}>
                   {isUp ? "+" : ""}
                   {formatCurrency(change, "IDR")}
                 </span>
@@ -102,8 +103,8 @@ export function BalanceTrendChart({
               <AreaChart data={chartData}>
                 <defs>
                   <linearGradient id="balanceTrendFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#2563eb" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#2563eb" stopOpacity={0} />
+                    <stop offset="5%" stopColor={KANTONG.grape} stopOpacity={0.3} />
+                    <stop offset="95%" stopColor={KANTONG.grape} stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -117,8 +118,8 @@ export function BalanceTrendChart({
                 <Area
                   type="monotone"
                   dataKey="balance"
-                  stroke="#2563eb"
-                  strokeWidth={2}
+                  stroke={KANTONG.grape}
+                  strokeWidth={3}
                   fill="url(#balanceTrendFill)"
                 />
               </AreaChart>

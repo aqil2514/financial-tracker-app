@@ -3,6 +3,7 @@
 import { Suspense } from "react";
 import { PageContainer } from "@/components/page-container";
 import {
+  DeepLinkCreateDialog,
   DeepLinkEditDialog,
   TransactionsContent,
   TransactionsDialogProvider,
@@ -27,6 +28,7 @@ export default function TransactionsPage() {
 
           <Suspense fallback={null}>
             <DeepLinkEditDialog />
+            <DeepLinkCreateDialog />
           </Suspense>
         </RetailkuDialogProvider>
       </TransactionsDialogProvider>

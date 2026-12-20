@@ -47,7 +47,7 @@ export function BalanceConsistencyCheckDialog() {
           {isPending && <p className="text-muted-foreground text-sm">Memeriksa...</p>}
 
           {!isPending && result && result.length === 0 && (
-            <p className="text-sm text-green-600">
+            <p className="text-sm text-income">
               Tidak ditemukan transaksi yang drift. Semua transaksi pada akun Utang-Piutang
               dan Investasi punya data rincian pendamping yang konsisten.
             </p>

@@ -7,16 +7,9 @@ import { QueryState } from "@/components/query-state";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { formatCurrency } from "@/lib/format-currency";
 import { useCashflowBreakdown, type CashflowGroupBy } from "./use-cashflow-breakdown";
+import { CHART_COLORS } from "@/lib/kantong-palette";
 
-const COLORS = [
-  "#ef4444",
-  "#f97316",
-  "#eab308",
-  "#facc15",
-  "#84cc16",
-  "#22c55e",
-  "#38bdf8",
-];
+const COLORS = CHART_COLORS;
 
 function ChartTooltip({
   active,

@@ -35,7 +35,7 @@ export function SalesHistoryTable({ accountId }: { accountId: string }) {
             <TableCell className="text-right">{formatRate(sale.rate)}</TableCell>
             <TableCell className="text-right">{formatRate(sale.average_cost_per_unit)}</TableCell>
             <TableCell
-              className={`text-right font-medium ${sale.realized_pl >= 0 ? "text-green-600" : "text-red-600"}`}
+              className={`text-right font-medium ${sale.realized_pl >= 0 ? "text-income" : "text-expense"}`}
             >
               {sale.realized_pl >= 0 ? "+" : ""}
               {formatCurrency(sale.realized_pl, "IDR")}

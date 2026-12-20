@@ -19,8 +19,8 @@ import { useAccountDetail } from "../detail-context";
 import { useTransactionById } from "./use-transaction-by-id";
 
 const typeConfig = {
-  income: { icon: ArrowUpCircle, label: "Pemasukan", className: "text-green-600" },
-  expense: { icon: ArrowDownCircle, label: "Pengeluaran", className: "text-red-600" },
+  income: { icon: ArrowUpCircle, label: "Pemasukan", className: "text-income" },
+  expense: { icon: ArrowDownCircle, label: "Pengeluaran", className: "text-expense" },
   transfer: { icon: ArrowLeftRight, label: "Transfer", className: "text-blue-600" },
 };
 

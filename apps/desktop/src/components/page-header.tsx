@@ -14,9 +14,9 @@ export function PageHeader({
   ...props
 }: PageHeaderProps) {
   return (
-    <div className={`flex items-center justify-between gap-4 ${className ?? ""}`} {...props}>
+    <div className={`flex flex-wrap items-center justify-between gap-4 ${className ?? ""}`} {...props}>
       <div className="grid gap-1">
-        <h1 className="text-2xl font-semibold">{title}</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{title}</h1>
         {description && <p className="text-muted-foreground text-sm">{description}</p>}
       </div>
       {actions}

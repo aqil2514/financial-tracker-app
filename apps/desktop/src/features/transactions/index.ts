@@ -18,7 +18,12 @@ export {
   useMonthSummary,
   monthSummaryQueryKey,
 } from "./content/calendar";
-export { TransactionsPageProvider, useTransactionsPage, DeepLinkEditDialog } from "./page";
+export {
+  TransactionsPageProvider,
+  useTransactionsPage,
+  DeepLinkEditDialog,
+  DeepLinkCreateDialog,
+} from "./page";
 export { TransactionsHeader } from "./header";
 export { TransactionsContent } from "./content";
 export { TransactionsDialogProvider, useTransactionsDialog, TransactionsDialogs } from "./dialog";

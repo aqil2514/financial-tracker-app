@@ -29,12 +29,12 @@ menulis kode lalu menyusun ulang belakangan begitu terasa berantakan.
 **Contoh konkret — halaman Dashboard** (`features/dashboard/`):
 
 - **Header**: `DashboardHeader` (`header/index.tsx`) — membungkus
-  `PageHeader` dengan judul "Dashboard" + deskripsi "Ringkasan kondisi
-  keuangan Anda", tidak ada aksi (tidak ada tombol di slot `actions`).
+  `PageHeader` dengan judul "Beranda" + deskripsi "Ringkasan kantong dan
+  arus uangmu", tidak ada aksi (tidak ada tombol di slot `actions`).
 - **Content**: `DashboardContent` (`content/index.tsx`) — SEMUA card di
-  bawahnya: "Total Saldo", "Bulan Ini", chart "Tren 6 Bulan Terakhir", dan
-  list "Transaksi Terbaru". Semuanya masuk content, walau ada 4 card
-  berbeda — bukan berarti tiap card otomatis jadi bagian layout tersendiri
+  bawahnya: kartu selisih bulan ini, "Total saldo", "Kantong uang",
+  "Pengeluaran per kategori", chart "Arus kas 6 bulan", dan list "Baru
+  saja". Semuanya masuk content, walau ada banyak card berbeda — bukan berarti tiap card otomatis jadi bagian layout tersendiri
   (lihat "Kapan TIDAK perlu dipecah lebih jauh" di bawah).
 - **Footer**: tidak ada di halaman ini.
 - **Dialog**: tidak ada di halaman ini.
@@ -44,7 +44,7 @@ menulis kode lalu menyusun ulang belakangan begitu terasa berantakan.
 ```tsx
 export default function DashboardPage() {
   return (
-    <PageContainer>
+    <PageContainer maxWidth="6xl">
       <DashboardHeader />
       <DashboardContent />
     </PageContainer>

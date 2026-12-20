@@ -6,47 +6,71 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  /* Tema "Kantong Warna" (Des 2026): latar ungu muda, kartu putih,
+   * aksen navy + palet kantong (coral, grape, sky, mint, sun, pink).
+   * Mockup: /mnt/project-files/financial-app/redesign/C-kantong-warna-*.png */
   color-scheme: light dark;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background: #f2f1f8;
+  --foreground: #24223f;
+  --card: #ffffff;
+  --card-foreground: #24223f;
+  --popover: #ffffff;
+  --popover-foreground: #24223f;
+  --primary: #2e2b5f;
+  --primary-foreground: #ffffff;
+  --secondary: #eceaf6;
+  --secondary-foreground: #2e2b5f;
+  --muted: #eceaf6;
+  --muted-foreground: #6f6d89;
+  --accent: #eceaf6;
+  --accent-foreground: #24223f;
+  --destructive: #e5533d;
+  --border: #e3e1ee;
+  --input: #dad7e8;
+  --ring: #7c5cff;
+  --chart-1: #7c5cff;
+  --chart-2: #ff7a59;
+  --chart-3: #3fa9f5;
+  --chart-4: #22b88f;
+  --chart-5: #ffbe2e;
+  --radius: 1rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #24223f;
+  --sidebar-primary: #2e2b5f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eceaf6;
+  --sidebar-accent-foreground: #24223f;
+  --sidebar-border: #e3e1ee;
+  --sidebar-ring: #7c5cff;
+
+  /* Palet kantong + makna uang masuk/keluar. */
+  --kantong-coral: #ff7a59;
+  --kantong-grape: #7c5cff;
+  --kantong-sky: #3fa9f5;
+  --kantong-mint: #22b88f;
+  --kantong-sun: #ffbe2e;
+  --kantong-pink: #f25c9b;
+  --kantong-navy: #2e2b5f;
+  --income: #13a37c;
+  --expense: #e5533d;
 }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-feature-settings: "tnum";
 }
 
 @theme inline {
+  --color-coral: var(--kantong-coral);
+  --color-grape: var(--kantong-grape);
+  --color-sky: var(--kantong-sky);
+  --color-mint: var(--kantong-mint);
+  --color-sun: var(--kantong-sun);
+  --color-pink: var(--kantong-pink);
+  --color-navy: var(--kantong-navy);
+  --color-income: var(--income);
+  --color-expense: var(--expense);
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -90,37 +114,40 @@ body {
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #15142b;
+  --foreground: #eeedf7;
+  --card: #1e1c3a;
+  --card-foreground: #eeedf7;
+  --popover: #1e1c3a;
+  --popover-foreground: #eeedf7;
+  --primary: #a895ff;
+  --primary-foreground: #15142b;
+  --secondary: #2a2849;
+  --secondary-foreground: #eeedf7;
+  --muted: #2a2849;
+  --muted-foreground: #a3a1bd;
+  --accent: #2a2849;
+  --accent-foreground: #eeedf7;
+  --destructive: #ff8a73;
+  --border: rgb(255 255 255 / 10%);
+  --input: rgb(255 255 255 / 15%);
+  --ring: #a895ff;
+  --chart-1: #a895ff;
+  --chart-2: #ff8f73;
+  --chart-3: #63bcff;
+  --chart-4: #3fd3a8;
+  --chart-5: #ffcb55;
+  --sidebar: #1e1c3a;
+  --sidebar-foreground: #eeedf7;
+  --sidebar-primary: #a895ff;
+  --sidebar-primary-foreground: #15142b;
+  --sidebar-accent: #2a2849;
+  --sidebar-accent-foreground: #eeedf7;
+  --sidebar-border: rgb(255 255 255 / 10%);
+  --sidebar-ring: #a895ff;
+  --kantong-navy: #2a2770;
+  --income: #3fd3a8;
+  --expense: #ff8f73;
 }
 
 @layer base {

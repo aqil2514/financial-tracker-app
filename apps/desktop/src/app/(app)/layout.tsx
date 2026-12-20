@@ -1,26 +1,18 @@
-import { AppSidebar } from "@/components/app-sidebar";
-import {
-  SidebarInset,
-  SidebarProvider,
-  SidebarTrigger,
-} from "@/components/ui/sidebar";
-import { Separator } from "@/components/ui/separator";
+import { AppBottomNav, AppMobileHeader, AppTopNav } from "@/components/app-nav";
 
+/** Kerangka tema "Kantong Warna": menu atas di desktop, menu bawah di
+ * layar sempit (lihat components/app-nav). Menggantikan sidebar lama. */
 export default function AppLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <SidebarProvider>
-      <AppSidebar />
-      <SidebarInset>
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b px-4">
-          <SidebarTrigger />
-          <Separator orientation="vertical" className="h-4" />
-        </header>
-        <div className="flex-1 overflow-auto p-6">{children}</div>
-      </SidebarInset>
-    </SidebarProvider>
+    <div className="bg-background min-h-svh">
+      <AppTopNav />
+      <AppMobileHeader />
+      <main className="px-4 pt-5 pb-28 sm:px-6 md:pt-8 md:pb-12">{children}</main>
+      <AppBottomNav />
+    </div>
   );
 }
