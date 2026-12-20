@@ -25,3 +25,15 @@ Dipilih 20 Des 2026 dari tiga arah (Kantong Ceria, Navy Malam, Catatan Jujur). D
 | --- | --- |
 | [`landing-kantong-ceria/desktop.png`](landing-kantong-ceria/desktop.png) | Landing page satu halaman penuh, lebar desktop (1440 px). |
 | [`landing-kantong-ceria/hp.png`](landing-kantong-ceria/hp.png) | Landing page satu halaman penuh, lebar HP (390 px). |
+
+## Ikon: Kantong Isi Warna (Navy dan Coral)
+
+Dipilih 20 Des 2026 dari tiga ikon (Celengan Gradien, Kantong Isi Warna, Monogram k), lalu dari tiga varian warna datar (Navy dan Coral, Krem dan Navy, Kantong Jins). Bentuknya saku berisi tiga kartu, warnanya datar tanpa gradien, kilap, atau bayangan. Dipakai untuk ikon desktop (Tauri), ikon Android (termasuk adaptive dan monokrom), favicon landing, dan logo di menu aplikasi desktop.
+
+| File | Isi |
+| --- | --- |
+| [`ikon-kantong-isi-warna/ikon.svg`](ikon-kantong-isi-warna/ikon.svg) | Sumber ikon (1024 x 1024) dengan jahitan, untuk ukuran 64 px ke atas. |
+| [`ikon-kantong-isi-warna/ikon-kecil.svg`](ikon-kantong-isi-warna/ikon-kecil.svg) | Versi tanpa jahitan untuk ukuran 48 px ke bawah (favicon, logo menu). |
+| [`ikon-kantong-isi-warna/mockup.png`](ikon-kantong-isi-warna/mockup.png) | Ikon di berbagai ukuran: aplikasi, taskbar, favicon, layar utama Android, dan logo menu. |
+
+Warna: latar navy `#2e2b5f`, kantong coral `#e8775a`, kartu `#4a90c9`, `#f2b84b`, `#3a9e7e`, jahitan `#fbe9df`.
