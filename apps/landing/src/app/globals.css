@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Tema "Kantong Warna", sama dengan apps/desktop/src/app/globals.css.
+ * Mockup landing: /mnt/project-files/financial-app/landing/A-kantong-ceria-*.png */
+:root {
+  --background: #f2f1f8;
+  --foreground: #24223f;
+  --muted-foreground: #6f6d89;
+  --border: #e3e1ee;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted-foreground);
+  --color-line: var(--border);
+  --color-card: #ffffff;
+  --color-coral: #ff7a59;
+  --color-grape: #7c5cff;
+  --color-sky: #3fa9f5;
+  --color-mint: #22b88f;
+  --color-sun: #ffbe2e;
+  --color-pink: #f25c9b;
+  --color-navy: #2e2b5f;
+  --color-teal: #16a6a0;
+  --color-income: #13a37c;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* "Bibir" kantong: lengkung terang di bagian atas kartu berwarna. */
+.pocket {
+  position: relative;
+  overflow: hidden;
+}
+.pocket::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2.25rem;
+  background: rgb(255 255 255 / 0.15);
+  border-radius: inherit;
+  border-bottom-left-radius: 50% 100%;
+  border-bottom-right-radius: 50% 100%;
+  pointer-events: none;
+}

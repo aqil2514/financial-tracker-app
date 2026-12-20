@@ -1,6 +1,7 @@
 {
   "name": "financial-app",
   "private": true,
+  "license": "MIT",
   "workspaces": [
     "apps/*"
   ],
@@ -13,6 +14,8 @@
     "build:mobile-production": "npm run build:production --workspace=mobile",
     "dev:worker": "npm run dev --workspace=worker",
     "deploy:worker": "npm run deploy --workspace=worker",
+    "dev:landing": "npm run dev --workspace=landing",
+    "build:landing": "npm run build --workspace=landing",
     "test:desktop": "npm run test --workspace=desktop",
     "test:desktop:watch": "npm run test:watch --workspace=desktop",
     "import:money-manager": "npm run import:money-manager --prefix internal",
