@@ -28,6 +28,7 @@ import { DebtList, DesktopPreview, PhonePreview, PocketCard, POCKETS } from "@/c
 import { HeroDownloadButton } from "@/components/download-button";
 import { GithubMark } from "@/components/icons";
 import { PLATFORMS, REPO_URL, RELEASES_URL } from "@/lib/links";
+import { SITE_NAME } from "@/lib/site";
 
 const PLATFORM_ICON: Record<string, LucideIcon> = {
   windows: Monitor,
@@ -91,7 +92,7 @@ function Logo({ light = false }: { light?: boolean }) {
       >
         <PiggyBank className="size-[22px]" />
       </span>
-      <b className={`text-lg font-extrabold tracking-tight whitespace-nowrap ${light ? "text-white" : ""}`}>Financial App</b>
+      <b className={`text-lg font-extrabold tracking-tight whitespace-nowrap ${light ? "text-white" : ""}`}>{SITE_NAME}</b>
     </span>
   );
 }
@@ -142,7 +143,7 @@ function Hero() {
           Semua kantong uangmu, rapi di satu tempat.
         </h1>
         <p className="mt-4 text-base text-muted md:text-lg">
-          Catat transaksi, utang-piutang, investasi, dan valas. Di laptop dan HP Android, datanya tersimpan di perangkatmu sendiri.
+          Aplikasi pencatat keuangan pribadi untuk transaksi, utang-piutang, investasi, dan valas. Di laptop dan HP Android, datanya tersimpan di perangkatmu sendiri.
         </p>
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
           <HeroDownloadButton />
@@ -156,6 +157,7 @@ function Hero() {
             return (
               <span key={p.id} className="flex items-center gap-1.5">
                 <Icon className="size-4" /> {p.name}
+                {!p.href && " (segera)"}
               </span>
             );
           })}
@@ -163,7 +165,7 @@ function Hero() {
       </div>
 
       {/* Desktop: jendela aplikasi + HP + kantong melayang. HP saja di layar kecil. */}
-      <div className="relative hidden h-[700px] lg:block">
+      <div data-nosnippet className="relative hidden h-[700px] lg:block">
         <DesktopPreview className="absolute w-[760px]" style={{ top: 40, left: 0 }} />
         <PhonePreview className="absolute" style={{ top: 200, right: -16 }} />
         <PocketCard pocket={POCKETS[2]} className="absolute w-[190px] -rotate-[8deg]" style={{ top: -4, left: -32 }} />
@@ -251,12 +253,12 @@ function Debts() {
           <>
             “Dimas masih pinjam berapa?”
             <br />
-            Jawabannya langsung ada.
+            Catatan utang-piutang langsung menjawab.
           </>
         }
         lead="Cukup pindahkan uang ke akun utang-piutang seperti biasa. Aplikasi mengenali arah transfernya, mencatat kontaknya, dan menghitung sisanya. Cicilan sebagian juga dihitung, piutang terlama dilunasi lebih dulu."
       />
-      <div className="rounded-3xl bg-white px-6 py-6 shadow-[0_20px_50px_rgba(46,43,95,0.10)]">
+      <div data-nosnippet className="rounded-3xl bg-white px-6 py-6 shadow-[0_20px_50px_rgba(46,43,95,0.10)]">
         <div className="flex items-center justify-between">
           <b className="text-[17px]">Piutang per orang</b>
           <span className="num text-[22px] font-extrabold">Rp1.246.000</span>
@@ -307,7 +309,7 @@ function Sync() {
 
 function ChatPreview() {
   return (
-    <div aria-hidden className="text-[13.5px]">
+    <div aria-hidden data-nosnippet className="text-[13.5px]">
       <div className="flex justify-end">
         <div className="max-w-[80%] rounded-[18px] rounded-br-[4px] bg-grape px-3.5 py-2.5 text-white">
           Catat kopi 28 ribu pakai GoPay tadi pagi. Terus Dimas masih utang berapa?

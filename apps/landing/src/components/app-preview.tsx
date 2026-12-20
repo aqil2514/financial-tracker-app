@@ -157,6 +157,7 @@ export function DesktopPreview({ className = "", style }: { className?: string; 
   return (
     <div
       aria-hidden
+      data-nosnippet
       style={style}
       className={`overflow-hidden rounded-[18px] border border-line bg-background shadow-[0_30px_70px_rgba(46,43,95,0.22)] ${className}`}
     >
@@ -241,7 +242,7 @@ export function DesktopPreview({ className = "", style }: { className?: string; 
 
 export function PhonePreview({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
   return (
-    <div aria-hidden style={style} className={`inline-block rounded-[40px] bg-[#1c1b2e] p-[9px] shadow-[0_30px_60px_rgba(46,43,95,0.28)] ${className}`}>
+    <div aria-hidden data-nosnippet style={style} className={`inline-block rounded-[40px] bg-[#1c1b2e] p-[9px] shadow-[0_30px_60px_rgba(46,43,95,0.28)] ${className}`}>
       <div className="relative h-[520px] w-[250px] overflow-hidden rounded-[30px] bg-background text-left">
         <div className="flex justify-between px-5 pt-3 pb-1 text-[11px] font-bold">
           <span>09.41</span>
