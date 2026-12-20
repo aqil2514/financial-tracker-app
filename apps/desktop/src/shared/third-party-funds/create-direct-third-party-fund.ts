@@ -10,9 +10,8 @@ import { InsufficientThirdPartyFundError } from "./apply-third-party-transaction
 /**
  * Fungsi murni untuk submit "Catat Titip/Ambil Dana" — diekstrak dari
  * `use-create-third-party-fund.ts` (yang sekarang memanggil ini di dalam
- * `mutationFn`-nya) supaya bisa dipanggil programatik di luar hook form,
- * mis. dari `shared/retailku/components/mapping-step/` saat "Simpan
- * Semua" diklik. Lihat `use-create-third-party-fund.ts` untuk penjelasan
+ * `mutationFn`-nya) supaya bisa dipanggil programatik di luar hook form,.
+ * Lihat `use-create-third-party-fund.ts` untuk penjelasan
  * lengkap tiap langkah (validasi oversell sebelum insert, urutan push
  * `transactions` sebelum `third_party_funds` karena FK).
  */

@@ -1,10 +1,9 @@
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { QueryState } from "@/components/query-state";
 import { CardContent } from "@/components/ui/card";
 import { formatCurrency } from "@/lib/format-currency";
-import { useRetailkuAccountMapping } from "@/shared/retailku";
 import { AccountWithBalance } from "../../../calculate-balance";
 import { useAccountsList } from "../context";
 import { AccountCard } from "./account-card";
@@ -103,7 +102,9 @@ function AccountGroupedList() {
           </AccordionTrigger>
           <AccordionContent>
             <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <WithAccounts accounts={group.accounts} />
+              {group.accounts.map((account) => (
+                <AccountCard account={account} key={account.id} />
+              ))}
             </div>
           </AccordionContent>
         </AccordionItem>
@@ -111,20 +112,3 @@ function AccountGroupedList() {
     </Accordion>
   );
 }
-
-const WithAccounts: React.FC<{ accounts: AccountWithBalance[] }> = ({ accounts }) => {
-  const { data: retailkuMapping } = useRetailkuAccountMapping();
-
-  return accounts.map((account) => {
-    const linkedRetailkuAccounts = (retailkuMapping ?? []).filter(
-      (row) => row.localAccountId === account.id
-    );
-    return (
-      <AccountCard
-        account={account}
-        linkedRetailkuAccounts={linkedRetailkuAccounts}
-        key={account.id}
-      />
-    );
-  });
-};

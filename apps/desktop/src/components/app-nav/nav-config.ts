@@ -1,5 +1,4 @@
 import {
-  Building2,
   ChartPie,
   Database,
   Gem,
@@ -67,18 +66,7 @@ export const dataNavGroup: NavGroup = {
   ],
 };
 
-/** Grup "Retailku" cuma disisipkan begitu kredensial (URL MCP + API Key)
- * sudah tersimpan — sama seperti sidebar lama, lihat
- * retailku-integration.md. */
-export const retailkuNavGroup: NavGroup = {
-  title: "Retailku",
-  icon: Building2,
-  items: [
-    { title: "Ringkasan", url: "/retailku/cashflow" },
-    { title: "Mapping", url: "/retailku/mapping" },
-    { title: "Konfigurasi", url: "/retailku/config" },
-  ],
-};
+export const navGroups: NavGroup[] = [assetsNavGroup, dataNavGroup];
 
 export function isLinkActive(pathname: string, link: NavLink): boolean {
   if (pathname === link.url) return true;

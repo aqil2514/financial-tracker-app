@@ -21,7 +21,6 @@ import {
   RefreshCw,
   Smartphone,
   Sparkles,
-  Store,
   Terminal,
   Wrench,
   type LucideIcon,
@@ -359,25 +358,6 @@ function Assistant() {
   );
 }
 
-function Retailku() {
-  return (
-    <section className="mx-auto max-w-[1296px] px-5 md:px-8">
-      <div className="relative flex flex-col gap-5 overflow-hidden rounded-[32px] bg-coral px-6 py-8 text-white md:flex-row md:items-center md:px-11 md:py-9">
-        <div className="absolute -top-20 -right-10 size-[260px] rounded-full bg-white opacity-[0.12]" />
-        <span className="relative flex size-[60px] shrink-0 items-center justify-center rounded-[18px] bg-white/25">
-          <Store className="size-[30px]" />
-        </span>
-        <div className="relative">
-          <h2 className="text-2xl font-extrabold tracking-tight md:text-[28px]">Punya warung yang pakai Retailku?</h2>
-          <p className="mt-1 opacity-95 md:text-base">
-            Arus kas toko bisa ditarik ke catatan pribadimu dari versi desktop, sudah dipilah per jenisnya.
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Downloads() {
   return (
     <section id="unduh" className="mx-auto max-w-[1296px] scroll-mt-6 px-5 py-16 md:px-8 md:py-20 lg:pb-24">
@@ -451,7 +431,6 @@ export default function Home() {
       <Debts />
       <Sync />
       <Assistant />
-      <Retailku />
       <Downloads />
       <Footer />
     </main>

@@ -1,4 +1,4 @@
-import { Building2, Eye, Pencil, ScaleIcon, Trash2 } from "lucide-react";
+import { Eye, Pencil, ScaleIcon, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 import { useAccountsDialog } from "../dialog";
@@ -11,13 +11,7 @@ import { resolveAccountIcon } from "@/lib/account-icons";
 import { resolveAccountColorText } from "@/lib/account-colors";
 import { ACCOUNT_TYPE_OPTIONS } from "@/lib/account-types";
 
-export function AccountCard({
-  account,
-  linkedRetailkuAccounts,
-}: {
-  account: AccountWithBalance;
-  linkedRetailkuAccounts: { retailkuAccountName: string }[];
-}) {
+export function AccountCard({ account }: { account: AccountWithBalance }) {
   const router = useRouter();
   const { openDialog } = useAccountsDialog();
   const AccountIcon = resolveAccountIcon(account.icon);
@@ -74,12 +68,6 @@ export function AccountCard({
           )}
           {account.group_name && <Badge variant="secondary">{account.group_name}</Badge>}
           {!account.is_active && <Badge variant="outline">Nonaktif</Badge>}
-          {linkedRetailkuAccounts.length > 0 && (
-            <Badge variant="outline" className="gap-1">
-              <Building2 className="size-3" />
-              Retailku: {linkedRetailkuAccounts.map((row) => row.retailkuAccountName).join(", ")}
-            </Badge>
-          )}
         </div>
         <p className="text-lg font-medium">{formatCurrency(account.balance, "IDR")}</p>
         {account.description && (

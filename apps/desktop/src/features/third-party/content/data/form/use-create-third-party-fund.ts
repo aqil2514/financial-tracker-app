@@ -13,8 +13,7 @@ type UseCreateThirdPartyFundOptions = {
  * `useCreateAccount` (dialog yang sudah punya `useForm` sendiri, hook ini
  * cuma urus mutation). Logic insert sesungguhnya ada di
  * `createDirectThirdPartyFund` (`shared/third-party-funds/`), diekstrak
- * supaya bisa dipanggil programatik di luar hook form juga (lihat
- * `shared/retailku/components/mapping-step/`).
+ * supaya bisa dipanggil programatik di luar hook form juga.
  */
 export function useCreateThirdPartyFund(options: UseCreateThirdPartyFundOptions = {}) {
   const { onCreated } = options;

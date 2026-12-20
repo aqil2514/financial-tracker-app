@@ -8,7 +8,6 @@ Sinkronisasi dua arah antara SQLite lokal (desktop) dan D1 lewat `apps/worker` (
 - **`push-row/`** — baca 1 baris terbaru dari SQLite lalu format jadi payload, panggil fungsi `worker-client/` yang sesuai. Satu sumber kebenaran untuk shape payload, dipakai push langsung maupun retry.
 - **`push-on-write/`** — titik panggil dari `mutationFn` tiap hook create/update/delete. Push segera; gagal/offline masuk antrian.
 - **`push-queue/`** — antrian retry (tabel `cloud_sync_queue`) untuk push yang gagal. Dijalankan ulang saat app dibuka.
-- **`push-retailku-sync/`** — push khusus baris `transactions` hasil sync Retailku (insert-nya bukan lewat hook form, jadi tidak lewat `push-on-write/` otomatis).
 - **`backfill-sync/`** — push SEMUA data lokal existing sekali jalan, untuk data yang sudah ada SEBELUM toggle cloud sync ON.
 
 Alur normal: hook mutation -> `push-on-write/` -> `push-row/` (format payload) -> `worker-client/` (kirim HTTP). Gagal -> `push-queue/` (simpan) -> `retryPendingPushes` (dipanggil dari `use-pull-sync/`) -> `push-row/` lagi.

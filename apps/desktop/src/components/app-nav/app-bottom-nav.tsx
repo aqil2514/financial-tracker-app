@@ -7,8 +7,7 @@ import { LayoutGrid, Plus, Settings } from "lucide-react";
 
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { AppBrand } from "./brand";
-import { isGroupActive, isLinkActive, primaryNav } from "./nav-config";
-import { useNavGroups } from "./use-nav-groups";
+import { isGroupActive, isLinkActive, navGroups, primaryNav } from "./nav-config";
 
 /** Bilah atas tipis untuk layar sempit: cuma logo + pengaturan. */
 export function AppMobileHeader() {
@@ -33,13 +32,12 @@ export function AppMobileHeader() {
  */
 export function AppBottomNav() {
   const pathname = usePathname();
-  const { groups, retailkuIssueCount } = useNavGroups();
   const [moreOpen, setMoreOpen] = useState(false);
 
   const [home, transactions, accounts, reports] = primaryNav;
   const moreActive =
     isLinkActive(pathname, accounts) ||
-    groups.some((group) => isGroupActive(pathname, group)) ||
+    navGroups.some((group) => isGroupActive(pathname, group)) ||
     pathname === "/settings";
 
   const tab = (active: boolean) =>
@@ -79,17 +77,12 @@ export function AppBottomNav() {
             <SheetTitle>Menu lainnya</SheetTitle>
           </SheetHeader>
           <div className="space-y-5 px-4">
-            {[{ title: "Uang", icon: accounts.icon, items: [accounts, { title: "Pengaturan", url: "/settings" }] }, ...groups].map(
+            {[{ title: "Uang", icon: accounts.icon, items: [accounts, { title: "Pengaturan", url: "/settings" }] }, ...navGroups].map(
               (group) => (
                 <div key={group.title} className="space-y-2">
                   <p className="text-muted-foreground flex items-center gap-2 text-xs font-bold tracking-wide uppercase">
                     <group.icon className="size-3.5" />
                     {group.title}
-                    {group.title === "Retailku" && retailkuIssueCount > 0 && (
-                      <span className="bg-destructive rounded-full px-1.5 text-[10px] leading-4 text-white normal-case">
-                        {retailkuIssueCount}
-                      </span>
-                    )}
                   </p>
                   <div className="grid grid-cols-2 gap-2">
                     {group.items.map((item) => (
