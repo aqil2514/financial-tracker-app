@@ -29,7 +29,7 @@ Android ditandai **Segera** karena APK saat ini hanya dibangun sebagai artifact 
 
 ## Deploy
 
-Live di <https://financial-app-landing-five.vercel.app> (proyek Vercel `financial-app-landing`, Root Directory `apps/landing`, tanpa environment variable). Sengaja memakai alamat gratis `.vercel.app` supaya tidak ada biaya operasional.
+Live di <https://kantong-warna.vercel.app> (proyek Vercel `financial-app-landing`, Root Directory `apps/landing`, tanpa environment variable). Sengaja memakai alamat gratis `.vercel.app` supaya tidak ada biaya operasional.
 
 ## SEO
 

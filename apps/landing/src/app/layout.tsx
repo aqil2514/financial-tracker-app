@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
+  // Bukti kepemilikan untuk Google Search Console; jangan dihapus setelah terverifikasi.
+  verification: { google: "AQdQ6iFFZcojBbTl9fIdqbzoAYZ5qNBbgdevebLXVRY" },
   openGraph: {
     type: "website",
     locale: "id_ID",
