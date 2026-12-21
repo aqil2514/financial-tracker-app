@@ -26,6 +26,7 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "createUpdaterArtifacts": true,
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -36,6 +37,17 @@
     "windows": {
       "wix": {
         "upgradeCode": "78a38682-c516-58b8-a259-49ce3313325e"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDBBNjlDM0FERjZDQjE5MDEKUldRQkdjdjJyY05wQ3JCOTlxT2JFQy9DanQvOFJPMERNcVozekRUNG5aalZMOWR6V3VPaUsxcHcK",
+      "endpoints": [
+        "https://github.com/aqil2514/kantong-warna/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
       }
     }
   }
