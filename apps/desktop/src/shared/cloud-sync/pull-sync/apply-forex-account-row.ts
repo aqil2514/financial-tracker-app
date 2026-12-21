@@ -1,6 +1,6 @@
 import type Database from "@tauri-apps/plugin-sql";
 
-import { logRejectedRow } from "./log-rejected-row";
+import { reportApplyError } from "./report-apply-error";
 import type { SyncResponse } from "./types";
 import { upsertForexAccount } from "./upsert-forex-account";
 import { wins } from "./wins";
@@ -24,6 +24,6 @@ export async function applyForexAccountRow(
     await upsertForexAccount(db, row);
   } catch (error) {
     // Parent (accounts) belum ter-pull: catat dan coba lagi di pull berikutnya.
-    await logRejectedRow(db, "forex_accounts", row.accountId, error);
+    await reportApplyError(db, "forex_accounts", row.accountId, error);
   }
 }

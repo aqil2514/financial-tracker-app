@@ -1,6 +1,6 @@
 import type Database from "@tauri-apps/plugin-sql";
 
-import { logRejectedRow } from "./log-rejected-row";
+import { reportApplyError } from "./report-apply-error";
 import { upsertLabelJunction } from "./upsert-label-junction";
 import { wins } from "./wins";
 
@@ -29,6 +29,6 @@ export async function applyLabelJunctionRow(
   } catch (error) {
     // Sama alasan dengan applyRow -- parent (transaction/category/account
     // atau label) belum ter-pull, jangan gagalkan seluruh runPull.
-    await logRejectedRow(db, table, row.id, error);
+    await reportApplyError(db, table, row.id, error);
   }
 }

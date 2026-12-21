@@ -73,6 +73,14 @@ export type SyncResponse = {
       sourceRef: string | null;
     }
   >;
+  // debt_accounts BUKAN SyncRow (PK-nya account_id) dan di lokal tidak punya
+  // kolom updated_at -- cukup arah (piutang/utang) per akun bertipe 'debt'.
+  debtAccounts: Array<{
+    accountId: string;
+    direction: "receivable" | "payable";
+    updatedAt: string | null;
+    deletedAt: string | null;
+  }>;
   investmentAccounts: Array<{
     accountId: string;
     unitLabel: string;

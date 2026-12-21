@@ -1,6 +1,6 @@
 import type Database from "@tauri-apps/plugin-sql";
 
-import { logRejectedRow } from "./log-rejected-row";
+import { reportApplyError } from "./report-apply-error";
 import type { SyncResponse } from "./types";
 import { upsertInvestmentAccount } from "./upsert-investment-account";
 import { wins } from "./wins";
@@ -24,6 +24,6 @@ export async function applyInvestmentAccountRow(
     await upsertInvestmentAccount(db, row);
   } catch (error) {
     // Sama alasan dengan applyRow -- parent (accounts) belum ter-pull.
-    await logRejectedRow(db, "investment_accounts", row.accountId, error);
+    await reportApplyError(db, "investment_accounts", row.accountId, error);
   }
 }

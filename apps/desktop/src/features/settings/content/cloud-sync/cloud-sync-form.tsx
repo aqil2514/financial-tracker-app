@@ -158,10 +158,12 @@ export function CloudSyncForm() {
 
       {rejectedLog && rejectedLog.length > 0 && (
         <div className="space-y-2 border-t pt-4">
-          <p className="text-sm font-medium">Data Ditolak Worker</p>
+          <p className="text-sm font-medium">Data Gagal Disinkronkan</p>
           <p className="text-muted-foreground text-xs">
-            Baris-baris ini DITOLAK Worker saat dikirim (gagal validasi
-            bisnis, bukan masalah koneksi) — TIDAK di-retry otomatis,
+            Baris-baris ini gagal diproses saat sinkronisasi — ditolak
+            Worker saat dikirim (gagal validasi bisnis) atau gagal
+            diterapkan di perangkat ini saat menarik data (bukan masalah
+            koneksi). TIDAK di-retry otomatis; baris yang ditolak Worker
             tetap divergen dari cloud sampai datanya diperbaiki lalu
             diedit ulang supaya terkirim lagi.
           </p>
