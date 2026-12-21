@@ -13,9 +13,8 @@ type ContactDetailDialogProps = {
 /** Dialog detail satu kontak — SEMUA piutang/utang individual (bukan
  * cuma agregat ongoing seperti di card ringkasan) + riwayat cicilan per
  * baris (expandable, lihat detail/debt-row.tsx). Dialog lebih lebar dari
- * form biasa (`max-w-3xl`, sama pola dengan preview-sync-section di
- * fitur Retailku) karena datanya berjenjang (ringkasan + daftar +
- * cicilan nested), bukan form input sederhana. */
+ * form biasa (`max-w-3xl`) karena datanya berjenjang (ringkasan +
+ * daftar + cicilan nested), bukan form input sederhana. */
 export function ContactDetailDialog({
   contactId,
   contactName,

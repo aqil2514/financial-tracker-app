@@ -30,7 +30,7 @@ export function useWriteOffDebt() {
     mutationFn: async (debt) => {
       if (debt.account_id == null) {
         throw new Error(
-          "Piutang/utang dari sinkronisasi Retailku belum bisa dihapuskan dari sini."
+          "Piutang/utang tanpa akun (data lama) belum bisa dihapuskan dari sini."
         );
       }
       if (debt.remaining <= 0) return;

@@ -54,7 +54,7 @@ export async function correctDebtRemaining({
   note,
 }: CorrectDebtRemainingInput): Promise<CorrectDebtRemainingResult> {
   if (debt.account_id == null) {
-    throw new Error("Piutang/utang dari sinkronisasi Retailku belum bisa dikoreksi dari sini.");
+    throw new Error("Piutang/utang tanpa akun (data lama) belum bisa dikoreksi dari sini.");
   }
 
   const diff = targetRemaining - currentRemaining;

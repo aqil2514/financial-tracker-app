@@ -45,9 +45,9 @@ function now() {
  * 2. `debt.account_id` — relevan utk KEDUA `settlement_mode`. Sejak
  *    migrasi 0031, `debts.account_id` manual SELALU terisi (mode
  *    'transfer' maupun 'direct' sama-sama wajib akun bertipe 'debt',
- *    lihat new-debt-form/schema.ts) — NULL cuma tersisa utk baris dari
- *    sync Retailku (`source = 'retailku_sync'`, keputusan terpisah,
- *    lihat audit-kepatuhan-konsep-tipe-akun.md pertanyaan #2):
+ *    lihat new-debt-form/schema.ts) — NULL cuma tersisa utk baris lama
+ *    hasil sync Retailku (`source = 'retailku_sync'`, fitur sudah
+ *    dilepas, lihat audit-kepatuhan-konsep-tipe-akun.md pertanyaan #2):
  *    - **Ada `account_id`**, `cash`: membuat 1 transaksi transfer (arah
  *      tergantung `debt.type`, lihat konsep-utang-piutang.md tabel
  *      Jalur 1) lalu reuse `applyDebtTransaction` yang otomatis memilih
@@ -56,7 +56,7 @@ function now() {
  *    - **Ada `account_id`**, `non_cash`: transaksi `expense`/`income`
  *      penutup LANGSUNG pada `debt.account_id` (lihat poin 1) +
  *      `debt_payments` dengan `transaction_id` menunjuk transaksi itu.
- *    - **`account_id` NULL** (data sync Retailku), `cash`: TIDAK ADA
+ *    - **`account_id` NULL** (data lama Retailku), `cash`: TIDAK ADA
  *      akun debt yang bisa jadi sisi transfer. Uang pelunasan tetap
  *      riil masuk/keluar akun kas, jadi dicatat sbg transaksi income
  *      (receivable)/expense (payable) BIASA (bukan transfer), lalu
@@ -67,7 +67,7 @@ function now() {
  *      dibuatkan transaksi penutup — tetap `transaction_id: NULL`
  *      seperti semula (satu-satunya sisa kasus satu ini, bukan
  *      perilaku default lagi), sama keputusan dengan write-off utk
- *      baris Retailku (butuh tindak lanjut terpisah).
+ *      baris tanpa akun (butuh tindak lanjut terpisah).
  */
 export function usePayDebt(debt: DebtListRow, onSuccess?: () => void) {
   return useEntityForm({
@@ -86,7 +86,7 @@ export function usePayDebt(debt: DebtListRow, onSuccess?: () => void) {
       if (values.settlement_mode === "non_cash") {
         // debt.account_id (akun bertipe 'debt') tetap jadi tumpuan
         // pembayaran — lihat docs/concept/konsep-tipe-akun.md. Bisa
-        // NULL kalau debt ini dari sync Retailku (lihat komentar di
+        // NULL kalau debt ini data lama Retailku (lihat komentar di
         // atas use-pay-debt.ts) — SATU-SATUNYA kasus tanpa transaksi
         // penutup, karena tidak ada akun debt yang bisa dituju.
         if (debt.account_id == null) {

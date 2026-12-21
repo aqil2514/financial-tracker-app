@@ -51,7 +51,7 @@ CREATE INDEX idx_transactions_transfer_account ON transactions(transfer_account_
 | `created_at` | TEXT | ya | `datetime('now')` | Waktu baris ini dibuat. |
 | `description` | TEXT | tidak | NULL | Catatan tambahan, bebas. |
 | `contact_id` | TEXT | tidak | NULL | FK ke `contacts(id)`. `ON DELETE SET NULL`. Kontak terkait transaksi — lihat Catatan untuk alur debt otomatis. |
-| `source` | TEXT | ya | `manual` | `manual` atau `retailku_sync` — dibatasi `CHECK`. Menandai transaksi dibuat lewat form biasa atau hasil sinkronisasi dari Retailku (POS/warung terpisah). |
+| `source` | TEXT | ya | `manual` | `manual` atau `retailku_sync` — dibatasi `CHECK`. Menandai transaksi dibuat lewat form biasa atau hasil sinkronisasi dari Retailku (POS/warung terpisah). Fitur sinkronisasi Retailku sudah dilepas dari aplikasi; nilai `retailku_sync` dipertahankan hanya agar data lama tetap valid terhadap `CHECK`. |
 | `source_ref` | TEXT | tidak | NULL | Referensi id transaksi di sistem asal (Retailku), dipakai sync untuk mencocokkan baris saat re-sync. NULL kalau `source = 'manual'`. |
 | `updated_at` | TEXT | tidak | NULL | Waktu terakhir baris diubah. Bagian mekanisme sinkronisasi cloud. |
 | `deleted_at` | TEXT | tidak | NULL | Soft-delete marker. |
@@ -61,7 +61,7 @@ CREATE INDEX idx_transactions_transfer_account ON transactions(transfer_account_
 ## Catatan
 
 - Saldo akun **tidak** disimpan di tabel ini maupun di `accounts` — selalu dihitung on-the-fly dari `SUM(amount)` tabel ini per `account_id`/`transfer_account_id` dan `type`, detail rumus ada di [account.md](account.md).
-- `source` + `source_ref`: transaksi bisa berasal dari sinkronisasi Retailku (sistem POS/warung terpisah dari aplikasi ini). `idx_transactions_source_ref` adalah UNIQUE partial index pada `(source, source_ref) WHERE source_ref IS NOT NULL` — mencegah baris duplikat masuk tiap kali proses re-sync jalan lagi.
+- `source` + `source_ref`: transaksi lama bisa berasal dari sinkronisasi Retailku (sistem POS/warung terpisah dari aplikasi ini; fiturnya sudah dilepas, baris baru selalu `manual`). `idx_transactions_source_ref` adalah UNIQUE partial index pada `(source, source_ref) WHERE source_ref IS NOT NULL` — mencegah baris duplikat masuk tiap kali proses re-sync jalan lagi.
 - `contact_id` juga dipakai untuk alur pembuatan debt otomatis: transaksi expense/income biasa (bukan cuma form transfer debt khusus) yang diisi kontaknya bisa membentuk debt yang valid — detail alurnya tidak dijelaskan di sini, lihat [konsep-utang-piutang.md](../../../../docs/concept/konsep-utang-piutang.md).
 - `category_id` dan `account_id`/`transfer_account_id` masing-masing `ON DELETE SET NULL` ke `categories`/`accounts` — menghapus kategori atau akun tidak ikut menghapus riwayat transaksinya.
 - `updated_at`, `deleted_at`, `sync_source` adalah kolom pendukung soft-delete dan sinkronisasi cloud, dirujuk singkat di sini — detail mekanismenya ada di dokumen lain. Trigger `trg_transactions_updated_at` otomatis menimpa `updated_at` dengan `datetime('now')` tiap `UPDATE` yang tidak menyetel kolom itu sendiri.
