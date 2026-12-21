@@ -1,4 +1,4 @@
-name: Release Desktop App
+name: Release App (Desktop + Android)
 
 on:
   push:
@@ -78,3 +78,96 @@ jobs:
           releaseBody: ${{ steps.release_notes.outputs.body }}
           releaseDraft: true
           prerelease: false
+
+  # Android APK for the same tag. The installed app reads latest-android.json from the
+  # published release to offer the update (see apps/mobile/docs/release-android.md).
+  android:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses > /dev/null || true
+
+      # Same idea as desktop: the version the app compares against comes from the tag.
+      - name: Set app version from tag
+        run: node apps/mobile/scripts/set-release-version.mjs "${GITHUB_REF_NAME#v}"
+
+      # Without this secret the APK is signed with the Expo template's public debug key,
+      # exactly like the APKs built before auto update existed.
+      - name: Prepare signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/kantong-warna.jks"
+            echo "KANTONG_WARNA_KEYSTORE=$RUNNER_TEMP/kantong-warna.jks" >> "$GITHUB_ENV"
+            echo "Signing with the Kantong Warna release key."
+          else
+            echo "::warning::ANDROID_KEYSTORE_BASE64 not set; APK is signed with the default debug key."
+          fi
+
+      - name: Prebuild native Android project
+        working-directory: apps/mobile
+        run: npx expo prebuild --platform android --no-install
+
+      - name: Build release APK
+        working-directory: apps/mobile/android
+        env:
+          KANTONG_WARNA_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KANTONG_WARNA_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KANTONG_WARNA_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease
+
+      - name: Package APK and update manifest
+        run: |
+          mkdir -p dist-android
+          cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk dist-android/Kantong.Warna_android.apk
+          node apps/mobile/scripts/make-update-manifest.mjs \
+            "$GITHUB_REF_NAME" \
+            dist-android/Kantong.Warna_android.apk \
+            "https://github.com/${{ github.repository }}/releases/download/${GITHUB_REF_NAME}/Kantong.Warna_android.apk" \
+            dist-android/latest-android.json \
+            "apps/desktop/docs/release/${GITHUB_REF_NAME}.md"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-release
+          path: dist-android/*
+
+  # Runs after the desktop jobs so the draft release already exists (tauri-action creates it).
+  attach-android:
+    needs: [release, android]
+    if: ${{ !cancelled() && needs.android.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-release
+          path: dist-android
+
+      - name: Upload APK to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "$GITHUB_REF_NAME" \
+            dist-android/Kantong.Warna_android.apk \
+            dist-android/latest-android.json \
+            --repo "${{ github.repository }}" --clobber

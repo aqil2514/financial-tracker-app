@@ -26,12 +26,28 @@ jobs:
       - name: Accept Android SDK licenses
         run: yes | sdkmanager --licenses > /dev/null || true
 
+      # Same key as the tagged release build, so a test APK installs over the released app.
+      - name: Prepare signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/kantong-warna.jks"
+            echo "KANTONG_WARNA_KEYSTORE=$RUNNER_TEMP/kantong-warna.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::ANDROID_KEYSTORE_BASE64 not set; APK is signed with the default debug key."
+          fi
+
       - name: Prebuild native Android project
         working-directory: apps/mobile
         run: npx expo prebuild --platform android --no-install
 
       - name: Build release APK
         working-directory: apps/mobile/android
+        env:
+          KANTONG_WARNA_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KANTONG_WARNA_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KANTONG_WARNA_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: ./gradlew assembleRelease
 
       - name: Upload APK artifact

@@ -5,6 +5,7 @@ import { Stack } from "expo-router";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import { AppDatabaseProvider } from "@/lib/database";
+import { AppUpdateProvider } from "@/shared/app-update";
 import { CloudSyncProvider } from "@/shared/cloud-sync";
 import "../../global.css"
 
@@ -14,20 +15,22 @@ export default function RootLayout() {
       <KeyboardProvider statusBarTranslucent navigationBarTranslucent>
         <AppDatabaseProvider>
           <CloudSyncProvider>
-            <BottomSheetModalProvider>
-              {/* Warna header tema Kantong Warna untuk semua layar tumpuk. */}
-              <Stack
-                screenOptions={{
-                  headerStyle: { backgroundColor: "#F2F1F8" },
-                  headerTintColor: "#24223F",
-                  headerTitleStyle: { fontWeight: "800" },
-                  headerShadowVisible: false,
-                  contentStyle: { backgroundColor: "#F2F1F8" },
-                }}
-              >
-                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-              </Stack>
-            </BottomSheetModalProvider>
+            <AppUpdateProvider>
+              <BottomSheetModalProvider>
+                {/* Warna header tema Kantong Warna untuk semua layar tumpuk. */}
+                <Stack
+                  screenOptions={{
+                    headerStyle: { backgroundColor: "#F2F1F8" },
+                    headerTintColor: "#24223F",
+                    headerTitleStyle: { fontWeight: "800" },
+                    headerShadowVisible: false,
+                    contentStyle: { backgroundColor: "#F2F1F8" },
+                  }}
+                >
+                  <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+                </Stack>
+              </BottomSheetModalProvider>
+            </AppUpdateProvider>
           </CloudSyncProvider>
         </AppDatabaseProvider>
       </KeyboardProvider>

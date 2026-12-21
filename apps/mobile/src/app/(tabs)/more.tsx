@@ -3,6 +3,7 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { Link, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { PageHeader } from "@/components/page-header";
+import { useAppUpdate } from "@/shared/app-update";
 import { useCloudSync } from "@/shared/cloud-sync";
 
 type IoniconName = keyof typeof Ionicons.glyphMap;
@@ -102,17 +103,19 @@ function MenuGroupSection({ group }: { group: MenuGroup }) {
   );
 }
 
-function useSyncBadge(): MenuItem["badge"] {
+function useSettingsBadge(): MenuItem["badge"] {
   const { snapshot } = useCloudSync();
-  if (snapshot.status === "off") return undefined;
+  const { state: updateState } = useAppUpdate();
   if (snapshot.status === "error") return { text: "Gagal sync", tone: "error" };
+  if (updateState.status === "available") return { text: `Versi ${updateState.update.version} tersedia`, tone: "neutral" };
+  if (snapshot.status === "off") return undefined;
   if (snapshot.status === "syncing") return { text: "Menyinkronkan...", tone: "neutral" };
   if (snapshot.pending > 0) return { text: `${snapshot.pending} menunggu`, tone: "neutral" };
   return { text: "Tersinkron", tone: "neutral" };
 }
 
 export default function MorePage() {
-  const syncBadge = useSyncBadge();
+  const settingsBadge = useSettingsBadge();
 
   return (
     <View className="flex-1 bg-neutral-50">
@@ -131,7 +134,7 @@ export default function MorePage() {
         </View>
 
         <View className="mb-4 border-y border-neutral-200">
-          <MenuRow item={{ title: "Settings", icon: "settings-outline", href: "/settings" as Href, badge: syncBadge }} />
+          <MenuRow item={{ title: "Settings", icon: "settings-outline", href: "/settings" as Href, badge: settingsBadge }} />
         </View>
       </ScrollView>
     </View>
