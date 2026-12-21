@@ -1,6 +1,8 @@
 
 # Tabel `retailku_sync_field_mapping` dan `settings`
 
+> **Tidak lagi dipakai.** Fitur sinkronisasi Retailku sudah dilepas dari aplikasi (kode dihapus pada PR #8). Tabel ini sengaja dibiarkan di skema karena migrasi lama tidak boleh diubah; tidak ada kode yang membaca atau menulisnya lagi.
+
 ## Tabel `retailku_sync_field_mapping`
 
 Pemetaan field dari sistem Retailku (sistem POS/warung terpisah, eksternal) ke struktur data lokal aplikasi ini — akun lokal (`local_account_id`, `secondary_account_id`) dan kategori lokal (`category_id`). Dipakai saat data dari sync Retailku masuk, untuk menentukan baris Retailku mana dipetakan ke akun/kategori lokal mana. Dibuat di migrasi `0020_retailku_sync_field_mapping.sql`, kolom `secondary_account_id` ditambahkan di `0023_retailku_sync_field_mapping_secondary_account.sql`, kolom `source_kind` dan `extra_fields` ditambahkan di `0024_retailku_sync_field_mapping_extra_fields.sql`.

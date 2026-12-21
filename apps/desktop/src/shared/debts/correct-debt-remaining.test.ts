@@ -237,7 +237,7 @@ describe("correctDebtRemaining", () => {
     ).rejects.toThrow(DebtRemainingCorrectionNoopError);
   });
 
-  it("menolak kalau debt.account_id null (baris dari sync Retailku)", async () => {
+  it("menolak kalau debt.account_id null (baris data lama tanpa akun)", async () => {
     const { db } = createFakeDb({ debt: { id: "debt1", amount: 100_000, status: "ongoing" } });
 
     await expect(
@@ -249,7 +249,7 @@ describe("correctDebtRemaining", () => {
         date: "2026-10-20",
         note: "x",
       })
-    ).rejects.toThrow("Piutang/utang dari sinkronisasi Retailku belum bisa dikoreksi dari sini.");
+    ).rejects.toThrow("Piutang/utang tanpa akun (data lama) belum bisa dikoreksi dari sini.");
   });
 
   it("rollback manual (DELETE + revert status) kalau hasil hitung ulang remaining tidak cocok, arah turun", async () => {

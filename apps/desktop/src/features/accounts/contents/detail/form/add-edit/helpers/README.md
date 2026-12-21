@@ -5,8 +5,7 @@ setelah dipakai") — "dipakai" = ada baris TIDAK terhapus di salah satu
 dari 3 tabel finansial yang FK ke `accounts` (`transactions` via
 `account_id` ATAU `transfer_account_id`, `debts`, `debt_payments`). Port
 persis dari query yang sama di Worker (`isAccountInUse`,
-`apps/worker/src/modules/accounts/service.ts`) — `retailku_sync_field_mapping`
-SENGAJA tidak dihitung, itu konfigurasi mapping bukan histori transaksi.
+`apps/worker/src/modules/accounts/service.ts`).
 
 `isAccountInUse` logic murni (bukan hook) supaya bisa dipanggil dari
 `mutationFn` (`../hooks/use-update-account.ts`) maupun dibungkus

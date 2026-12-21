@@ -18,7 +18,7 @@ Bentuk payload SAMA PERSIS dengan kontrak Worker (lihat `apps/worker/src/modules
 
 ### `push-transaction.ts`
 
-Field `source`/`sourceRef` (provenance baris) WAJIB ikut supaya baris hasil sync Retailku tidak jatuh jadi `'manual'` di D1.
+Field `source`/`sourceRef` (provenance baris) WAJIB ikut supaya baris lama bertanda Retailku (`retailku_sync`) tidak jatuh jadi `'manual'` di D1.
 
 ### `push-debt.ts` / `push-debt-payment.ts`
 

@@ -23,7 +23,7 @@ MENGIKUTI dependency FK:
 
 ## `hasLocalSourceRefConflict`
 
-true kalau `(source, source_ref)` baris incoming SUDAH dipakai baris lokal lain (id beda) — unique index `idx_*_source_ref` akan menolak upsert-nya dan menggagalkan SELURUH pull. Kasus nyata: Retailku sync jalan di 2 PC, baris yang sama punya id beda tapi `source_ref` sama. Baris lokal dipertahankan, incoming dilewati (bukan dobel).
+true kalau `(source, source_ref)` baris incoming SUDAH dipakai baris lokal lain (id beda) — unique index `idx_*_source_ref` akan menolak upsert-nya dan menggagalkan SELURUH pull. Kasus nyata (saat Retailku sync masih ada): jalan di 2 PC, baris yang sama punya id beda tapi `source_ref` sama. Baris lokal dipertahankan, incoming dilewati (bukan dobel).
 
 ## `upsertDebt` / `upsertDebtPayment`
 

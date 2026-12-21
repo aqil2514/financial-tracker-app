@@ -11,8 +11,7 @@ import { useCloudSyncForm } from "./use-cloud-sync-form";
  * Kredensial + toggle untuk cloud sync (lihat
  * apps/desktop/docs/todos/plan/mcp-server-cloud-mirror.md) — URL Worker
  * dan token ditempel manual dari hasil setup `wrangler` sendiri (BELUM
- * ada UI "generate otomatis", beda dari Retailku yang bisa daftar
- * sendiri lewat dashboard pihak ketiga). Help text di tiap field
+ * ada UI "generate otomatis"). Help text di tiap field
  * sengaja eksplisit menyebut dari mana nilainya berasal — fitur ini
  * cuma masuk akal dipakai orang yang sudah/akan deploy Worker-nya
  * sendiri, bukan user awam yang tinggal isi sembarang. Toggle EKSPLISIT

@@ -27,8 +27,7 @@ export type BackfillState =
  * State + logic untuk `CloudSyncForm` — draft enabled/URL/token di
  * `useState`, disinkronkan dari kredensial tersimpan begitu datang,
  * plus "Tes Koneksi" (panggil /health, TANPA menulis apa pun) sebelum
- * toggle benar-benar bisa diaktifkan. Pola sama dengan
- * `use-retailku-settings-form.ts`.
+ * toggle benar-benar bisa diaktifkan.
  */
 export function useCloudSyncForm() {
   const { data: settings, isLoading } = useCloudSyncSettings();

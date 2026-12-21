@@ -5,12 +5,11 @@ import { useDebtsSummaryPage } from "../page";
 import { ContactCard } from "./card";
 import { findOldestOngoing } from "./utils";
 
-/** Grid card per kontak, menggantikan tabel datar — pola diadaptasi dari
- * halaman "Utang Piutang" Retailku (card per pihak, metrik Aktif/
- * Terbayar/Belum Dibayar). Beda dari Retailku yang pecah 1 pihak jadi 2
- * card kalau punya piutang & utang sekaligus, di sini TETAP 1 card per
- * kontak dengan 2 section terpisah — supaya "Budi pernah dipinjami DAN
- * pernah meminjamkan" tidak muncul sebagai 2 identitas berbeda di grid.
+/** Grid card per kontak, menggantikan tabel datar (card per pihak, metrik
+ * Aktif/Terbayar/Belum Dibayar). Kontak yang punya piutang & utang
+ * sekaligus TETAP 1 card dengan 2 section terpisah — supaya "Budi pernah
+ * dipinjami DAN pernah meminjamkan" tidak muncul sebagai 2 identitas
+ * berbeda di grid.
  *
  * Data diambil dari `useDebtsSummaryPage()` (context level halaman, lihat
  * features/debts-summary/page/index.tsx) — bukan fetch sendiri. */

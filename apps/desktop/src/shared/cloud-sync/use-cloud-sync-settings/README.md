@@ -1,8 +1,8 @@
 # use-cloud-sync-settings
 
-Kredensial + status fitur cloud sync (lihat `docs/todos/plan/mcp-server-cloud-mirror.md`) — disimpan di tabel `settings` key-value, pola SAMA dengan `use-retailku-settings.ts`.
+Kredensial + status fitur cloud sync (lihat `docs/todos/plan/mcp-server-cloud-mirror.md`) — disimpan di tabel `settings` key-value, pola key-value yang sama dengan pengaturan lain.
 
-Plaintext di SQLite lokal (keputusan sadar, SAMA alasannya dengan `retailku_api_key` meski scope token ini lebih besar — lihat dokumen di atas "Keamanan token").
+Plaintext di SQLite lokal (keputusan sadar, token ini ber-scope besar — lihat dokumen di atas "Keamanan token").
 
 ## `keys.ts`: checkpoint sync vs checkpoint attachment TERPISAH
 
