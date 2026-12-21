@@ -16,6 +16,9 @@ di `docs/rules/`. Baca folder itu sebelum menulis atau mengubah kode di sini.
   tidak izinkan `ALTER TABLE` untuk itu), termasuk urutan wajib saat
   tabel yang diubah direferensikan FK oleh tabel lain.
 
+- [docs/rules/release-desktop.md](docs/rules/release-desktop.md) —
+  cara rilis desktop dan auto update (kunci penanda tangan, langkah rilis).
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 # This is NOT the Next.js you know

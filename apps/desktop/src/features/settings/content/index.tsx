@@ -1,3 +1,4 @@
+import { AppUpdateSection } from "./app-update/app-update-section";
 import { AiAssistantSection } from "./ai-assistant/ai-assistant-section";
 import { AttachmentFolderSection } from "./attachment-folder/attachment-folder-section";
 import { CloudSyncSection } from "./cloud-sync/cloud-sync-section";
@@ -10,6 +11,7 @@ export function SettingsContent() {
       <AttachmentFolderSection />
       <AiAssistantSection />
       <CloudSyncSection />
+      <AppUpdateSection />
     </>
   );
 }
