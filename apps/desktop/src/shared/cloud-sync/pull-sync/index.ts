@@ -1,6 +1,7 @@
 import { getDb } from "@/lib/db";
 
 import { applyCategoryPeriodRow } from "./apply-category-period-row";
+import { applyDebtAccountRow } from "./apply-debt-account-row";
 import { applyForexAccountRow } from "./apply-forex-account-row";
 import { applyInvestmentAccountRow } from "./apply-investment-account-row";
 import { applyLabelJunctionRow } from "./apply-label-junction-row";
@@ -30,6 +31,7 @@ export async function applySyncResponse(response: SyncResponse): Promise<void> {
   for (const row of response.transactions) await applyRow(db, "transactions", row, upsertTransaction);
   for (const row of response.debts) await applyRow(db, "debts", row, upsertDebt);
   for (const row of response.debtPayments) await applyRow(db, "debt_payments", row, upsertDebtPayment);
+  for (const row of response.debtAccounts) await applyDebtAccountRow(db, row);
 
   for (const row of response.investmentAccounts) await applyInvestmentAccountRow(db, row);
   for (const row of response.investmentPurchases) {

@@ -18,6 +18,12 @@ MENGIKUTI dependency FK:
 2. `accounts` (referensi `account_groups`)
 3. `transactions` (referensi accounts/categories/contacts)
 4. `debts` lalu `debt_payments`
+
+## `applyDebtAccountRow` dan baris yatim
+
+`debt_accounts` ber-PK `account_id` dan di lokal hanya punya `account_id` + `direction` (tanpa `updated_at`), jadi diterapkan tanpa LWW oleh `applyDebtAccountRow` setelah `accounts`. Dulu koleksi `debtAccounts` dari Worker tidak diterapkan sama sekali, sehingga arah piutang/utang akun tidak ikut saat pull ke instalasi baru.
+
+Error `FOREIGN KEY constraint failed` saat menerapkan baris (induknya sudah dihapus di cloud, tapi baris turunannya di D1 masih aktif) cukup dilewati dengan `console.warn` lewat `reportApplyError` — tidak dicatat ke `cloud_sync_rejected_log`, karena user tidak bisa memperbaikinya. Error lain tetap dicatat.
 5. 3 tabel investment (`investment_accounts`, `investment_purchases`, `investment_sales`) — SETELAH `accounts` + `transactions` di atas, karena FK `account_id`/`transaction_id` menunjuk ke sana
 6. `labels` (dictionary) WAJIB sebelum ketiga junction-nya (FK `label_id`); junction sendiri setelah `transactions`/`categories`/`accounts` yang juga direferensikan FK-nya
 

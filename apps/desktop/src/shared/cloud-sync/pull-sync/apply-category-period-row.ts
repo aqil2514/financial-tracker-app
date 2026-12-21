@@ -1,6 +1,6 @@
 import type Database from "@tauri-apps/plugin-sql";
 
-import { logRejectedRow } from "./log-rejected-row";
+import { reportApplyError } from "./report-apply-error";
 import type { SyncResponse } from "./types";
 import { upsertCategoryPeriod } from "./upsert-category-period";
 import { wins } from "./wins";
@@ -25,6 +25,6 @@ export async function applyCategoryPeriodRow(
   } catch (error) {
     // Sama alasan dengan applyRow -- parent (categories yang direferensikan
     // category_period_categories) belum ter-pull.
-    await logRejectedRow(db, "category_periods", row.id, error);
+    await reportApplyError(db, "category_periods", row.id, error);
   }
 }

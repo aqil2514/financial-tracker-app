@@ -1,7 +1,7 @@
 import type Database from "@tauri-apps/plugin-sql";
 
 import { getLocalUpdatedAt } from "./get-local-updated-at";
-import { logRejectedRow } from "./log-rejected-row";
+import { reportApplyError } from "./report-apply-error";
 import type { SyncRow } from "./types";
 import { wins } from "./wins";
 
@@ -26,6 +26,6 @@ export async function applyRow<TRow extends SyncRow>(
     // kontak lama yang belum pernah di-pull sebelum entity baru
     // merujuknya) -- jangan gagalkan SELURUH runPull karena satu baris,
     // lewati & catat supaya coba lagi di pull berikutnya.
-    await logRejectedRow(db, table, row.id, error);
+    await reportApplyError(db, table, row.id, error);
   }
 }
