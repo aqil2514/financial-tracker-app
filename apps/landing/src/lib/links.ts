@@ -17,7 +17,7 @@ export const PLATFORMS: Platform[] = [
   { id: "windows", name: "Windows", formats: ".exe · .msi", color: "bg-sky", href: RELEASES_URL },
   { id: "macos", name: "macOS", formats: ".dmg (Apple Silicon)", color: "bg-navy", href: RELEASES_URL },
   { id: "linux", name: "Linux", formats: ".AppImage · .deb · .rpm", color: "bg-sun", href: RELEASES_URL },
-  // APK dibangun lewat workflow terpisah, jadi harus dilampirkan manual ke
-  // tiap rilis; kalau tidak, halaman rilis terbaru tidak memuat APK.
+  // APK ikut dibangun dan dilampirkan otomatis oleh workflow rilis (tag v*),
+  // mulai rilis setelah v0.1.9.
   { id: "android", name: "Android", formats: ".apk", color: "bg-mint", href: RELEASES_URL },
 ];

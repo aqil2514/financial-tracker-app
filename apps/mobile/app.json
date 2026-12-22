@@ -2,7 +2,7 @@
   "expo": {
     "name": "Kantong Warna",
     "slug": "financial-app",
-    "version": "1.0.0",
+    "version": "0.1.9",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "mobile",
@@ -22,7 +22,10 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.financialapp"
+      "package": "com.financialapp",
+      "permissions": [
+        "android.permission.REQUEST_INSTALL_PACKAGES"
+      ]
     },
     "web": {
       "output": "server",
@@ -47,7 +50,8 @@
           "cameraPermission": "Aplikasi butuh akses kamera untuk memotret lampiran transaksi."
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      "./plugins/with-release-signing"
     ],
     "experiments": {
       "typedRoutes": true,

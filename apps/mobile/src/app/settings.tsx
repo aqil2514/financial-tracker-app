@@ -3,6 +3,7 @@ import { Alert, Pressable, Text, TextInput, View } from "react-native";
 import { Stack } from "expo-router";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useDatabase } from "@/lib/database";
+import { AppUpdateSection } from "@/shared/app-update";
 import {
   clearSyncToken,
   enqueueAllRows,
@@ -114,6 +115,9 @@ export default function SettingsPage() {
     <>
       <Stack.Screen options={{ title: "Settings" }} />
       <KeyboardAwareScrollView className="flex-1 bg-neutral-50" contentContainerClassName="gap-4 p-4 pb-12" bottomOffset={20}>
+        <AppUpdateSection />
+        <View className="my-2 h-px bg-neutral-200" />
+
         <Text className="text-lg font-semibold text-neutral-900">Sinkronisasi cloud</Text>
         <Text className={`text-sm ${snapshot.status === "error" ? "text-red-600" : "text-neutral-600"}`}>
           {statusLabel(snapshot)}

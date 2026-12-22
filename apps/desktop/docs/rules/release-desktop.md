@@ -18,9 +18,8 @@ Rilis desktop dibangun oleh workflow `.github/workflows/release-desktop.yml` set
 ## Langkah rilis
 
 1. Tulis catatan rilis di `docs/release/vX.Y.Z.md`.
-2. Jalankan workflow "Build Mobile APK (Release)" lalu lampirkan `Kantong.Warna_android.apk` ke rilis (APK tidak ikut auto update).
-3. Push tag `vX.Y.Z`. Workflow membuat rilis draft berisi installer, berkas `.sig`, dan `latest.json`.
-4. Cek draft, lalu publikasikan. Setelah itu aplikasi yang terpasang mendeteksi versi baru.
+2. Push tag `vX.Y.Z`. Workflow membuat rilis draft berisi installer, berkas `.sig`, dan `latest.json`, ditambah APK Android dan `latest-android.json` (lihat `apps/mobile/docs/rules/release-android.md`).
+3. Cek draft, lalu publikasikan. Setelah itu aplikasi desktop dan Android yang terpasang mendeteksi versi baru.
 
 ## Batasan
 
