@@ -14,4 +14,4 @@ Satu baris per `(table_name, row_id)` — reject berulang untuk baris yang sama 
 
 ## `get-rejected-log.ts` / `use-rejected-log.ts`
 
-Dibaca dari halaman Settings → Cloud Sync (`cloud-sync-form.tsx`) — daftar ini murni untuk USER, supaya divergence ketahuan tanpa harus audit manual lagi. TIDAK ada mekanisme otomatis yang bertindak atas isi log ini (sesuai keputusan `push-on-write/README.md`: reject tidak di-retry, user yang harus edit ulang datanya).
+Dibaca dari halaman Pengaturan → Cloud sync (`rejected-list.tsx`) — daftar ini murni untuk USER, supaya divergence ketahuan tanpa harus audit manual lagi. TIDAK ada mekanisme otomatis yang bertindak atas isi log ini (sesuai keputusan `push-on-write/README.md`: reject tidak di-retry, user yang harus edit ulang datanya).

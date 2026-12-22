@@ -18,6 +18,7 @@ interface ConfirmDeleteDialogProps {
   isPending?: boolean;
   title?: string;
   description?: string;
+  confirmLabel?: string;
 }
 
 /**
@@ -35,6 +36,7 @@ export function ConfirmDeleteDialog({
   isPending,
   title = "Hapus data ini?",
   description = "Tindakan ini tidak bisa dibatalkan.",
+  confirmLabel = "Hapus",
 }: ConfirmDeleteDialogProps) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
@@ -46,7 +48,7 @@ export function ConfirmDeleteDialog({
         <AlertDialogFooter>
           <AlertDialogCancel disabled={isPending}>Batal</AlertDialogCancel>
           <AlertDialogAction variant="destructive" disabled={isPending} onClick={onConfirm}>
-            {isPending ? "Menghapus..." : "Hapus"}
+            {isPending ? "Menghapus..." : confirmLabel}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

@@ -13,11 +13,11 @@ export function AccountsSummarySection() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Top 5 Saldo</CardTitle>
+        <CardTitle className="text-lg">Top 5 saldo</CardTitle>
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="account">
-          <TabsList>
+          <TabsList className="w-full">
             <TabsTrigger value="account">Per Akun</TabsTrigger>
             <TabsTrigger value="group">Per Grup Akun</TabsTrigger>
           </TabsList>
@@ -27,6 +27,7 @@ export function AccountsSummarySection() {
               isLoading={accountBalances.isLoading}
               error={accountBalances.error as Error | null}
               emptyMessage="Belum ada akun."
+              compact
             />
           </TabsContent>
           <TabsContent value="group">
@@ -35,6 +36,7 @@ export function AccountsSummarySection() {
               isLoading={groupBalances.isLoading}
               error={groupBalances.error as Error | null}
               emptyMessage="Belum ada grup akun."
+              compact
             />
           </TabsContent>
         </Tabs>

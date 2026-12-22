@@ -1,6 +1,5 @@
 "use client";
 
-import { CardHeader, CardTitle } from "@/components/ui/card";
 import { FilterPanel } from "@/components/query/filters/panel";
 import type { FilterKeyOption } from "@/components/query/filters/panel/panel.interface";
 import { Label } from "@/components/ui/label";
@@ -28,7 +27,7 @@ const SORT_CONFIG: SortKeyOption[] = [
   { key: "balance", label: "Saldo Berjalan" },
 ];
 
-export function AccountsCardHeader() {
+export function AccountsListHeader() {
   const {
     filterSelectOptions,
     filters,
@@ -40,8 +39,8 @@ export function AccountsCardHeader() {
   } = useAccountsList();
 
   return (
-    <CardHeader className="flex flex-wrap items-center justify-between gap-2">
-      <CardTitle>Daftar Akun</CardTitle>
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <h2 className="text-lg font-bold tracking-tight">Daftar akun</h2>
       <div className="flex flex-wrap items-center gap-4">
         <Label className="flex items-center gap-2 text-sm font-normal">
           <Switch checked={showInactive} onCheckedChange={(checked) => setShowInactive(checked)} />
@@ -57,6 +56,6 @@ export function AccountsCardHeader() {
           />
         </div>
       </div>
-    </CardHeader>
+    </div>
   );
 }

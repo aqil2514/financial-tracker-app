@@ -1,19 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
-import { useWatch, type UseFormReturn } from "react-hook-form";
+import { Controller, useWatch, type UseFormReturn } from "react-hook-form";
 
-import { Button } from "@/components/ui/button";
-import { DialogFooter } from "@/components/ui/dialog";
-import {
-  FormFieldCombobox,
-  FormFieldCurrency,
-  FormFieldDate,
-  FormFieldText,
-  FormFieldToggleGroup,
-} from "@/components/forms/form-fields";
+import { SegmentedControl } from "@/components/segmented-control";
+import { FormFieldCombobox, FormFieldText } from "@/components/forms/form-fields";
+import { FormFieldDateShortcuts } from "@/components/forms/form-fields/form-field-date-shortcuts";
 import { useAccounts } from "@/features/accounts";
 import { ContactField } from "@/shared/contacts/contact-field";
+import { AmountHero, FormBody, FormFooter } from "@/shared/investments/form-parts";
 import type { NewDebtFormOutput, NewDebtFormValues } from "./schema";
 
 type NewDebtFormProps = {
@@ -27,9 +22,9 @@ const DEBT_TYPE_LABEL: Record<"receivable" | "payable", string> = {
   payable: "Utang",
 };
 
-const debtTypeOptions = [
-  { value: "receivable", label: "Piutang (saya meminjamkan)" },
-  { value: "payable", label: "Utang (saya berutang)" },
+const debtTypeOptions: { value: "receivable" | "payable"; label: string }[] = [
+  { value: "receivable", label: "Saya meminjamkan" },
+  { value: "payable", label: "Saya berutang" },
 ];
 
 export function NewDebtForm({ form, onSubmit, isPending }: NewDebtFormProps) {
@@ -55,8 +50,6 @@ export function NewDebtForm({ form, onSubmit, isPending }: NewDebtFormProps) {
       label: account.group_name ? `${account.name} — ${account.group_name}` : account.name,
     })) ?? [];
 
-  const debtAccountId = useWatch({ control: form.control, name: "debt_account_id" });
-
   // Key stabil dari isi debtAccounts (bukan identitas array, yang selalu
   // baru tiap render karena hasil .filter()) -- dipakai sbg dependency
   // useEffect supaya re-prefill HANYA jalan saat daftar akun yang cocok
@@ -78,51 +71,58 @@ export function NewDebtForm({ form, onSubmit, isPending }: NewDebtFormProps) {
 
   return (
     <form className="space-y-4" onSubmit={form.handleSubmit(onSubmit)}>
-      <FormFieldToggleGroup
-        form={form}
-        name="debt_type"
-        label="Jenis"
-        options={debtTypeOptions}
-      />
-      <ContactField control={form.control} label="Nama Kontak (wajib)" />
-      <FormFieldCurrency form={form} name="amount" label="Nominal" useCalculator />
-      <FormFieldCombobox
-        form={form}
-        name="cash_account_id"
-        label="Akun Kas"
-        placeholder="Cari akun kas..."
-        options={cashAccountOptions}
-      />
-      <div className="space-y-1">
-        <FormFieldCombobox
-          form={form}
-          name="debt_account_id"
-          label="Akun Utang Piutang"
-          placeholder="Cari akun utang piutang..."
-          options={debtAccountOptions}
+      <FormBody>
+        <Controller
+          control={form.control}
+          name="debt_type"
+          render={({ field }) => (
+            <SegmentedControl
+              fullWidth
+              label="Jenis"
+              options={debtTypeOptions}
+              value={field.value}
+              onChange={field.onChange}
+            />
+          )}
         />
-        {debtAccountOptions.length === 0 && (
-          <p className="text-muted-foreground text-sm">
-            Belum ada akun {DEBT_TYPE_LABEL[debtType]} — buat dulu lewat Tambah Akun.
-          </p>
-        )}
-      </div>
-      <FormFieldDate form={form} name="date" label="Tanggal" />
-      <FormFieldText
-        form={form}
-        name="note"
-        label="Catatan"
-        placeholder={
-          debtType === "receivable"
-            ? "Mis. Minjem modal usaha"
-            : "Mis. Pinjam buat kebutuhan mendesak"
-        }
-      />
-      <DialogFooter>
-        <Button type="submit" disabled={isPending}>
-          {isPending ? "Menyimpan..." : "Simpan"}
-        </Button>
-      </DialogFooter>
+        <ContactField control={form.control} label="Nama kontak (wajib)" />
+        <AmountHero form={form} name="amount" label="Nominal" />
+        <div className="grid items-start gap-3 sm:grid-cols-2">
+          <FormFieldCombobox
+            form={form}
+            name="cash_account_id"
+            label={debtType === "receivable" ? "Uang keluar dari" : "Uang masuk ke"}
+            placeholder="Cari akun kas..."
+            options={cashAccountOptions}
+          />
+          <div className="space-y-1">
+            <FormFieldCombobox
+              form={form}
+              name="debt_account_id"
+              label="Akun utang piutang"
+              placeholder="Cari akun utang piutang..."
+              options={debtAccountOptions}
+            />
+            {debtAccountOptions.length === 0 && (
+              <p className="text-muted-foreground text-sm">
+                Belum ada akun {DEBT_TYPE_LABEL[debtType]} — buat dulu lewat Tambah Akun.
+              </p>
+            )}
+          </div>
+        </div>
+        <FormFieldText
+          form={form}
+          name="note"
+          label="Catatan"
+          placeholder={
+            debtType === "receivable"
+              ? "Mis. Minjem modal usaha"
+              : "Mis. Pinjam buat kebutuhan mendesak"
+          }
+        />
+        <FormFieldDateShortcuts form={form} name="date" />
+      </FormBody>
+      <FormFooter isPending={isPending} />
     </form>
   );
 }

@@ -46,15 +46,15 @@ function EditPeriodDialogForm({
 
   return (
     <Dialog open onOpenChange={(next) => !next && onClose()}>
-      <DialogContent>
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Edit Periode</DialogTitle>
+          <DialogTitle>Ubah periode</DialogTitle>
         </DialogHeader>
         <CategoryContentPeriodForm
           defaultValues={getCategoryPeriodEditValues(period, categoryIds)}
           onSubmit={(values) => mutation.mutate({ id: period.id, values })}
           isPending={mutation.isPending}
-          submitLabel="Simpan Perubahan"
+          submitLabel="Simpan perubahan"
         />
       </DialogContent>
     </Dialog>

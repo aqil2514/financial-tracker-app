@@ -10,11 +10,13 @@ import {
   YAxis,
 } from "recharts";
 
+import { Card, CardContent } from "@/components/ui/card";
 import { QueryState } from "@/components/query-state";
 import { formatCompactNotation } from "@/lib/format";
 import { formatCurrency } from "@/lib/format-currency";
-import type { BalanceTrendPoint, Granularity } from "./use-balance-trend";
+import type { BalanceTrend, Granularity } from "./use-balance-trend";
 import { KANTONG } from "@/lib/kantong-palette";
+import { cn } from "@/lib/utils";
 
 function formatPointLabel(label: string, granularity: Granularity) {
   if (granularity === "day") {
@@ -60,44 +62,47 @@ export function BalanceTrendChart({
   error,
   granularity,
 }: {
-  data: BalanceTrendPoint[] | undefined;
+  data: BalanceTrend | undefined;
   isLoading: boolean;
   error: unknown;
   granularity: Granularity;
 }) {
-  const chartData = data?.map((point) => ({
+  if (isLoading || error || !data) {
+    return <QueryState isLoading={isLoading} error={error} />;
+  }
+
+  const chartData = data.points.map((point) => ({
     ...point,
     displayLabel: formatPointLabel(point.label, granularity),
   }));
+  const closing = chartData.at(-1)?.balance ?? data.openingBalance;
+  const change = closing - data.openingBalance;
+  const isUp = change >= 0;
 
   return (
-    <div className="space-y-4">
-      <QueryState isLoading={isLoading} error={error} />
-      {chartData && chartData.length === 0 && (
-        <p className="text-muted-foreground text-sm">Belum ada data pada periode ini.</p>
-      )}
+    <Card>
+      <CardContent className="space-y-3">
+        <div className="flex flex-wrap items-end gap-4">
+          <div className="flex-1">
+            <p className="text-muted-foreground text-[13px]">Saldo akhir periode</p>
+            <p className="text-3xl font-extrabold sm:text-4xl">{formatCurrency(closing, "IDR")}</p>
+            <p className="text-muted-foreground text-[13px]">
+              Awal periode {formatCurrency(data.openingBalance, "IDR")}
+            </p>
+          </div>
+          <span
+            className={cn(
+              "rounded-full px-3.5 py-2 text-sm font-extrabold",
+              isUp ? "bg-income/10 text-income" : "bg-expense/10 text-expense"
+            )}
+          >
+            {isUp ? "+" : "-"} {formatCurrency(Math.abs(change), "IDR")}
+          </span>
+        </div>
 
-      {chartData && chartData.length > 0 && (
-        <>
-          {(() => {
-            const first = chartData[0];
-            const last = chartData[chartData.length - 1];
-            const change = last.balance - first.balance;
-            const isUp = change >= 0;
-
-            return (
-              <div className="flex items-center justify-between px-1">
-                <span className="text-muted-foreground text-sm">
-                  {formatCurrency(first.balance, "IDR")} → {formatCurrency(last.balance, "IDR")}
-                </span>
-                <span className={`font-semibold ${isUp ? "text-income" : "text-expense"}`}>
-                  {isUp ? "+" : ""}
-                  {formatCurrency(change, "IDR")}
-                </span>
-              </div>
-            );
-          })()}
-
+        {chartData.length === 0 ? (
+          <p className="text-muted-foreground text-sm">Belum ada transaksi pada periode ini.</p>
+        ) : (
           <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={chartData}>
@@ -125,8 +130,8 @@ export function BalanceTrendChart({
               </AreaChart>
             </ResponsiveContainer>
           </div>
-        </>
-      )}
-    </div>
+        )}
+      </CardContent>
+    </Card>
   );
 }

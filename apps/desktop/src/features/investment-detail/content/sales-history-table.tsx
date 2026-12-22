@@ -9,10 +9,15 @@ import { QueryState } from "@/components/query-state";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatCurrency } from "@/lib/format-currency";
 import { formatDate } from "@/lib/format-date";
+import { useInvestmentAccount } from "@/shared/investments/use-investment-account";
 import { SettleSaleDialog } from "@/shared/investments/settle-sale-form/settle-sale-dialog";
 import { useDeletePendingInvestmentSale } from "@/shared/investments/use-delete-pending-investment-sale";
 import { useInvestmentSales, type InvestmentSaleRow } from "@/shared/investments/use-investment-sales";
 import { PURCHASE_STATUS_LABEL, PURCHASE_STATUS_VARIANT } from "@/shared/investments/purchase-status-labels";
+
+function capitalize(text: string) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
 
 /** Riwayat penjualan per lot satu akun investment — pola persis
  * `PurchaseHistoryTable`, arah sebaliknya. `realized_pl` ditampilkan apa
@@ -28,6 +33,8 @@ import { PURCHASE_STATUS_LABEL, PURCHASE_STATUS_VARIANT } from "@/shared/investm
  * halaman Transaksi (konsisten dgn baris lain yang py transaksi riil). */
 export function SalesHistoryTable({ accountId }: { accountId: string }) {
   const { data: sales, isLoading, error } = useInvestmentSales(accountId);
+  const { data: investmentAccount } = useInvestmentAccount(accountId);
+  const unitName = investmentAccount?.unit_label ?? "unit";
   const [settlingSale, setSettlingSale] = useState<InvestmentSaleRow | null>(null);
   const { mutate: deleteSale, isPending: isDeleting } = useDeletePendingInvestmentSale();
 
@@ -45,10 +52,10 @@ export function SalesHistoryTable({ accountId }: { accountId: string }) {
         <TableHeader>
           <TableRow>
             <TableHead>Tanggal</TableHead>
-            <TableHead className="text-right">Unit</TableHead>
-            <TableHead className="text-right">Harga Jual/Unit</TableHead>
-            <TableHead className="text-right">Avg. Cost/Unit</TableHead>
-            <TableHead className="text-right">Realized P/L</TableHead>
+            <TableHead className="text-right">{capitalize(unitName)}</TableHead>
+            <TableHead className="text-right">Harga jual/{unitName}</TableHead>
+            <TableHead className="text-right">Rata-rata beli/{unitName}</TableHead>
+            <TableHead className="text-right">Terealisasi</TableHead>
             <TableHead>Status</TableHead>
             <TableHead className="w-0" />
           </TableRow>
@@ -57,7 +64,7 @@ export function SalesHistoryTable({ accountId }: { accountId: string }) {
           {sales.map((sale) => (
             <TableRow key={sale.id}>
               <TableCell>{formatDate(sale.date, "date-time")}</TableCell>
-              <TableCell className="text-right">{sale.unit}</TableCell>
+              <TableCell className="text-right">{sale.unit.toLocaleString("id-ID", { maximumFractionDigits: 4 })}</TableCell>
               <TableCell className="text-right">{formatCurrency(sale.price_per_unit, "IDR")}</TableCell>
               <TableCell className="text-right">
                 {sale.average_cost_per_unit != null ? formatCurrency(sale.average_cost_per_unit, "IDR") : "—"}
@@ -83,7 +90,7 @@ export function SalesHistoryTable({ accountId }: { accountId: string }) {
                     <ConfirmDeleteButton
                       isPending={isDeleting}
                       title="Hapus penjualan ini?"
-                      description="Baris penjualan yang masih pending ini akan dihapus permanen. Unit yang sudah dikurangi dari holding akan dikembalikan."
+                      description={`Penjualan ${sale.unit.toLocaleString("id-ID", { maximumFractionDigits: 4 })} ${unitName} pada ${formatDate(sale.date, "date-only")} akan dihapus permanen. Jumlah yang sudah dikurangi dikembalikan.`}
                       onConfirm={() => deleteSale(sale.id)}
                     />
                   </div>

@@ -42,7 +42,7 @@ export function PayDebtDialog({ debt, open: controlledOpen, onOpenChange }: PayD
 
   return (
     <EntityFormDialog
-      title={debt.type === "receivable" ? "Catat Pelunasan Piutang" : "Catat Pembayaran Utang"}
+      title={debt.type === "receivable" ? "Catat pelunasan piutang" : "Catat pembayaran utang"}
       open={controlledOpen}
       onOpenChange={onOpenChange}
       contentClassName="sm:!max-w-lg"

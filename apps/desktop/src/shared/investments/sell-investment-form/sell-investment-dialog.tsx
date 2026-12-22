@@ -25,8 +25,8 @@ export function SellInvestmentDialog({ investmentAccountId }: SellInvestmentDial
 
   return (
     <EntityFormDialog
-      trigger={<Button variant="outline">Jual Investasi</Button>}
-      title="Jual Investasi"
+      trigger={<Button variant="outline">Jual</Button>}
+      title="Jual investasi"
       open={open}
       onOpenChange={setOpen}
       contentClassName="sm:!max-w-2xl"

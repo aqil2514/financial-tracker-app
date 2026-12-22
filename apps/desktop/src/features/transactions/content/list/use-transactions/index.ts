@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { getDb } from "@/lib/db";
 import type { FilterConfig } from "@/components/query/filters/filter.interface";
 import { buildOrderClause } from "@/components/query/sort/builders/sql";
@@ -32,6 +32,8 @@ export function useTransactions(
 ) {
   return useQuery({
     queryKey: [...transactionsQueryKey, page, limit, date, sorts, filters, accountId, dateRange],
+    // Daftar lama tetap tampil selagi hasil pencarian baru dimuat.
+    placeholderData: keepPreviousData,
     queryFn: async () => {
       // 1. Buka koneksi database.
       const db = await getDb();

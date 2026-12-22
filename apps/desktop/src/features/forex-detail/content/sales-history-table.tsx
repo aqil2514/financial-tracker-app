@@ -7,7 +7,7 @@ import { formatDate } from "@/lib/format-date";
 import { formatRate } from "@/shared/forex/forex-format";
 import { useForexSales } from "@/shared/forex/use-forex-queries";
 
-// realized_pl adalah snapshot permanen saat jual, bukan dihitung ulang seperti Unrealized P/L.
+// realized_pl adalah snapshot permanen saat jual, bukan dihitung ulang seperti selisih belum terealisasi.
 export function SalesHistoryTable({ accountId }: { accountId: string }) {
   const { data: sales, isLoading, error } = useForexSales(accountId);
 
@@ -22,16 +22,16 @@ export function SalesHistoryTable({ accountId }: { accountId: string }) {
         <TableRow>
           <TableHead>Tanggal</TableHead>
           <TableHead className="text-right">Jumlah</TableHead>
-          <TableHead className="text-right">Kurs Jual</TableHead>
-          <TableHead className="text-right">Avg. Cost</TableHead>
-          <TableHead className="text-right">Realized P/L</TableHead>
+          <TableHead className="text-right">Kurs jual</TableHead>
+          <TableHead className="text-right">Rata-rata beli</TableHead>
+          <TableHead className="text-right">Terealisasi</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {sales.map((sale) => (
           <TableRow key={sale.id}>
             <TableCell>{formatDate(sale.date, "date-time")}</TableCell>
-            <TableCell className="text-right">{sale.unit}</TableCell>
+            <TableCell className="text-right">{sale.unit.toLocaleString("id-ID", { maximumFractionDigits: 4 })}</TableCell>
             <TableCell className="text-right">{formatRate(sale.rate)}</TableCell>
             <TableCell className="text-right">{formatRate(sale.average_cost_per_unit)}</TableCell>
             <TableCell

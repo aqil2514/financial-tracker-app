@@ -25,7 +25,7 @@ export function SettleSaleDialog({ sale, open: controlledOpen, onOpenChange }: S
 
   return (
     <EntityFormDialog
-      title="Settle Penjualan Investasi"
+      title="Settle penjualan"
       open={controlledOpen}
       onOpenChange={onOpenChange}
       contentClassName="sm:!max-w-lg"

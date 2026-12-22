@@ -1,5 +1,7 @@
 "use client";
 
+import { Plus } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { EntityFormDialog } from "@/components/forms/entity-form-dialog";
 import { NewDebtForm } from "./new-debt-form";
@@ -12,8 +14,13 @@ export function NewDebtDialog() {
 
   return (
     <EntityFormDialog
-      trigger={<Button>Tambah Utang/Piutang</Button>}
-      title="Tambah Utang/Piutang Baru"
+      trigger={
+        <Button>
+          <Plus className="size-4" />
+          Tambah utang/piutang
+        </Button>
+      }
+      title="Tambah utang/piutang"
       open={open}
       onOpenChange={setOpen}
       contentClassName="sm:!max-w-lg"

@@ -28,12 +28,12 @@ export function EditPaymentDialog({ payment, open: controlledOpen, onOpenChange 
 
   return (
     <EntityFormDialog
-      title="Edit Cicilan"
+      title="Ubah cicilan"
       open={controlledOpen}
       onOpenChange={onOpenChange}
       contentClassName="sm:!max-w-lg"
     >
-      <EditPaymentForm form={form} onSubmit={onSubmit} isPending={isPending} />
+      <EditPaymentForm payment={payment} form={form} onSubmit={onSubmit} isPending={isPending} />
     </EntityFormDialog>
   );
 }

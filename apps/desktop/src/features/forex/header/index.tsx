@@ -7,7 +7,7 @@ export function ForexHeader() {
   return (
     <PageHeader
       title="Valas"
-      description="Pantau mata uang asing yang Anda simpan dan nilainya dalam rupiah"
+      description="Mata uang asing yang Anda simpan dan nilainya dalam rupiah"
       actions={<NewForexAccountDialog />}
     />
   );

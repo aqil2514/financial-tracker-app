@@ -24,7 +24,7 @@ export type BackfillState =
   | { status: "error" };
 
 /**
- * State + logic untuk `CloudSyncForm` — draft enabled/URL/token di
+ * State + logic untuk `CloudSyncSection` — draft enabled/URL/token di
  * `useState`, disinkronkan dari kredensial tersimpan begitu datang,
  * plus "Tes Koneksi" (panggil /health, TANPA menulis apa pun) sebelum
  * toggle benar-benar bisa diaktifkan.
@@ -86,7 +86,16 @@ export function useCloudSyncForm() {
   const canEnable = !!workerUrl.trim() && !!token.trim();
   const canBackfill = canTest && backfillState.status !== "running";
 
+  const isDirty =
+    !!settings &&
+    (enabled !== settings.enabled ||
+      (workerUrl.trim() || null) !== settings.workerUrl ||
+      (token.trim() || null) !== settings.token);
+  const isConfigured = !!settings?.workerUrl && !!settings?.token;
+
   return {
+    isDirty,
+    isConfigured,
     enabled,
     setEnabled,
     workerUrl,

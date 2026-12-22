@@ -3,9 +3,9 @@
 import { FilterPanel } from "@/components/query/filters/panel";
 import type { FilterKeyOption, SelectOptionsMap } from "@/components/query/filters/panel/panel.interface";
 import type { FilterConfig } from "@/components/query/filters/filter.interface";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { ACCOUNT_TYPE_OPTIONS } from "@/lib/account-types";
 import { useAccounts, useAccountGroups } from "@/hooks/resources";
+import { SegmentedControl } from "@/components/segmented-control";
 import type { Granularity } from "./use-balance-trend";
 
 const FILTER_CONFIG: FilterKeyOption[] = [
@@ -47,28 +47,39 @@ export function BalanceTrendFilterPanel({
     })),
   };
 
+  const activeLabels = filters.flatMap((filter) => {
+    const key = FILTER_CONFIG.find((option) => option.key === filter.filterKey);
+    const values = Array.isArray(filter.filterValue) ? filter.filterValue.map(String) : [];
+    if (!key || values.length === 0) return [];
+    const options = selectOptions[key.key] ?? [];
+    const summary =
+      values.length > 1
+        ? `${values.length} dipilih`
+        : (options.find((option) => option.value === values[0])?.label ?? values[0]);
+    return [`${key.label}: ${summary}`];
+  });
+
   return (
-    <div className="flex flex-wrap items-center gap-4">
-      <FilterPanel
-        config={FILTER_CONFIG}
-        selectOptions={selectOptions}
-        initialValue={filters}
-        onApplyFilter={onFiltersChange}
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <SegmentedControl
+        label="Rentang per titik"
+        options={GRANULARITY_OPTIONS}
+        value={granularity}
+        onChange={onGranularityChange}
       />
 
-      <div className="space-y-1.5">
-        <ToggleGroup
-          value={[granularity]}
-          onValueChange={(values: string[]) => {
-            if (values.length > 0) onGranularityChange(values[values.length - 1] as Granularity);
-          }}
-        >
-          {GRANULARITY_OPTIONS.map((option) => (
-            <ToggleGroupItem key={option.value} value={option.value}>
-              {option.label}
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
+      <div className="flex flex-wrap items-center gap-2">
+        {activeLabels.map((label) => (
+          <span key={label} className="bg-muted rounded-full px-3.5 py-1.5 text-[13px] font-bold">
+            {label}
+          </span>
+        ))}
+        <FilterPanel
+          config={FILTER_CONFIG}
+          selectOptions={selectOptions}
+          initialValue={filters}
+          onApplyFilter={onFiltersChange}
+        />
       </div>
     </div>
   );

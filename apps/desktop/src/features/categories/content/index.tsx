@@ -1,20 +1,17 @@
-import { BaseTabItems, BaseTabs } from "@/components/pattern/base-tabs";
-import { CategoryListSection } from "./list";
+"use client";
+
+import { SegmentedControl } from "@/components/segmented-control";
+import { CATEGORY_TABS, useCategoryTab } from "../use-category-tab";
+import { CategoryList } from "./list/list";
 import { CategoryPeriodSection } from "./period";
 
-const categoryTabs: BaseTabItems[] = [
-  {
-    value: "list",
-    label: "Daftar Kategori",
-    content: <CategoryListSection />,
-  },
-  {
-    value: "period",
-    label: "Periode",
-    content: <CategoryPeriodSection />,
-  },
-];
-
 export function CategoryContent() {
-  return <BaseTabs items={categoryTabs} />;
+  const [tab, setTab] = useCategoryTab();
+
+  return (
+    <div className="space-y-4">
+      <SegmentedControl label="Tampilan" options={[...CATEGORY_TABS]} value={tab} onChange={setTab} />
+      {tab === "list" ? <CategoryList /> : <CategoryPeriodSection />}
+    </div>
+  );
 }

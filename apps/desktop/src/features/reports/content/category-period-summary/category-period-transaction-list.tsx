@@ -4,7 +4,6 @@ import { useMemo } from "react";
 
 import { QueryState } from "@/components/query-state";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Separator } from "@/components/ui/separator";
 import { useAccounts, useCategories } from "@/hooks/resources";
 import { formatDate } from "@/lib/format-date";
 import { CategoryPeriodTransactionRow } from "./category-period-transaction-row";
@@ -41,11 +40,10 @@ export function CategoryPeriodTransactionList({ periodId }: { periodId: string }
 
       {transactionsByDay.length > 0 && (
         <ScrollArea className="h-96">
-          <div className="space-y-5 pr-4">
-            {transactionsByDay.map((group, index) => (
+          <div className="space-y-3 pr-4">
+            {transactionsByDay.map((group) => (
               <div key={group.date}>
-                {index > 0 && <Separator className="mb-5" />}
-                <p className="sticky top-0 bg-popover py-1 text-sm font-semibold">
+                <p className="bg-card text-muted-foreground sticky top-0 py-1 text-xs font-extrabold">
                   {group.displayDate}
                 </p>
                 <div className="divide-y">

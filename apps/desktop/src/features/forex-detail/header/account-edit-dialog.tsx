@@ -24,14 +24,15 @@ export function AccountEditDialog({ account }: { account: Account }) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={
-          <Button variant="ghost" size="icon-sm">
-            <Pencil className="size-4" />
+          <Button variant="outline">
+            <Pencil />
+            Ubah akun
           </Button>
         }
       />
       <DialogContent className="sm:max-w-2xl!">
         <DialogHeader>
-          <DialogTitle>Edit Akun</DialogTitle>
+          <DialogTitle>Ubah akun</DialogTitle>
         </DialogHeader>
         <AccountForm
           defaultValues={accountValuesFromEntity(account, {

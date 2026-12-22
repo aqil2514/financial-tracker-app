@@ -1,19 +1,16 @@
 "use client";
 
-import { useWatch, type UseFormReturn } from "react-hook-form";
+import { Controller, useWatch, type UseFormReturn } from "react-hook-form";
 
+import { SegmentedControl } from "@/components/segmented-control";
 import { Button } from "@/components/ui/button";
-import { DialogFooter } from "@/components/ui/dialog";
-import {
-  FormFieldCombobox,
-  FormFieldCurrency,
-  FormFieldDate,
-  FormFieldText,
-  FormFieldToggleGroup,
-} from "@/components/forms/form-fields";
+import { FormFieldCombobox, FormFieldText } from "@/components/forms/form-fields";
+import { FormFieldDateShortcuts } from "@/components/forms/form-fields/form-field-date-shortcuts";
 import { useAccounts } from "@/features/accounts";
 import { formatCurrency } from "@/lib/format-currency";
+import { formatDate } from "@/lib/format-date";
 import type { DebtListRow } from "@/shared/debts/use-debts-list";
+import { AmountHero, FormBody, FormFooter } from "@/shared/investments/form-parts";
 import type { PayDebtFormOutput, PayDebtFormValues } from "./schema";
 
 type PayDebtFormProps = {
@@ -23,15 +20,18 @@ type PayDebtFormProps = {
   isPending: boolean;
 };
 
-const settlementModeOptions = [
-  { value: "cash", label: "Dengan Uang" },
-  { value: "non_cash", label: "Tanpa Uang" },
+const settlementModeOptions: { value: "cash" | "non_cash"; label: string }[] = [
+  { value: "cash", label: "Dengan uang" },
+  { value: "non_cash", label: "Tanpa uang" },
 ];
 
 export function PayDebtForm({ debt, form, onSubmit, isPending }: PayDebtFormProps) {
   const { data: accounts } = useAccounts();
 
   const settlementMode = useWatch({ control: form.control, name: "settlement_mode" });
+  const amount = Number(useWatch({ control: form.control, name: "amount" })) || 0;
+  const isCash = settlementMode === "cash";
+  const isOver = amount > debt.remaining;
 
   const cashAccountOptions =
     accounts
@@ -41,61 +41,72 @@ export function PayDebtForm({ debt, form, onSubmit, isPending }: PayDebtFormProp
         label: account.group_name ? `${account.name} — ${account.group_name}` : account.name,
       })) ?? [];
 
-  function handleSubmit(values: PayDebtFormOutput) {
-    if (values.amount > debt.remaining) {
-      form.setError("amount", {
-        message: "Nominal melebihi sisa — catat kelebihannya sebagai transaksi terpisah",
-      });
-      return;
-    }
-    onSubmit(values);
-  }
+  const subtitle = `${debt.contact_name ?? "—"} · dipinjam ${formatDate(debt.date, "date-only")} · sisa ${formatCurrency(debt.remaining, "IDR")}`;
 
   return (
-    <form className="space-y-4" onSubmit={form.handleSubmit(handleSubmit)}>
-      <p className="text-muted-foreground text-sm">
-        {debt.contact_name ?? "—"} · Sisa {formatCurrency(debt.remaining, "IDR")}
-      </p>
-      <FormFieldToggleGroup
-        form={form}
-        name="settlement_mode"
-        label="Cara Menyelesaikan"
-        description={
-          settlementMode === "non_cash"
-            ? "Tidak ada uang yang berpindah (dibayar barang/jasa, dihapuskan, atau dikompensasi) — jelaskan alasannya di Catatan."
-            : "Uang riil berpindah lewat akun kas."
-        }
-        options={settlementModeOptions}
-      />
-      <FormFieldCurrency
-        form={form}
-        name="amount"
-        label={settlementMode === "non_cash" ? "Nominal Diselesaikan" : "Nominal Dibayar"}
-        useCalculator
-      />
-      {settlementMode === "cash" && (
-        <FormFieldCombobox
+    <form className="space-y-4" onSubmit={form.handleSubmit(onSubmit)}>
+      <FormBody subtitle={subtitle}>
+        <div className="space-y-1.5">
+          <Controller
+            control={form.control}
+            name="settlement_mode"
+            render={({ field }) => (
+              <SegmentedControl
+                fullWidth
+                label="Cara menyelesaikan"
+                options={settlementModeOptions}
+                value={field.value}
+                onChange={field.onChange}
+              />
+            )}
+          />
+          <p className="text-muted-foreground text-[13px]">
+            {isCash
+              ? "Uang benar-benar berpindah lewat akun kas."
+              : "Tidak ada uang berpindah: dibayar barang atau jasa, atau dikompensasi."}
+          </p>
+        </div>
+        <div className="space-y-2">
+          <AmountHero
+            form={form}
+            name="amount"
+            label={isCash ? "Nominal dibayar" : "Nominal diselesaikan"}
+            hint={isOver ? undefined : `Sisa setelahnya ${formatCurrency(debt.remaining - amount, "IDR")}`}
+          />
+          <div className="flex justify-center">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => form.setValue("amount", debt.remaining, { shouldDirty: true, shouldValidate: true })}
+            >
+              Lunasi semua
+            </Button>
+          </div>
+          {isOver && (
+            <p role="alert" className="text-destructive text-center text-[13px] font-bold">
+              Melebihi sisa. Catat kelebihannya sebagai transaksi terpisah.
+            </p>
+          )}
+        </div>
+        {isCash && (
+          <FormFieldCombobox
+            form={form}
+            name="cash_account_id"
+            label={debt.type === "receivable" ? "Masuk ke akun kas" : "Dibayar dari akun kas"}
+            placeholder="Cari akun kas..."
+            options={cashAccountOptions}
+          />
+        )}
+        <FormFieldText
           form={form}
-          name="cash_account_id"
-          label="Akun Kas"
-          placeholder="Cari akun kas..."
-          options={cashAccountOptions}
+          name="note"
+          label="Catatan"
+          placeholder={isCash ? "Mis. Cicilan pertama" : "Jelaskan alasannya"}
         />
-      )}
-      <FormFieldDate form={form} name="date" label="Tanggal" />
-      <FormFieldText
-        form={form}
-        name="note"
-        label="Catatan"
-        placeholder={
-          settlementMode === "non_cash" ? "Mis. Dihapuskan, tidak sanggup bayar" : "Mis. Cicilan pertama"
-        }
-      />
-      <DialogFooter>
-        <Button type="submit" disabled={isPending}>
-          {isPending ? "Menyimpan..." : "Simpan"}
-        </Button>
-      </DialogFooter>
+        <FormFieldDateShortcuts form={form} name="date" />
+      </FormBody>
+      <FormFooter isPending={isPending} disabled={isOver} />
     </form>
   );
 }

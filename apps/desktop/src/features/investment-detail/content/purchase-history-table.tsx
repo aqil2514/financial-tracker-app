@@ -9,9 +9,14 @@ import { QueryState } from "@/components/query-state";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatCurrency } from "@/lib/format-currency";
 import { formatDate } from "@/lib/format-date";
+import { useInvestmentAccount } from "@/shared/investments/use-investment-account";
 import { useInvestmentPurchases, type InvestmentPurchaseRow } from "@/shared/investments/use-investment-purchases";
 import { PURCHASE_STATUS_LABEL, PURCHASE_STATUS_VARIANT } from "@/shared/investments/purchase-status-labels";
 import { EditInvestmentPurchaseDialog } from "@/shared/investments/edit-purchase-form/edit-investment-purchase-dialog";
+
+function capitalize(text: string) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
 
 /** Riwayat pembelian per lot satu akun investment — tiap baris lahir
  * otomatis dari transfer kas->investment (lihat applyInvestmentTransaction).
@@ -21,6 +26,8 @@ import { EditInvestmentPurchaseDialog } from "@/shared/investments/edit-purchase
  * transaksi transfer aslinya, diubah lewat halaman Transaksi, BUKAN di sini. */
 export function PurchaseHistoryTable({ accountId }: { accountId: string }) {
   const { data: purchases, isLoading, error } = useInvestmentPurchases(accountId);
+  const { data: investmentAccount } = useInvestmentAccount(accountId);
+  const unitName = investmentAccount?.unit_label ?? "unit";
   const [editingPurchase, setEditingPurchase] = useState<InvestmentPurchaseRow | null>(null);
 
   if (isLoading || error) {
@@ -36,29 +43,19 @@ export function PurchaseHistoryTable({ accountId }: { accountId: string }) {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="w-0" />
             <TableHead>Tanggal</TableHead>
-            <TableHead className="text-right">Unit</TableHead>
-            <TableHead className="text-right">Harga/Unit</TableHead>
+            <TableHead className="text-right">{capitalize(unitName)}</TableHead>
+            <TableHead className="text-right">Harga/{unitName}</TableHead>
             <TableHead className="text-right">Nilai Saat Itu</TableHead>
             <TableHead>Status</TableHead>
+            <TableHead className="w-0" />
           </TableRow>
         </TableHeader>
         <TableBody>
           {purchases.map((purchase) => (
             <TableRow key={purchase.id}>
-              <TableCell>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="size-7"
-                  onClick={() => setEditingPurchase(purchase)}
-                >
-                  <Pencil className="size-3.5" />
-                </Button>
-              </TableCell>
               <TableCell>{formatDate(purchase.date, "date-time")}</TableCell>
-              <TableCell className="text-right">{purchase.unit ?? "—"}</TableCell>
+              <TableCell className="text-right">{purchase.unit?.toLocaleString("id-ID", { maximumFractionDigits: 4 }) ?? "—"}</TableCell>
               <TableCell className="text-right">
                 {purchase.price_per_unit != null ? formatCurrency(purchase.price_per_unit, "IDR") : "—"}
               </TableCell>
@@ -71,6 +68,17 @@ export function PurchaseHistoryTable({ accountId }: { accountId: string }) {
                 <Badge variant={PURCHASE_STATUS_VARIANT[purchase.status]}>
                   {PURCHASE_STATUS_LABEL[purchase.status]}
                 </Badge>
+              </TableCell>
+              <TableCell>
+                <Button
+                  aria-label="Ubah pembelian"
+                  variant="ghost"
+                  size="icon"
+                  className="size-7"
+                  onClick={() => setEditingPurchase(purchase)}
+                >
+                  <Pencil className="size-3.5" />
+                </Button>
               </TableCell>
             </TableRow>
           ))}

@@ -22,15 +22,15 @@ export function PurchaseHistoryTable({ accountId }: { accountId: string }) {
         <TableRow>
           <TableHead>Tanggal</TableHead>
           <TableHead className="text-right">Jumlah</TableHead>
-          <TableHead className="text-right">Kurs Beli</TableHead>
-          <TableHead className="text-right">Nilai Saat Itu</TableHead>
+          <TableHead className="text-right">Kurs beli</TableHead>
+          <TableHead className="text-right">Nilai saat itu</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {purchases.map((purchase) => (
           <TableRow key={purchase.id}>
             <TableCell>{formatDate(purchase.date, "date-time")}</TableCell>
-            <TableCell className="text-right">{purchase.unit}</TableCell>
+            <TableCell className="text-right">{purchase.unit.toLocaleString("id-ID", { maximumFractionDigits: 4 })}</TableCell>
             <TableCell className="text-right">{formatRate(purchase.rate)}</TableCell>
             <TableCell className="text-right">{formatCurrency(purchase.unit * purchase.rate, "IDR")}</TableCell>
           </TableRow>

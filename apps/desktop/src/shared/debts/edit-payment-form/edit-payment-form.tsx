@@ -2,28 +2,29 @@
 
 import type { UseFormReturn } from "react-hook-form";
 
-import { Button } from "@/components/ui/button";
-import { DialogFooter } from "@/components/ui/dialog";
-import { FormFieldCurrency, FormFieldDate, FormFieldText } from "@/components/forms/form-fields";
+import { FormFieldCurrency, FormFieldText } from "@/components/forms/form-fields";
+import { FormFieldDateShortcuts } from "@/components/forms/form-fields/form-field-date-shortcuts";
+import { formatDate } from "@/lib/format-date";
+import type { DebtPaymentRow } from "@/shared/debts/use-debt-payments";
+import { FormBody, FormFooter } from "@/shared/investments/form-parts";
 import type { EditPaymentFormOutput, EditPaymentFormValues } from "./schema";
 
 type EditPaymentFormProps = {
+  payment: DebtPaymentRow;
   form: UseFormReturn<EditPaymentFormValues, unknown, EditPaymentFormOutput>;
   onSubmit: (values: EditPaymentFormOutput) => void;
   isPending: boolean;
 };
 
-export function EditPaymentForm({ form, onSubmit, isPending }: EditPaymentFormProps) {
+export function EditPaymentForm({ payment, form, onSubmit, isPending }: EditPaymentFormProps) {
   return (
     <form className="space-y-4" onSubmit={form.handleSubmit(onSubmit)}>
+      <FormBody subtitle={`Cicilan ${formatDate(payment.date, "date-only")}`}>
       <FormFieldCurrency form={form} name="amount" label="Nominal" useCalculator />
-      <FormFieldDate form={form} name="date" label="Tanggal" />
       <FormFieldText form={form} name="note" label="Catatan" placeholder="Opsional" />
-      <DialogFooter>
-        <Button type="submit" disabled={isPending}>
-          {isPending ? "Menyimpan..." : "Simpan"}
-        </Button>
-      </DialogFooter>
+      <FormFieldDateShortcuts form={form} name="date" />
+      </FormBody>
+      <FormFooter isPending={isPending} />
     </form>
   );
 }

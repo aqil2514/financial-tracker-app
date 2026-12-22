@@ -2,7 +2,7 @@ import { getDb } from "@/lib/db";
 import { newId } from "@/lib/id";
 import { resolveContactId } from "@/shared/contacts/resolve-contact";
 import { pushOnWrite } from "@/shared/cloud-sync/push-on-write";
-import type { ThirdPartyFundFormOutput } from "@/features/third-party/content/data/form/schemas";
+import type { ThirdPartyFundFormOutput } from "@/features/third-party/content/record-form/schemas";
 import { applyDirectThirdPartyTransaction } from "./apply-third-party-transaction";
 import { getRemainingThirdPartyFund } from "./remaining-third-party-fund-sql";
 import { InsufficientThirdPartyFundError } from "./apply-third-party-transaction";

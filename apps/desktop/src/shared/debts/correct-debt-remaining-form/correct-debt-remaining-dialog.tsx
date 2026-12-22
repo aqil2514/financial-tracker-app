@@ -29,7 +29,7 @@ export function CorrectDebtRemainingDialog({
 
   return (
     <EntityFormDialog
-      title="Koreksi Nominal"
+      title="Koreksi nominal"
       open={controlledOpen}
       onOpenChange={onOpenChange}
       contentClassName="sm:!max-w-lg"

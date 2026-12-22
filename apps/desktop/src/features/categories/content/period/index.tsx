@@ -1,28 +1,14 @@
-import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  CategoryPeriodDialogProvider,
-  CreateCategoryPeriodDialog,
-  EditPeriodDialog,
-  DeletePeriodDialog,
-} from "./dialogs";
+import { DeletePeriodDialog, EditPeriodDialog } from "./dialogs";
 import { CategoryPeriodList } from "./list";
 
+/** `CategoryPeriodDialogProvider` dipasang di halaman, karena tombol tambahnya
+ * ada di header. */
 export function CategoryPeriodSection() {
   return (
-    <CategoryPeriodDialogProvider>
-      <Card>
-        <CardHeader>
-          <CardTitle>Periode Kategori</CardTitle>
-          <CardAction>
-            <CreateCategoryPeriodDialog />
-          </CardAction>
-        </CardHeader>
-        <CardContent>
-          <CategoryPeriodList />
-        </CardContent>
-      </Card>
+    <>
+      <CategoryPeriodList />
       <EditPeriodDialog />
       <DeletePeriodDialog />
-    </CategoryPeriodDialogProvider>
+    </>
   );
 }

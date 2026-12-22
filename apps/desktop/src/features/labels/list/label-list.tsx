@@ -1,65 +1,72 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { Tag } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
+import { ListCard, ListRow, SearchInput } from "@/components/master-list";
 import { QueryState } from "@/components/query-state";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { SegmentedControl } from "@/components/segmented-control";
+import { Badge } from "@/components/ui/badge";
 import { useLabelList, type LabelWithUsage } from "@/shared/labels/use-label-list";
-import { LABEL_SCOPE_TEXT } from "../form/label.schema";
 import { LabelEditDialog } from "../form/label-edit-dialog";
+import { LABEL_SCOPE_OPTIONS, LABEL_SCOPE_TEXT } from "../form/label.schema";
 import { DeleteLabelDialog } from "./delete-label-dialog";
 
 function usageText(label: LabelWithUsage) {
-  const total = label.transaction_count + label.category_count + label.account_count;
-  return total === 0 ? "Belum dipakai" : `Dipakai di ${total} data`;
+  const parts = [
+    label.transaction_count > 0 && `${label.transaction_count} transaksi`,
+    label.category_count > 0 && `${label.category_count} kategori`,
+    label.account_count > 0 && `${label.account_count} akun`,
+  ].filter(Boolean);
+  return parts.length > 0 ? parts.join(" · ") : "Belum dipakai";
 }
 
 export function LabelList() {
   const { data: labels, isLoading, error } = useLabelList();
   const [search, setSearch] = useState("");
+  const [scope, setScope] = useState("all");
 
-  const filtered = useMemo(() => {
-    if (!search) return labels;
-    return labels?.filter((label) => label.name.toLowerCase().includes(search.toLowerCase()));
-  }, [labels, search]);
+  if (isLoading || error || !labels) {
+    return <QueryState isLoading={isLoading} error={error} />;
+  }
+
+  const query = search.trim().toLowerCase();
+  const filtered = labels.filter(
+    (label) => label.name.toLowerCase().includes(query) && (scope === "all" || label.scope === scope)
+  );
 
   return (
     <div className="space-y-3">
-      <Input
-        placeholder="Cari label..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        className="max-w-56"
-      />
-
-      <QueryState isLoading={isLoading} error={error} />
-      <ScrollArea className="h-80">
-        <div className="space-y-2 pr-4">
-          {filtered?.map((label) => (
-            <div key={label.id} className="flex items-center justify-between rounded-lg border p-3">
-              <div className="space-y-1">
-                <p className="text-sm font-medium">{label.name}</p>
-                <div className="flex items-center gap-2">
-                  <Badge variant="secondary">{LABEL_SCOPE_TEXT[label.scope]}</Badge>
-                  <span className="text-muted-foreground text-xs">{usageText(label)}</span>
-                </div>
-              </div>
-              <div className="flex items-center gap-1">
-                <LabelEditDialog label={label} />
-                <DeleteLabelDialog label={label} />
-              </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <SearchInput placeholder="Cari label..." value={search} onChange={setSearch} />
+        <SegmentedControl
+          label="Berlaku untuk"
+          options={[{ value: "all", label: "Semua" }, ...LABEL_SCOPE_OPTIONS]}
+          value={scope}
+          onChange={setScope}
+        />
+      </div>
+      <ListCard
+        empty={
+          filtered.length === 0 &&
+          (labels.length === 0 ? "Belum ada label. Tambahkan lewat tombol di atas." : "Tidak ada label yang cocok.")
+        }
+      >
+        {filtered.map((label) => (
+          <ListRow
+            key={label.id}
+            leading={<Tag aria-hidden className="text-muted-foreground size-4 shrink-0" />}
+            title={label.name}
+            subtitle={usageText(label)}
+          >
+            <Badge variant="secondary">{LABEL_SCOPE_TEXT[label.scope]}</Badge>
+            <div className="flex gap-1">
+              <LabelEditDialog label={label} />
+              <DeleteLabelDialog label={label} />
             </div>
-          ))}
-          {filtered && filtered.length === 0 && labels && labels.length > 0 && (
-            <p className="text-muted-foreground text-sm">Tidak ada label yang cocok dengan pencarian.</p>
-          )}
-          {labels && labels.length === 0 && (
-            <p className="text-muted-foreground text-sm">Belum ada label. Tambahkan lewat tombol di atas.</p>
-          )}
-        </div>
-      </ScrollArea>
+          </ListRow>
+        ))}
+      </ListCard>
     </div>
   );
 }

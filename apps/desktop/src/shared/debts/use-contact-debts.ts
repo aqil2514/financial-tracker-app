@@ -12,7 +12,7 @@ export type ContactDebtRow = Debt & {
 /** Semua `debts` (piutang DAN utang, SEMUA status) milik SATU kontak —
  * dipakai dialog detail kontak (features/debts-summary/content/card/detail/),
  * beda dari `useDebtsList` yang difilter per `type` untuk halaman
- * /debts/receivables & /payables, bukan per kontak. */
+ * tab Piutang/Utang, bukan per kontak. */
 export function useContactDebts(contactId: string | undefined) {
   return useQuery({
     queryKey: [...contactDebtsQueryKey, contactId],

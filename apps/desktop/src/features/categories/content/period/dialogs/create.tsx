@@ -1,5 +1,7 @@
 "use client";
 
+import { Plus } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -24,10 +26,17 @@ export function CreateCategoryPeriodDialog() {
       open={dialog?.type === "create"}
       onOpenChange={(open) => (open ? openDialog("create") : closeDialog())}
     >
-      <DialogTrigger render={<Button size="sm">Tambah Periode</Button>} />
-      <DialogContent>
+      <DialogTrigger
+        render={
+          <Button>
+            <Plus className="size-4" />
+            Tambah periode
+          </Button>
+        }
+      />
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Tambah Periode</DialogTitle>
+          <DialogTitle>Tambah periode</DialogTitle>
         </DialogHeader>
         <CategoryContentPeriodForm
           defaultValues={getCategoryPeriodDefaultValues()}

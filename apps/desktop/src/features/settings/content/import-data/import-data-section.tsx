@@ -1,19 +1,14 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { SectionCard } from "../section-card";
 import { ImportMoneyManagerDialog } from "./import-money-manager-dialog";
 
 export function ImportDataSection() {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Import Data</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-2">
-        <p className="text-muted-foreground text-sm">
-          Import data akun, kategori, dan transaksi dari file backup Money Manager (.mmbak). Seluruh
-          data yang ada saat ini akan diganti.
-        </p>
-        <ImportMoneyManagerDialog />
-      </CardContent>
-    </Card>
+    <SectionCard title="Import dari Money Manager">
+      <p className="text-muted-foreground text-sm">Ambil akun, kategori, dan transaksi dari file backup .mmbak.</p>
+      <p role="note" className="bg-destructive/10 text-destructive rounded-xl px-4 py-3 text-sm">
+        Seluruh data yang ada sekarang akan diganti. Database dibackup otomatis sebelum diganti.
+      </p>
+      <ImportMoneyManagerDialog />
+    </SectionCard>
   );
 }

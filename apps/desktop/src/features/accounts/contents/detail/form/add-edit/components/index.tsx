@@ -1,6 +1,6 @@
 "use client";
 
-import type { DefaultValues } from "react-hook-form";
+import { useWatch, type DefaultValues } from "react-hook-form";
 
 import { BaseForm } from "@/components/forms/base-form";
 import {
@@ -8,9 +8,9 @@ import {
   type AccountFormOutput,
   type AccountFormValues,
 } from "../schema";
-import { FieldAccountName } from "./fields/field-account-name";
+import { FieldIdentity } from "./fields/field-identity";
+import { FieldColor } from "./fields/field-color";
 import { FieldInitialBalance } from "./fields/field-initial-balance";
-import { FieldIconColor } from "./fields/field-icon-color";
 import { FieldGroup } from "./fields/field-group";
 import { FieldAccountType } from "./fields/field-account-type";
 import { FieldInvestment } from "./fields/field-investment";
@@ -27,7 +27,16 @@ type AccountFormProps = {
   /** true kalau akun ini sudah punya transaksi/piutang-utang terkait —
    * field "Tipe Akun" dikunci read-only, lihat README.md. */
   accountTypeLocked?: boolean;
+  /** true kalau tipe akun sudah ditentukan pemanggil (mis. halaman
+   * Investasi) — pilihan tipe tidak ditampilkan. */
+  hideAccountType?: boolean;
 };
+
+/** Grup akun akun investasi sudah ditampilkan di FieldInvestment. */
+function FieldGroupUnlessInvestment() {
+  const accountType = useWatch({ name: "account_type" });
+  return accountType === "investment" ? null : <FieldGroup />;
+}
 
 export function AccountForm({
   defaultValues,
@@ -35,6 +44,7 @@ export function AccountForm({
   isPending,
   submitLabel,
   accountTypeLocked = false,
+  hideAccountType = false,
 }: AccountFormProps) {
   return (
     <BaseForm<AccountFormValues, AccountFormOutput>
@@ -43,20 +53,20 @@ export function AccountForm({
       onSubmit={onSubmit}
       isPending={isPending}
       submitLabel={submitLabel}
+      cancelable
     >
       {() => (
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="space-y-4">
-            <FieldAccountName />
-            <FieldInitialBalance />
-            <FieldIconColor />
-            <FieldGroup />
-            <FieldAccountType locked={accountTypeLocked} />
-            <FieldInvestment />
-            <FieldDebt />
-            <FieldForex />
-          </div>
-          <div className="space-y-4">
+        // Hanya isian yang digulir, supaya tombol Simpan selalu terlihat.
+        <div className="max-h-[65vh] space-y-4 overflow-y-auto p-1">
+          {!hideAccountType && <FieldAccountType locked={accountTypeLocked} />}
+          <FieldIdentity />
+          <FieldColor />
+          <FieldInitialBalance />
+          <FieldInvestment />
+          <FieldDebt />
+          <FieldForex />
+          <FieldGroupUnlessInvestment />
+          <div className="flex flex-wrap items-start justify-between gap-3">
             <FieldDescription />
             <FieldIsActive />
           </div>

@@ -55,7 +55,7 @@ export function TransactionCreateDialog({
       title="Tambah Transaksi"
       open={open}
       onOpenChange={handleOpenChange}
-      contentClassName="sm:!max-w-6xl"
+      contentClassName="sm:!max-w-2xl"
     >
       <TransactionFormWithBaseForm
         defaultValues={defaultTransactionValues({ account_id: defaultAccountId ?? "" })}

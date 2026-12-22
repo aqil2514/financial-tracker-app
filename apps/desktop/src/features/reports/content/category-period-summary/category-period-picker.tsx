@@ -1,6 +1,5 @@
 "use client";
 
-import { Label } from "@/components/ui/label";
 import {
   Combobox,
   ComboboxContent,
@@ -23,11 +22,10 @@ export function CategoryPeriodPicker({ options, value, onChange }: CategoryPerio
   const anchor = useComboboxAnchor();
 
   return (
-    <div className="max-w-sm space-y-2">
-      <Label>Pilih Periode</Label>
+    <div className="w-52">
       <div ref={anchor}>
         <Combobox items={options} value={value} onValueChange={onChange}>
-          <ComboboxInput placeholder="Cari periode..." />
+          <ComboboxInput aria-label="Periode lain" placeholder="Periode lain..." />
           <ComboboxContent anchor={anchor}>
             <ComboboxEmpty>Tidak ditemukan</ComboboxEmpty>
             <ComboboxList>

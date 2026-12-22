@@ -17,6 +17,7 @@ type UseWriteOffInvestmentOptions = {
   /** Kunci akun investasi — pola PERSIS `useCreateInvestmentSale`
    * (investmentAccountId), dipakai dari header /investments/detail. */
   investmentAccountId?: string;
+  onSuccess?: () => void;
 };
 
 /**
@@ -29,7 +30,7 @@ type UseWriteOffInvestmentOptions = {
  * transfer kas" (arah berkurang).
  */
 export function useWriteOffInvestment(options: UseWriteOffInvestmentOptions = {}) {
-  const { investmentAccountId } = options;
+  const { investmentAccountId, onSuccess } = options;
 
   return useEntityForm({
     schema: writeOffInvestmentSchema,
@@ -40,6 +41,7 @@ export function useWriteOffInvestment(options: UseWriteOffInvestmentOptions = {}
       note: "",
     }),
     resetOnOpen: true,
+    onSuccess,
     mutationFn: async (values: WriteOffInvestmentFormOutput) => {
       const db = await getDb();
 

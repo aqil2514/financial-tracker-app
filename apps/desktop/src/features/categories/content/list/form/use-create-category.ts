@@ -13,7 +13,7 @@ type UseCreateCategoryOptions = {
   /** Prefill nama (mis. dari query combobox saat "buat baru" dipicu dari
    * form lain) dan tipe kategori (mis. disamakan dengan tipe transaksi
    * yang sedang diisi). */
-  initialValues?: { name?: string; type?: CategoryFormOutput["type"] };
+  initialValues?: { name?: string; type?: CategoryFormOutput["type"]; parentId?: string };
   /** Dipanggil dengan id kategori yang baru dibuat — dipakai caller
    * (mis. combobox kategori di form transaksi) untuk langsung memilih
    * kategori baru itu tanpa user perlu cari ulang. */
@@ -28,7 +28,7 @@ export function useCreateCategory(options: UseCreateCategoryOptions = {}) {
     defaultValues: () => ({
       name: initialValues?.name ?? "",
       type: initialValues?.type ?? ("expense" as const),
-      parent_id: null,
+      parent_id: initialValues?.parentId ?? null,
       is_active: "1" as const,
       label_names: [],
     }),

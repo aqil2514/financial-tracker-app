@@ -4,8 +4,8 @@ import { FormFieldToggleGroup } from "@/components/forms/form-fields";
 import type { AccountFormOutput, AccountFormValues } from "../../schema";
 
 const debtDirectionOptions = [
-  { value: "receivable", label: "Piutang" },
-  { value: "payable", label: "Utang" },
+  { value: "receivable", label: "Piutang (orang lain berutang)" },
+  { value: "payable", label: "Utang (saya berutang)" },
 ];
 
 export function FieldDebt() {

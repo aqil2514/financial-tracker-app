@@ -32,12 +32,12 @@ export function EditInvestmentPurchaseDialog({
 
   return (
     <EntityFormDialog
-      title="Edit Pembelian Investasi"
+      title="Ubah pembelian"
       open={controlledOpen}
       onOpenChange={onOpenChange}
       contentClassName="sm:!max-w-lg"
     >
-      <EditInvestmentPurchaseForm form={form} onSubmit={onSubmit} isPending={isPending} />
+      <EditInvestmentPurchaseForm purchase={purchase} form={form} onSubmit={onSubmit} isPending={isPending} />
     </EntityFormDialog>
   );
 }

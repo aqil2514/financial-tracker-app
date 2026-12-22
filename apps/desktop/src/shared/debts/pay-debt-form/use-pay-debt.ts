@@ -16,7 +16,7 @@ function now() {
 }
 
 /**
- * Jalan pintas "Bayar" per baris di /debts/receivables dan /payables —
+ * Jalan pintas "Bayar" per baris di tab Piutang/Utang halaman /debts —
  * beda dari "Tambah Utang/Piutang Baru" (new-debt-form), form ini SELALU
  * menargetkan SATU `debts.id` spesifik yang sudah diketahui dari baris
  * yang diklik, jadi tidak perlu kontak/checklist multi-pilih.

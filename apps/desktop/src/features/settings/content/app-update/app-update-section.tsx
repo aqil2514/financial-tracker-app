@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { getVersion } from "@tauri-apps/api/app";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { isTauri } from "@/shared/app-update/is-tauri";
 import { useAppUpdate } from "@/shared/app-update/use-app-update";
+import { SectionCard } from "../section-card";
 
 function formatMegabytes(bytes: number) {
   return (bytes / (1024 * 1024)).toFixed(1);
@@ -25,39 +25,33 @@ export function AppUpdateSection() {
   const busy = state.status === "checking" || state.status === "downloading";
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Pembaruan Aplikasi</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        <p className="text-muted-foreground text-sm">
-          Versi terpasang: {version ?? "-"}. Aplikasi mengecek pembaruan otomatis saat dibuka dan
-          menanyakan dulu sebelum memasangnya.
-        </p>
-
-        {state.status === "up-to-date" && <p className="text-sm">Sudah versi terbaru.</p>}
-        {state.status === "available" && (
-          <p className="text-sm">Versi {state.update.version} tersedia.</p>
-        )}
-        {state.status === "downloading" && (
-          <p className="text-sm">
-            Mengunduh... {formatMegabytes(state.progress.downloaded)}
-            {state.progress.total ? ` / ${formatMegabytes(state.progress.total)}` : ""} MB
+    <SectionCard title="Pembaruan aplikasi">
+      <div className="bg-accent flex flex-wrap items-center gap-3 rounded-2xl p-4">
+        <div className="min-w-40 flex-1">
+          <p className="text-xl font-bold">Versi {version ?? "-"}</p>
+          <p role="status" className={state.status === "error" ? "text-destructive text-[13px]" : "text-muted-foreground text-[13px]"}>
+            {state.status === "checking" && "Memeriksa..."}
+            {state.status === "up-to-date" && "Sudah versi terbaru."}
+            {state.status === "available" && `Versi ${state.update.version} tersedia.`}
+            {state.status === "downloading" &&
+              `Mengunduh... ${formatMegabytes(state.progress.downloaded)}${
+                state.progress.total ? ` / ${formatMegabytes(state.progress.total)}` : ""
+              } MB`}
+            {state.status === "error" && state.message}
           </p>
-        )}
-        {state.status === "error" && <p className="text-destructive text-sm">{state.message}</p>}
-
-        <div className="flex gap-2">
-          <Button type="button" variant="outline" size="sm" onClick={checkNow} disabled={busy}>
-            {state.status === "checking" ? "Memeriksa..." : "Periksa Pembaruan"}
-          </Button>
-          {state.status === "available" && (
-            <Button type="button" size="sm" onClick={install}>
-              Pasang dan Buka Ulang
-            </Button>
-          )}
         </div>
-      </CardContent>
-    </Card>
+        <Button type="button" variant="outline" onClick={checkNow} disabled={busy}>
+          Periksa pembaruan
+        </Button>
+        {state.status === "available" && (
+          <Button type="button" onClick={install}>
+            Pasang dan buka ulang
+          </Button>
+        )}
+      </div>
+      <p className="text-muted-foreground text-sm">
+        Aplikasi mengecek pembaruan otomatis saat dibuka dan bertanya dulu sebelum memasangnya.
+      </p>
+    </SectionCard>
   );
 }

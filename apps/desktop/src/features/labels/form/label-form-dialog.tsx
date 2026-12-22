@@ -1,5 +1,7 @@
 "use client";
 
+import { Plus } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { EntityFormDialog } from "@/components/forms/entity-form-dialog";
 import { LabelForm } from "./label-form";
@@ -10,8 +12,13 @@ export function LabelFormDialog() {
 
   return (
     <EntityFormDialog
-      trigger={<Button size="sm">Tambah Label</Button>}
-      title="Tambah Label"
+      trigger={
+        <Button>
+          <Plus className="size-4" />
+          Tambah label
+        </Button>
+      }
+      title="Tambah label"
       open={open}
       onOpenChange={setOpen}
     >

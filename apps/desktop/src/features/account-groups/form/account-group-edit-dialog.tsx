@@ -15,11 +15,11 @@ export function AccountGroupEditDialog({ group }: { group: AccountGroup }) {
   return (
     <EntityFormDialog
       trigger={
-        <Button variant="ghost" size="icon-sm">
+        <Button variant="ghost" size="icon-sm" aria-label="Ubah grup">
           <Pencil className="size-4" />
         </Button>
       }
-      title="Edit Group Akun"
+      title="Ubah grup akun"
       open={open}
       onOpenChange={setOpen}
     >
@@ -27,7 +27,7 @@ export function AccountGroupEditDialog({ group }: { group: AccountGroup }) {
         form={form}
         onSubmit={onSubmit}
         isPending={isPending}
-        submitLabel="Simpan Perubahan"
+        submitLabel="Simpan perubahan"
       />
     </EntityFormDialog>
   );

@@ -1,21 +1,16 @@
-import { BaseTabItems } from "@/components/pattern/base-tabs";
-import { BaseTabsUrl } from "@/components/pattern/base-tabs-url";
-import { AccountsSummarySection } from "./summary";
 import { AccountsDetailSection } from "./detail";
+import { AccountsHero } from "./hero";
+import { AccountsSummarySection } from "./summary";
 
-const accountsTabs: BaseTabItems[] = [
-  {
-    value: "summary",
-    label: "Ringkasan",
-    content: <AccountsSummarySection />,
-  },
-  {
-    value: "detail",
-    label: "Detail",
-    content: <AccountsDetailSection />,
-  },
-];
-
+/** Total saldo di atas, lalu daftar akun per grup berdampingan dengan Top 5. */
 export function AccountsContent() {
-  return <BaseTabsUrl items={accountsTabs} urlParam="tab" />;
+  return (
+    <div className="space-y-5">
+      <AccountsHero />
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <AccountsDetailSection />
+        <AccountsSummarySection />
+      </div>
+    </div>
+  );
 }

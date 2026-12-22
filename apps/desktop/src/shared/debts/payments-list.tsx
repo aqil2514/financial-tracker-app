@@ -32,7 +32,7 @@ export function PaymentsList({ debtId }: { debtId: string }) {
     <>
       <ul className="divide-y">
         {payments.map((payment) => (
-          <li key={payment.id} className="flex items-center justify-between gap-2 p-3 text-sm">
+          <li key={payment.id} className="flex items-center justify-between gap-2 px-3.5 py-2.5 text-sm">
             <div>
               <p>{formatDate(payment.date, "date-time")}</p>
               <p className="text-muted-foreground text-xs">{payment.account_name ?? "—"}</p>
@@ -48,16 +48,17 @@ export function PaymentsList({ debtId }: { debtId: string }) {
                 <div className="flex items-center gap-1">
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="size-7"
+                    size="icon-sm"
+                    aria-label="Ubah cicilan"
                     onClick={() => setEditingPayment(payment)}
                   >
                     <Pencil className="size-3.5" />
                   </Button>
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="text-destructive size-7"
+                    size="icon-sm"
+                    className="text-destructive"
+                    aria-label="Hapus cicilan"
                     onClick={() => setDeletingPayment(payment)}
                   >
                     <Trash2 className="size-3.5" />
@@ -92,7 +93,7 @@ export function PaymentsList({ debtId }: { debtId: string }) {
         }}
         isPending={deleteTransaction.isPending}
         title="Hapus cicilan ini?"
-        description="Transaksi jejaknya ikut terhapus. Kalau cicilan ini sebelumnya melunasi penuh, status piutang/utang kembali jadi Berjalan. Tindakan ini tidak bisa dibatalkan."
+        description={`Transaksi cicilan ${formatCurrency(deletingPayment?.amount ?? 0, "IDR")} ikut terhapus. Jika cicilan ini melunasi penuh, statusnya kembali Berjalan. Tidak bisa dibatalkan.`}
       />
     </>
   );

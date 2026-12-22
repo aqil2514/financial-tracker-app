@@ -1,5 +1,7 @@
 "use client";
 
+import { Plus } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { EntityFormDialog } from "@/components/forms/entity-form-dialog";
 import { NewInvestmentPurchaseForm } from "./new-investment-purchase-form";
@@ -21,8 +23,13 @@ export function NewInvestmentPurchaseDialog({ investmentAccountId }: NewInvestme
 
   return (
     <EntityFormDialog
-      trigger={<Button>Catat Pembelian</Button>}
-      title="Catat Pembelian Investasi"
+      trigger={
+        <Button>
+          <Plus />
+          Catat pembelian
+        </Button>
+      }
+      title="Catat pembelian"
       open={open}
       onOpenChange={setOpen}
       contentClassName="sm:!max-w-2xl"

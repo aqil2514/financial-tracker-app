@@ -22,7 +22,7 @@ export function LabelForm({ form, onSubmit, isPending, submitLabel, lockScope }:
         form={form}
         name="scope"
         label="Berlaku untuk"
-        description={lockScope ? "Scope label tidak bisa diubah setelah dibuat." : undefined}
+        description={lockScope ? "Tidak bisa diubah setelah label dibuat." : undefined}
         options={LABEL_SCOPE_OPTIONS}
         disabled={lockScope}
       />

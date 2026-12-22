@@ -34,8 +34,8 @@ import { transactionInvestmentSaleQueryKey } from "@/shared/investments/use-tran
 import { investmentPurchasesQueryKey } from "@/shared/investments/use-investment-purchases";
 import { investmentSalesQueryKey } from "@/shared/investments/use-investment-sales";
 import { investmentHoldingSummaryQueryKey } from "@/shared/investments/use-investment-holding-summary";
-import { thirdPartyFundsQueryKey } from "@/features/third-party/content/data/use-third-party-funds";
-import { thirdPartySummaryQueryKey } from "@/features/third-party/content/summary/use-third-party-summary";
+import { thirdPartyFundsQueryKey } from "@/features/third-party/content/history/use-third-party-funds";
+import { thirdPartySummaryQueryKey } from "@/features/third-party/content/balances/use-third-party-summary";
 
 // Peta ketergantungan query key lintas fitur: kalau data sebuah DOMAIN
 // berubah (mis. transaksi ditambah/diedit/dihapus), semua query key di

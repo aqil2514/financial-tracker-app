@@ -4,8 +4,8 @@ import { NewDebtDialog } from "@/shared/debts/new-debt-form/new-debt-dialog";
 export function DebtsSummaryHeader() {
   return (
     <PageHeader
-      title="Ringkasan Kontak"
-      description="Rangkuman piutang dan utang per kontak"
+      title="Utang piutang"
+      description="Siapa berutang ke Anda, dan Anda berutang ke siapa"
       actions={<NewDebtDialog />}
     />
   );
