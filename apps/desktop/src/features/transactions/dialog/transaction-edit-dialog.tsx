@@ -45,7 +45,7 @@ function TransactionEditDialogForm({
       title="Edit Transaksi"
       open={true}
       onOpenChange={(next) => !next && onClose()}
-      contentClassName="sm:!max-w-6xl"
+      contentClassName="sm:!max-w-2xl"
     >
       <TransactionFormWithBaseForm
         defaultValues={defaultValues}

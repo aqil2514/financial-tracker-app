@@ -2,8 +2,8 @@ import type { Transaction } from "@/lib/db";
 import { parseDescription } from "@/components/rich-text";
 import type { TransactionFormValues } from "./schema";
 
-function now() {
-  const date = new Date();
+/** Format nilai `<input type="datetime-local">` dalam zona waktu lokal. */
+export function toLocalDateTimeInput(date: Date) {
   const offsetMs = date.getTimezoneOffset() * 60_000;
   return new Date(date.getTime() - offsetMs).toISOString().slice(0, 16);
 }
@@ -19,7 +19,7 @@ export function defaultTransactionValues(
     transfer_account_id: null,
     note: "",
     description: null,
-    date: now(),
+    date: toLocalDateTimeInput(new Date()),
     contact_name: null,
     settle_debt_ids: [],
     unit: null,
