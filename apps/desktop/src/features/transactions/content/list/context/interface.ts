@@ -8,10 +8,18 @@ export interface ListContextData {
   transactions: TransactionListRow[] | undefined;
   pagination: Pagination | undefined;
   isLoading: boolean;
+  /** Ada pencarian/filter/tanggal aktif -- membedakan pesan list kosong. */
+  isFiltered: boolean;
   error: Error | null;
 }
 
 export interface ListContextFilter {
+  /** Pencarian cepat di kolom catatan. */
+  query: string;
+  setQuery: (query: string) => void;
+  /** Chip tipe transaksi; `undefined` = semua. */
+  typeFilter: "income" | "expense" | "transfer" | undefined;
+  setTypeFilter: (type: ListContextFilter["typeFilter"]) => void;
   filters: FilterConfig[];
   setFilters: (filters: FilterConfig[]) => void;
   filterSelectOptions: SelectOptionsMap;

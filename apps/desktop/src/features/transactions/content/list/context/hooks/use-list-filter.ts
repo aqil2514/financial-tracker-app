@@ -15,6 +15,8 @@ export function useListFilter(
   labels: Label[] | undefined
 ): ListContextFilter {
   const [filters, setFilters] = useState<FilterConfig[]>([]);
+  const [query, setQuery] = useState("");
+  const [typeFilter, setTypeFilter] = useState<ListContextFilter["typeFilter"]>();
   const [sorts, setSorts] = useState<SortConfig[]>([]);
   const [dateRange, setDateRange] = useState<{ from: string; to: string } | undefined>();
 
@@ -38,5 +40,17 @@ export function useListFilter(
     [categories, accounts, labels]
   );
 
-  return { filters, setFilters, filterSelectOptions, sorts, setSorts, dateRange, setDateRange };
+  return {
+    query,
+    setQuery,
+    typeFilter,
+    setTypeFilter,
+    filters,
+    setFilters,
+    filterSelectOptions,
+    sorts,
+    setSorts,
+    dateRange,
+    setDateRange,
+  };
 }

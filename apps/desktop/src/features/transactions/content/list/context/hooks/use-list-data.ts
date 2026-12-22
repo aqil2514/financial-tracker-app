@@ -34,6 +34,7 @@ export function useListData(
     transactions: data?.transactions,
     pagination: data?.pagination,
     isLoading,
+    isFiltered: filters.length > 0 || dateFilter != null || dateRange != null,
     error: error as Error | null,
   };
 }

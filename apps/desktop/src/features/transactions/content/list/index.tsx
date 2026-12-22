@@ -11,7 +11,7 @@ export function TransactionList() {
     <ListProvider>
       <Card>
         <ListCardHeader />
-        <ListCardContent />
+        <ListCardContent scrollable={false} />
         <ListCardFooter />
       </Card>
     </ListProvider>

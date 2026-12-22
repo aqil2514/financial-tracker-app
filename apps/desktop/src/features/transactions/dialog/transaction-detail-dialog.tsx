@@ -1,13 +1,11 @@
 "use client";
 
-import { Pencil } from "lucide-react";
-
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { formatCurrency } from "@/lib/format-currency";
 import { formatDate } from "@/lib/format-date";
+import { cn } from "@/lib/utils";
 import type { Transaction } from "@/lib/db";
 import { parseDescription, RichTextViewer } from "@/components/rich-text";
 import { AttachmentThumbnail } from "@/shared/attachments/attachment-thumbnail";
@@ -42,22 +40,31 @@ export function TransactionDetailDialog() {
       transaction={transaction}
       onOpenChange={(next) => !next && closeDialog()}
       onEdit={handleEdit}
+      onDelete={() => openDialog("delete-confirm", String(transaction.id))}
     />
   );
 }
 
+const tint = {
+  expense: "bg-expense/10",
+  income: "bg-income/10",
+  transfer: "bg-accent",
+};
+
 /** Tampilan read-only ringkasan transaksi — kartu visual besar (ikon +
- * nominal) di atas, lalu detail Akun/Kategori/Tanggal, lampiran foto, dan
- * deskripsi (rich text) di bawahnya. Tombol Edit membuka dialog edit
- * (context "edit") tanpa navigasi halaman. */
+ * nominal) di atas, lalu detail Akun/Kategori/Tanggal, deskripsi (rich
+ * text), dan lampiran. Tombol Hapus dan Ubah di bawah berpindah ke dialog
+ * lain lewat context, tanpa navigasi halaman. */
 function TransactionDetailDialogContent({
   transaction,
   onOpenChange,
   onEdit,
+  onDelete,
 }: {
   transaction: Transaction;
   onOpenChange: (open: boolean) => void;
   onEdit: () => void;
+  onDelete: () => void;
 }) {
   const { data: accounts } = useAccounts();
   const { data: categories } = useCategories();
@@ -70,7 +77,6 @@ function TransactionDetailDialogContent({
   const contact = contacts?.find((contact) => contact.id === transaction.contact_id);
 
   const config = typeConfig[transaction.type];
-  const Icon = config.icon;
 
   const fromAccount = accountNameParts(accounts, transaction.account_id);
   const toAccount =
@@ -82,32 +88,26 @@ function TransactionDetailDialogContent({
 
   return (
     <Dialog open={true} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-4xl">
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>Detail Transaksi</DialogTitle>
         </DialogHeader>
 
-        <div className="relative flex flex-col items-center gap-2 rounded-lg border p-6 text-center text-sm">
-          <Button
-            variant="outline"
-            size="sm"
-            className="absolute top-3 right-3"
-            onClick={onEdit}
-          >
-            <Pencil className="size-4" />
-            Edit
-          </Button>
-          <Icon className={`size-10 ${config.className}`} />
-          <p className={`text-2xl font-semibold ${config.className}`}>
+        <div
+          className={cn(
+            "flex flex-col items-center gap-1 rounded-3xl p-5 text-center",
+            tint[transaction.type]
+          )}
+        >
+          <p className="text-muted-foreground text-xs font-bold">{config.label}</p>
+          <p className={`text-4xl font-extrabold tracking-tight tabular-nums ${config.className}`}>
             {transaction.type === "expense" ? "-" : transaction.type === "income" ? "+" : ""}
             {formatCurrency(transaction.amount, "IDR")}
           </p>
-          <p className="text-muted-foreground">{config.label}</p>
-          <p className="font-medium">{transaction.note || "Tanpa catatan"}</p>
+          <p className="font-semibold">{transaction.note || "Tanpa catatan"}</p>
         </div>
 
-        <div className={`grid grid-cols-1 gap-6 text-sm ${description ? "sm:grid-cols-[1fr_1.2fr]" : ""}`}>
-          <div className="min-w-0 space-y-3">
+        <div className="space-y-3 text-sm">
             <div className="flex items-start justify-between gap-4">
               <span className="text-muted-foreground shrink-0">Akun</span>
               <div className="flex flex-col items-end gap-1">
@@ -156,17 +156,16 @@ function TransactionDetailDialogContent({
                 {formatDate(transaction.created_at, "date-time")}
               </span>
             </div>
-          </div>
-
-          {description && (
-            <div className="min-w-0 space-y-2">
-              <p className="text-muted-foreground">Deskripsi</p>
-              <ScrollArea className="h-64 rounded-lg border p-3">
-                <RichTextViewer value={description} />
-              </ScrollArea>
-            </div>
-          )}
         </div>
+
+        {description && (
+          <div className="space-y-2 text-sm">
+            <p className="text-muted-foreground">Deskripsi</p>
+            <div className="rounded-xl border p-3">
+              <RichTextViewer value={description} />
+            </div>
+          </div>
+        )}
 
         {attachments && attachments.length > 0 && (
           <div className="space-y-2 text-sm">
@@ -178,6 +177,13 @@ function TransactionDetailDialogContent({
             </div>
           </div>
         )}
+
+        <DialogFooter className="flex-row justify-between sm:justify-between">
+          <Button variant="ghost" className="text-destructive" onClick={onDelete}>
+            Hapus
+          </Button>
+          <Button onClick={onEdit}>Ubah</Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

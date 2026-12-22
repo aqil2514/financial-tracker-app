@@ -3,12 +3,6 @@
 import { AlignLeft, FileText, ImageIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { typeConfig } from "../../../../shared/constants";
 import { useList } from "../../context";
 import { splitEffectiveLabels, type TransactionListRow } from "../../use-transactions";
@@ -21,62 +15,41 @@ export const ItemInfo = ({ tx }: { tx: TransactionListRow }) => {
   const from = accountNameParts(tx.account_id);
   const to = tx.type === "transfer" ? accountNameParts(tx.transfer_account_id) : null;
   const accountLine = to ? `${from.name} → ${to.name}` : from.name;
-  const groups = [...new Set([from.group, to?.group].filter(Boolean))] as string[];
+  const meta = [categoryName(tx.category_id), accountLine].filter(Boolean).join(" · ");
+  const labels = splitEffectiveLabels(tx.effective_labels);
 
   return (
-    <div className="flex items-center gap-3">
+    <span className="flex min-w-0 items-center gap-3">
       <span
         className={`flex size-10 shrink-0 items-center justify-center rounded-2xl text-white ${config.bgClassName}`}
       >
         <Icon className="size-5" />
       </span>
-      <div className="space-y-1">
-        <p className="font-semibold">{tx.note}</p>
-        <div className="flex items-center gap-2">
-          {categoryName(tx.category_id) && (
-            <Badge variant="secondary">{categoryName(tx.category_id)}</Badge>
-          )}
-          {/* Label EFEKTIF (hasil fallback transaksi->kategori, lihat
-            EFFECTIVE_LABELS_SUBQUERY) -- beda variant dari badge kategori
-            di atas supaya keduanya tidak ambigu, label bisa >1 sekaligus
-            (keputusan 2026-10-09), ditampilkan semua tanpa batas. */}
-          {splitEffectiveLabels(tx.effective_labels).map((name) => (
-            <Badge key={name} variant="outline">
-              {name}
-            </Badge>
-          ))}
-          {(!!tx.has_attachment || tx.description) && (
-            <TooltipProvider delay={200}>
-              {!!tx.has_image_attachment && (
-                <Tooltip>
-                  <TooltipTrigger render={<ImageIcon className="text-muted-foreground size-3.5" />} />
-                  <TooltipContent>Ada lampiran foto</TooltipContent>
-                </Tooltip>
-              )}
-              {!!tx.has_pdf_attachment && (
-                <Tooltip>
-                  <TooltipTrigger render={<FileText className="text-muted-foreground size-3.5" />} />
-                  <TooltipContent>Ada lampiran PDF</TooltipContent>
-                </Tooltip>
-              )}
-              {tx.description && (
-                <Tooltip>
-                  <TooltipTrigger render={<AlignLeft className="text-muted-foreground size-3.5" />} />
-                  <TooltipContent>Ada deskripsi</TooltipContent>
-                </Tooltip>
-              )}
-            </TooltipProvider>
-          )}
-        </div>
-        <div className="flex items-center gap-2">
-          <p className="text-muted-foreground text-sm">{accountLine}</p>
-          {groups.map((group) => (
-            <Badge key={group} variant="outline" className="text-muted-foreground">
-              {group}
-            </Badge>
-          ))}
-        </div>
-      </div>
-    </div>
+      <span className="block min-w-0 space-y-0.5">
+        <span className="block truncate font-semibold">{tx.note}</span>
+        <span className="text-muted-foreground block truncate text-sm">{meta}</span>
+        {(labels.length > 0 || !!tx.has_attachment || tx.description) && (
+          <span className="flex flex-wrap items-center gap-2">
+            {/* Label EFEKTIF (hasil fallback transaksi->kategori, lihat
+              EFFECTIVE_LABELS_SUBQUERY), bisa >1 sekaligus (keputusan
+              2026-10-09), ditampilkan semua tanpa batas. */}
+            {labels.map((name) => (
+              <Badge key={name} variant="secondary">
+                {name}
+              </Badge>
+            ))}
+            {!!tx.has_image_attachment && (
+              <ImageIcon aria-label="Ada lampiran foto" className="text-muted-foreground size-3.5" />
+            )}
+            {!!tx.has_pdf_attachment && (
+              <FileText aria-label="Ada lampiran PDF" className="text-muted-foreground size-3.5" />
+            )}
+            {tx.description && (
+              <AlignLeft aria-label="Ada deskripsi" className="text-muted-foreground size-3.5" />
+            )}
+          </span>
+        )}
+      </span>
+    </span>
   );
 };
