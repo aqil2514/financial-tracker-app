@@ -36,15 +36,17 @@ export function FormFooter({
   isPending,
   submitLabel = "Simpan",
   destructive = false,
+  disabled = false,
 }: {
   isPending: boolean;
+  disabled?: boolean;
   submitLabel?: string;
   destructive?: boolean;
 }) {
   return (
     <DialogFooter>
       <DialogClose render={<Button type="button" variant="ghost" />}>Batal</DialogClose>
-      <Button type="submit" variant={destructive ? "destructive" : "default"} disabled={isPending}>
+      <Button type="submit" variant={destructive ? "destructive" : "default"} disabled={isPending || disabled}>
         {isPending ? "Menyimpan..." : submitLabel}
       </Button>
     </DialogFooter>

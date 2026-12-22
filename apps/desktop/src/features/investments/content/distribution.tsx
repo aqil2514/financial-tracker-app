@@ -6,7 +6,7 @@ import { BarList } from "@/components/bar-list";
 import { SegmentedControl } from "@/components/segmented-control";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { aggregateInvestmentByLabel } from "@/shared/investments/aggregate-by-label";
-import { formatProfit } from "./format-profit";
+import { formatProfit } from "@/lib/format-profit";
 import type { useInvestmentOverview } from "./use-investment-overview";
 
 type Mode = "account" | "label";

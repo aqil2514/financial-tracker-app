@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { Plus } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { AccountForm, defaultAccountValues, useCreateAccount } from "@/features/accounts";
@@ -17,15 +19,23 @@ export function NewForexAccountDialog() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button variant="outline">Tambah Akun Valas</Button>} />
+      <DialogTrigger
+        render={
+          <Button>
+            <Plus />
+            Tambah akun valas
+          </Button>
+        }
+      />
       <DialogContent className="sm:max-w-2xl!">
         <DialogHeader>
-          <DialogTitle>Tambah Akun Valas</DialogTitle>
+          <DialogTitle>Tambah akun valas</DialogTitle>
         </DialogHeader>
         <AccountForm
           defaultValues={{ ...defaultAccountValues(), account_type: "forex" }}
           onSubmit={onSubmit}
           isPending={isPending}
+          hideAccountType
         />
       </DialogContent>
     </Dialog>

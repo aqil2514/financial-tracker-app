@@ -1,40 +1,32 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useAccounts } from "@/features/accounts";
-import { useAllForexAccountSummaries } from "@/shared/forex/use-forex-queries";
-import { ForexAccountCard } from "./forex-account-card";
+import { QueryState } from "@/components/query-state";
+import { Card, CardContent } from "@/components/ui/card";
+import { AccountList } from "./account-list";
+import { ForexHero } from "./hero";
+import { useForexOverview } from "./use-forex-overview";
 
 export function ForexContent() {
-  const { data: accounts, isLoading } = useAccounts();
-  const { data: summaries } = useAllForexAccountSummaries();
-  const forexAccounts = (accounts ?? []).filter((account) => account.account_type === "forex");
-  const summaryByAccountId = new Map((summaries ?? []).map((row) => [row.account_id, row]));
+  const { items, isLoading, error } = useForexOverview();
+
+  if (isLoading || error) return <QueryState isLoading={isLoading} error={error} />;
+
+  if (items.length === 0) {
+    return (
+      <Card>
+        <CardContent>
+          <p className="text-muted-foreground text-sm">
+            Belum ada akun valas. Buat lewat tombol &quot;Tambah akun valas&quot; di atas.
+          </p>
+        </CardContent>
+      </Card>
+    );
+  }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Daftar Akun Valas</CardTitle>
-      </CardHeader>
-      <CardContent>
-        {isLoading ? (
-          <p className="text-muted-foreground text-sm">Memuat...</p>
-        ) : forexAccounts.length === 0 ? (
-          <p className="text-muted-foreground text-sm">
-            Belum ada akun valas. Buat lewat tombol "Tambah Akun Valas" di atas.
-          </p>
-        ) : (
-          <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {forexAccounts.map((account) => (
-              <ForexAccountCard
-                key={account.id}
-                account={account}
-                summary={summaryByAccountId.get(account.id)}
-              />
-            ))}
-          </div>
-        )}
-      </CardContent>
-    </Card>
+    <div className="space-y-4">
+      <ForexHero items={items} />
+      <AccountList items={items} />
+    </div>
   );
 }

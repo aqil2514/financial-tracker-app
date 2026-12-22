@@ -1,6 +1,6 @@
 import { formatCurrency } from "@/lib/format-currency";
 import { cn } from "@/lib/utils";
-import { formatProfit, formatProfitPercent } from "./format-profit";
+import { formatProfit, formatProfitPercent } from "@/lib/format-profit";
 import type { InvestmentOverviewItem } from "./use-investment-overview";
 
 export function InvestmentsHero({ items }: { items: InvestmentOverviewItem[] }) {

@@ -9,7 +9,7 @@ import { resolveAccountColorText } from "@/lib/account-colors";
 import { resolveAccountIcon } from "@/lib/account-icons";
 import { formatCurrency } from "@/lib/format-currency";
 import { cn } from "@/lib/utils";
-import { formatProfit, formatProfitPercent } from "./format-profit";
+import { formatProfit, formatProfitPercent } from "@/lib/format-profit";
 import type { InvestmentOverviewItem } from "./use-investment-overview";
 
 const COLUMNS = "md:grid-cols-[minmax(0,1fr)_140px_140px_150px_20px]";

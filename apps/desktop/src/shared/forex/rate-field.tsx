@@ -12,6 +12,7 @@ type RateFieldProps<TFieldValues extends FieldValues> = {
   name: FieldPath<TFieldValues>;
   label: string;
   description?: string;
+  placeholder?: string;
 };
 
 // Input kurs (rupiah per 1 unit) dengan 2 desimal. FormFieldCurrency dibulatkan ke rupiah utuh,
@@ -22,6 +23,7 @@ export function RateField<TFieldValues extends FieldValues>({
   name,
   label,
   description,
+  placeholder = "Mis. 16.250",
 }: RateFieldProps<TFieldValues>) {
   const [display, setDisplay] = useState<string | undefined>(undefined);
 
@@ -35,7 +37,7 @@ export function RateField<TFieldValues extends FieldValues>({
           <CurrencyInput
             id={name}
             name={field.name}
-            value={display !== undefined ? display : (field.value ?? "")}
+            value={display !== undefined ? display : (field.value || "")}
             onValueChange={(raw, _name, values) => {
               setDisplay(raw);
               field.onChange(values?.float ?? null);
@@ -44,7 +46,7 @@ export function RateField<TFieldValues extends FieldValues>({
               setDisplay(undefined);
               field.onBlur();
             }}
-            placeholder="Mis. 16.250"
+            placeholder={placeholder}
             prefix="Rp "
             decimalsLimit={2}
             groupSeparator="."

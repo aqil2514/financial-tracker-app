@@ -1,6 +1,7 @@
 import { useFormContext, useWatch } from "react-hook-form";
 
-import { FormFieldText, FormFieldCurrency } from "@/components/forms/form-fields";
+import { FormFieldText } from "@/components/forms/form-fields";
+import { RateField } from "@/shared/forex/rate-field";
 import type { AccountFormOutput, AccountFormValues } from "../../schema";
 
 export function FieldForex() {
@@ -15,7 +16,12 @@ export function FieldForex() {
         <FormFieldText form={form} name="forex_country" label="Negara" placeholder="Mis. Amerika Serikat" />
         <FormFieldText form={form} name="forex_currency" label="Mata Uang" placeholder="Mis. USD" />
       </div>
-      <FormFieldCurrency form={form} name="forex_current_rate" label="Kurs Terkini (Rp per 1 unit)" />
+      <RateField
+        form={form}
+        name="forex_current_rate"
+        label="Kurs Terkini (Rp per 1 unit)"
+        placeholder="Boleh berdesimal, mis. 105,35"
+      />
     </>
   );
 }
