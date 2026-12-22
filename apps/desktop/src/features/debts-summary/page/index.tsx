@@ -23,7 +23,7 @@ const DebtsSummaryPageContext = createContext<DebtsSummaryPageContextType | unde
 /** Data halaman `/debts` — dipasang di `app/(app)/debts/page.tsx` (lihat
  * pola `TransactionsPageProvider` di
  * features/transactions/page/transactions-page-context.tsx). Consumer
- * saat ini `content/card-grid.tsx`, `content/filter.tsx`,
+ * saat ini `content/contact-list.tsx`, `content/filter.tsx`,
  * `content/sort.tsx` — Provider ditempatkan di level page (bukan di
  * dalam salah satu consumer) supaya kontrak "data milik halaman ini"
  * konsisten dengan pola project — section/sibling baru di halaman ini
@@ -31,7 +31,7 @@ const DebtsSummaryPageContext = createContext<DebtsSummaryPageContextType | unde
  *
  * `filters`/`sorts` (Nama/Jenis/Status pelunasan, lihat
  * content/filter.tsx & content/sort.tsx) HANYA memengaruhi `summary` —
- * `receivables`/`payables` (dipakai `content/card-grid.tsx` untuk
+ * `receivables`/`payables` (dipakai `content/contact-list.tsx` untuk
  * findOldestOngoing) sengaja TIDAK ikut difilter/diurutkan oleh state
  * ini. */
 export function DebtsSummaryPageProvider({ children }: { children: React.ReactNode }) {

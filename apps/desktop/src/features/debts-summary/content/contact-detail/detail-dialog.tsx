@@ -23,10 +23,10 @@ export function ContactDetailDialog({
 }: ContactDetailDialogProps) {
   return (
     <EntityFormDialog
-      title={`Detail — ${contactName}`}
+      title={`Riwayat ${contactName}`}
       open={open}
       onOpenChange={onOpenChange}
-      contentClassName="sm:!max-w-3xl max-h-[85vh]"
+      contentClassName="sm:!max-w-2xl max-h-[85vh]"
       scrollBody
     >
       <ContactDetailContent contactId={contactId} />

@@ -56,7 +56,7 @@ export function FormFooter({
 export function Figures({
   items,
 }: {
-  items: { label: string; value: string; className?: string }[];
+  items: { label: string; value: string; hint?: string; className?: string }[];
 }) {
   return (
     <div className="flex flex-wrap gap-4 rounded-2xl border p-3.5">
@@ -64,6 +64,7 @@ export function Figures({
         <div key={item.label} className="flex-[1_1_150px]">
           <p className="text-muted-foreground text-[13px]">{item.label}</p>
           <p className={cn("text-xl font-extrabold", item.className)}>{item.value}</p>
+          {item.hint && <p className="text-muted-foreground text-xs">{item.hint}</p>}
         </div>
       ))}
     </div>

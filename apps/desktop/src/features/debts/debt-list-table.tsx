@@ -3,10 +3,10 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
 import type { DateRange } from "react-day-picker";
-import { Ban, ChevronDown, HandCoins, Inbox, Scale, SearchX, X } from "lucide-react";
+import { Ban, ChevronDown, Inbox, Scale, SearchX, X } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Table,
   TableBody,
@@ -34,7 +34,8 @@ import { PayDebtDialog } from "@/shared/debts/pay-debt-form/pay-debt-dialog";
 import { CorrectDebtRemainingDialog } from "@/shared/debts/correct-debt-remaining-form/correct-debt-remaining-dialog";
 import { PaymentsList } from "@/shared/debts/payments-list";
 import { useWriteOffDebt } from "@/shared/debts/use-write-off-debt";
-import { DEBT_STATUS_LABEL, DEBT_STATUS_VARIANT } from "@/shared/debts/status-labels";
+import { DEBT_STATUS_LABEL } from "@/shared/debts/status-labels";
+import { DebtStatusBadge } from "@/shared/debts/status-badge";
 
 const DEFAULT_LIMIT = 10;
 
@@ -122,8 +123,8 @@ export function DebtListTable({ type }: { type: "receivable" | "payable" }) {
   }
 
   return (
-    <>
-      <div className="mb-4 flex flex-wrap items-center gap-2">
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-2">
         <SortDropdown config={SORT_CONFIG} value={sorts} onChange={setSorts} />
         <FilterPanel
           config={FILTER_CONFIG}
@@ -140,6 +141,8 @@ export function DebtListTable({ type }: { type: "receivable" | "payable" }) {
         )}
       </div>
 
+      <Card>
+        <CardContent>
       {isLoading ? (
         <p className="text-muted-foreground text-sm">Memuat...</p>
       ) : !data || data.debts.length === 0 ? (
@@ -169,13 +172,15 @@ export function DebtListTable({ type }: { type: "receivable" | "payable" }) {
             <TableHeader>
               <TableRow>
                 <TableHead className="w-0" />
-                <TableHead className="w-0" />
                 <TableHead>Tanggal</TableHead>
                 <TableHead>Kontak</TableHead>
                 <TableHead>Akun</TableHead>
                 <TableHead className="text-right">Pokok</TableHead>
                 <TableHead className="text-right">Sisa</TableHead>
                 <TableHead>Status</TableHead>
+                <TableHead className="w-0">
+                  <span className="sr-only">Aksi</span>
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -195,31 +200,6 @@ export function DebtListTable({ type }: { type: "receivable" | "payable" }) {
                           )}
                         />
                       </TableCell>
-                      <TableCell onClick={(e) => e.stopPropagation()}>
-                        {debt.status === "ongoing" && (
-                          <ListItemActionsMenu
-                            actions={[
-                              {
-                                label:
-                                  type === "receivable" ? "Catat Pelunasan" : "Catat Pembayaran",
-                                icon: HandCoins,
-                                onClick: () => setPayingDebt(debt),
-                              },
-                              {
-                                label: "Koreksi Nominal",
-                                icon: Scale,
-                                onClick: () => setCorrectingDebt(debt),
-                              },
-                              {
-                                label: "Tandai Dihapuskan",
-                                icon: Ban,
-                                variant: "destructive",
-                                onClick: () => setWritingOffDebt(debt),
-                              },
-                            ]}
-                          />
-                        )}
-                      </TableCell>
                       <TableCell>{formatDate(debt.date, "date-time")}</TableCell>
                       <TableCell>{debt.contact_name ?? "—"}</TableCell>
                       <TableCell>{debt.account_name ?? "—"}</TableCell>
@@ -230,15 +210,39 @@ export function DebtListTable({ type }: { type: "receivable" | "payable" }) {
                         {formatCurrency(debt.remaining, "IDR")}
                       </TableCell>
                       <TableCell>
-                        <Badge variant={DEBT_STATUS_VARIANT[debt.status]}>
-                          {DEBT_STATUS_LABEL[debt.status]}
-                        </Badge>
+                        <DebtStatusBadge status={debt.status} />
+                      </TableCell>
+                      <TableCell onClick={(e) => e.stopPropagation()}>
+                        {debt.status === "ongoing" && (
+                          <div className="flex items-center justify-end gap-1">
+                            <Button variant="outline" size="sm" onClick={() => setPayingDebt(debt)}>
+                              {type === "receivable" ? "Pelunasan" : "Bayar"}
+                            </Button>
+                            <ListItemActionsMenu
+                              actions={[
+                                {
+                                  label: "Koreksi nominal",
+                                  icon: Scale,
+                                  onClick: () => setCorrectingDebt(debt),
+                                },
+                                {
+                                  label: "Hapuskan",
+                                  icon: Ban,
+                                  variant: "destructive",
+                                  onClick: () => setWritingOffDebt(debt),
+                                },
+                              ]}
+                            />
+                          </div>
+                        )}
                       </TableCell>
                     </TableRow>
                     {isExpanded && (
                       <TableRow>
-                        <TableCell colSpan={8} className="bg-muted/30 p-0">
-                          <PaymentsList debtId={debt.id} />
+                        <TableCell colSpan={8} className="p-2">
+                          <div className="bg-muted/50 rounded-2xl">
+                            <PaymentsList debtId={debt.id} />
+                          </div>
                         </TableCell>
                       </TableRow>
                     )}
@@ -257,6 +261,8 @@ export function DebtListTable({ type }: { type: "receivable" | "payable" }) {
           />
         </>
       )}
+        </CardContent>
+      </Card>
 
       {payingDebt && (
         <PayDebtDialog
@@ -288,9 +294,10 @@ export function DebtListTable({ type }: { type: "receivable" | "payable" }) {
           writeOffDebt.mutate(writingOffDebt, { onSuccess: () => setWritingOffDebt(null) });
         }}
         isPending={writeOffDebt.isPending}
-        title={`Tandai ${type === "receivable" ? "piutang" : "utang"} ini dihapuskan?`}
-        description="Dipakai untuk kasus yang bukan pelunasan penuh (mis. diikhlaskan) — sisa berhenti dihitung aktif, saldo akun ikut disesuaikan ke nol. Tindakan ini tidak bisa dibatalkan."
+        title={`Hapuskan ${type === "receivable" ? "piutang" : "utang"} ini?`}
+        description={`Sisa ${formatCurrency(writingOffDebt?.remaining ?? 0, "IDR")} ${type === "receivable" ? "dari" : "ke"} ${writingOffDebt?.contact_name ?? "kontak ini"} berhenti dihitung dan saldo akun disesuaikan. Dipakai untuk ${type === "receivable" ? "piutang" : "utang"} yang diikhlaskan, bukan yang dibayar. Tidak bisa dibatalkan.`}
+        confirmLabel="Hapuskan"
       />
-    </>
+    </div>
   );
 }

@@ -1,53 +1,52 @@
 "use client";
 
 import { Suspense } from "react";
+import { parseAsStringEnum, useQueryState } from "nuqs";
 
-import { BaseTabsUrl } from "@/components/pattern/base-tabs-url";
-import { Card, CardContent } from "@/components/ui/card";
+import { SegmentedControl } from "@/components/segmented-control";
 import { DebtListTable } from "@/features/debts";
+import { ContactList } from "./contact-list";
+import { DebtsHero } from "./hero";
 import { Toolbar } from "./toolbar";
-import { CardGrid } from "./card-grid";
 
-const debtTabs = [
-  {
-    value: "contacts",
-    label: "Per kontak",
-    content: (
-      <div className="space-y-4">
-        <Toolbar />
-        <CardGrid />
-      </div>
-    ),
-  },
-  {
-    value: "receivables",
-    label: "Piutang",
-    content: (
-      <Card>
-        <CardContent>
-          <DebtListTable type="receivable" />
-        </CardContent>
-      </Card>
-    ),
-  },
-  {
-    value: "payables",
-    label: "Utang",
-    content: (
-      <Card>
-        <CardContent>
-          <DebtListTable type="payable" />
-        </CardContent>
-      </Card>
-    ),
-  },
-];
+const TABS = [
+  { value: "contacts", label: "Per kontak" },
+  { value: "receivables", label: "Piutang" },
+  { value: "payables", label: "Utang" },
+] as const;
+
+type TabValue = (typeof TABS)[number]["value"];
 
 export function DebtsSummaryContent() {
-  // nuqs membaca search params, wajib di dalam Suspense untuk static export.
   return (
-    <Suspense fallback={null}>
-      <BaseTabsUrl items={debtTabs} />
-    </Suspense>
+    <>
+      <DebtsHero />
+      {/* nuqs membaca search params, wajib di dalam Suspense untuk static export. */}
+      <Suspense fallback={null}>
+        <DebtTabs />
+      </Suspense>
+    </>
+  );
+}
+
+function DebtTabs() {
+  const [tab, setTab] = useQueryState(
+    "tab",
+    parseAsStringEnum<TabValue>(TABS.map((item) => item.value)).withDefault("contacts")
+  );
+
+  return (
+    <div className="space-y-4">
+      <SegmentedControl label="Tampilan" options={[...TABS]} value={tab} onChange={setTab} />
+      {tab === "contacts" && (
+        <div className="space-y-3">
+          <Toolbar />
+          <ContactList />
+        </div>
+      )}
+      {/* key: filter dan halaman tabel tidak terbawa saat pindah tab. */}
+      {tab === "receivables" && <DebtListTable key="receivable" type="receivable" />}
+      {tab === "payables" && <DebtListTable key="payable" type="payable" />}
+    </div>
   );
 }

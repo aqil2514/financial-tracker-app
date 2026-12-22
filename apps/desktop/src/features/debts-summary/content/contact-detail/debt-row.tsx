@@ -3,13 +3,12 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { formatCurrency } from "@/lib/format-currency";
 import { formatDate } from "@/lib/format-date";
-import { DEBT_STATUS_LABEL, DEBT_STATUS_VARIANT } from "@/shared/debts/status-labels";
 import type { ContactDebtRow } from "@/shared/debts/use-contact-debts";
 import { PaymentsList } from "@/shared/debts/payments-list";
+import { DebtStatusBadge } from "@/shared/debts/status-badge";
 
 /** Satu baris piutang/utang di dialog detail kontak — expandable, cicilan
  * (`debt_payments`) di-fetch LAZY lewat `useDebtPayments` cuma SETELAH
@@ -20,7 +19,7 @@ export function DebtRow({ debt }: { debt: ContactDebtRow }) {
   const [hasOpened, setHasOpened] = useState(false);
 
   return (
-    <Collapsible className="rounded-md border" onOpenChange={(open) => open && setHasOpened(true)}>
+    <Collapsible className="overflow-hidden rounded-2xl border" onOpenChange={(open) => open && setHasOpened(true)}>
       <CollapsibleTrigger className="group flex w-full items-center justify-between gap-2 p-3 text-left hover:bg-muted/50">
         <div className="flex items-center gap-2">
           <ChevronDown className="text-muted-foreground size-4 transition-transform group-data-panel-open:rotate-180" />
@@ -36,7 +35,7 @@ export function DebtRow({ debt }: { debt: ContactDebtRow }) {
               Sisa {formatCurrency(debt.remaining, "IDR")}
             </p>
           </div>
-          <Badge variant={DEBT_STATUS_VARIANT[debt.status]}>{DEBT_STATUS_LABEL[debt.status]}</Badge>
+          <DebtStatusBadge status={debt.status} />
         </div>
       </CollapsibleTrigger>
       <CollapsibleContent className="border-t">

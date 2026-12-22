@@ -2,6 +2,7 @@
 
 import { QueryState } from "@/components/query-state";
 import { formatCurrency } from "@/lib/format-currency";
+import { Figures } from "@/shared/investments/form-parts";
 import { useContactDebts, type ContactDebtRow } from "@/shared/debts/use-contact-debts";
 import { DebtRow } from "./debt-row";
 
@@ -18,6 +19,15 @@ function summarize(debts: ContactDebtRow[], type: "receivable" | "payable") {
   };
 }
 
+function summaryFigure(label: string, summary: ReturnType<typeof summarize>, className: string) {
+  return {
+    label,
+    value: formatCurrency(summary.total, "IDR"),
+    hint: `Sisa ${formatCurrency(summary.remaining, "IDR")} · ${summary.count} catatan`,
+    className,
+  };
+}
+
 export function ContactDetailContent({ contactId }: { contactId: string }) {
   const { data: debts, isLoading } = useContactDebts(contactId);
 
@@ -30,10 +40,12 @@ export function ContactDetailContent({ contactId }: { contactId: string }) {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-4">
-        <SummaryBlock label="Piutang (semua riwayat)" tone="receivable" {...receivableSummary} />
-        <SummaryBlock label="Utang (semua riwayat)" tone="payable" {...payableSummary} />
-      </div>
+      <Figures
+        items={[
+          summaryFigure("Total piutang (semua riwayat)", receivableSummary, "text-income"),
+          summaryFigure("Total utang (semua riwayat)", payableSummary, "text-expense"),
+        ]}
+      />
 
       {debts.length === 0 ? (
         <p className="text-muted-foreground text-sm">Belum ada riwayat piutang/utang.</p>
@@ -44,34 +56,6 @@ export function ContactDetailContent({ contactId }: { contactId: string }) {
           ))}
         </div>
       )}
-    </div>
-  );
-}
-
-function SummaryBlock({
-  label,
-  total,
-  remaining,
-  count,
-  tone,
-}: {
-  label: string;
-  total: number;
-  remaining: number;
-  count: number;
-  tone: "receivable" | "payable";
-}) {
-  const toneClass = tone === "receivable" ? "text-income" : "text-expense";
-
-  return (
-    <div className="space-y-1 rounded-md border p-3">
-      <p className="text-muted-foreground text-sm">
-        {label} ({count})
-      </p>
-      <p className={`text-lg font-semibold ${toneClass}`}>{formatCurrency(total, "IDR")}</p>
-      <p className="text-muted-foreground text-xs">
-        Sisa belum dibayar: {formatCurrency(remaining, "IDR")}
-      </p>
     </div>
   );
 }

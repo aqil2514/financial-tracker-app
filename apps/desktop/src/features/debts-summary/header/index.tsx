@@ -5,7 +5,7 @@ export function DebtsSummaryHeader() {
   return (
     <PageHeader
       title="Utang piutang"
-      description="Uang yang dipinjamkan dan dipinjam"
+      description="Siapa berutang ke Anda, dan Anda berutang ke siapa"
       actions={<NewDebtDialog />}
     />
   );
