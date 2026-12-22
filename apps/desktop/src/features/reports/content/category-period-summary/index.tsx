@@ -1,91 +1,109 @@
 "use client";
 
 import { useState } from "react";
-import { format } from "date-fns";
 
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { QueryState } from "@/components/query-state";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { Separator } from "@/components/ui/separator";
 import { useCategoryPeriods } from "@/features/categories/content/period/hooks/use-category-periods";
-import { CategoryPeriodPicker, type PeriodOption } from "./category-period-picker";
-import { CategoryPeriodSummaryCards } from "./category-period-summary-cards";
-import { CategoryPeriodPieChart } from "./category-period-pie-chart";
+import { formatDate } from "@/lib/format-date";
+import { SegmentedControl } from "../segmented-control";
+import { CategoryPeriodExpenseBars } from "./category-period-expense-bars";
 import { CategoryPeriodLineChart } from "./category-period-line-chart";
+import { CategoryPeriodPicker } from "./category-period-picker";
+import { CategoryPeriodSummaryCards } from "./category-period-summary-cards";
 import { CategoryPeriodTransactionList } from "./category-period-transaction-list";
 
-type ChartType = "pie" | "line";
+type ChartType = "detail" | "trend";
 
 const CHART_TYPE_OPTIONS: { value: ChartType; label: string }[] = [
-  { value: "pie", label: "Pie Chart" },
-  { value: "line", label: "Tren" },
+  { value: "detail", label: "Rincian" },
+  { value: "trend", label: "Tren" },
 ];
+
+/** Jumlah periode yang tampil sebagai chip; sisanya lewat pencarian. */
+const CHIP_LIMIT = 5;
 
 export function CategoryPeriodSummarySection() {
   const { data: periods, isLoading, error } = useCategoryPeriods();
-  const [selected, setSelected] = useState<PeriodOption | null>(null);
-  const [chartType, setChartType] = useState<ChartType>("pie");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [chartType, setChartType] = useState<ChartType>("detail");
 
-  const options: PeriodOption[] = (periods ?? []).map((period) => ({
-    value: period.id,
-    label: period.name,
-  }));
+  if (isLoading || error || !periods) {
+    return <QueryState isLoading={isLoading} error={error} />;
+  }
 
-  const selectedPeriod = periods?.find((period) => period.id === selected?.value);
+  // Urutan query: periode berjalan dulu, lalu yang terbaru.
+  const selected = periods.find((period) => period.id === selectedId) ?? periods[0];
+
+  if (!selected) {
+    return <p className="text-muted-foreground text-sm">Belum ada periode kategori.</p>;
+  }
+
+  const chips = periods.slice(0, CHIP_LIMIT);
+  const others = periods.slice(CHIP_LIMIT).map((p) => ({ value: p.id, label: p.name }));
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Periode Kategori</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-6">
-        <QueryState isLoading={isLoading} error={error} />
-
-        <CategoryPeriodPicker options={options} value={selected} onChange={setSelected} />
-
-        {selected && selectedPeriod && (
-          <div className="space-y-6">
-            <div>
-              <p className="font-semibold">{selected.label}</p>
-              <p className="text-muted-foreground text-sm">
-                {format(new Date(selectedPeriod.start_date), "dd MMM yyyy")} -{" "}
-                {format(new Date(selectedPeriod.end_date), "dd MMM yyyy")}
-              </p>
-            </div>
-            <CategoryPeriodSummaryCards periodId={selected.value} />
-
-            <div className="space-y-4">
-              <ToggleGroup
-                value={[chartType]}
-                onValueChange={(values: string[]) => {
-                  if (values.length > 0) setChartType(values[values.length - 1] as ChartType);
-                }}
-              >
-                {CHART_TYPE_OPTIONS.map((option) => (
-                  <ToggleGroupItem key={option.value} value={option.value}>
-                    {option.label}
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
-
-              {chartType === "pie" ? (
-                <CategoryPeriodPieChart periodId={selected.value} />
-              ) : (
-                <CategoryPeriodLineChart periodId={selected.value} />
-              )}
-            </div>
-
-            <div className="space-y-3">
-              <div>
-                <h3 className="font-semibold">Daftar Transaksi</h3>
-                <p className="text-muted-foreground text-sm">Dikelompokkan per tanggal.</p>
-              </div>
-              <Separator />
-              <CategoryPeriodTransactionList periodId={selected.value} />
-            </div>
-          </div>
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-2">
+        {chips.map((period) => (
+          <Button
+            key={period.id}
+            type="button"
+            variant={period.id === selected.id ? "default" : "outline"}
+            className="rounded-full"
+            aria-pressed={period.id === selected.id}
+            onClick={() => setSelectedId(period.id)}
+          >
+            {period.name}
+          </Button>
+        ))}
+        {others.length > 0 && (
+          <CategoryPeriodPicker
+            options={others}
+            value={others.find((option) => option.value === selected.id) ?? null}
+            onChange={(option) => setSelectedId(option?.value ?? null)}
+          />
         )}
-      </CardContent>
-    </Card>
+      </div>
+      <p className="text-muted-foreground text-[13px]">
+        {formatDate(selected.start_date, "date-only")} sampai{" "}
+        {formatDate(selected.end_date, "date-only")}
+      </p>
+
+      <CategoryPeriodSummaryCards periodId={selected.id} />
+
+      <div className="grid items-start gap-4 lg:grid-cols-2">
+        <Card>
+          <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
+            <CardTitle className="text-lg font-extrabold">
+              {chartType === "detail" ? "Pengeluaran per kategori" : "Tren harian"}
+            </CardTitle>
+            <SegmentedControl
+              label="Tampilan"
+              options={CHART_TYPE_OPTIONS}
+              value={chartType}
+              onChange={setChartType}
+            />
+          </CardHeader>
+          <CardContent>
+            {chartType === "detail" ? (
+              <CategoryPeriodExpenseBars periodId={selected.id} />
+            ) : (
+              <CategoryPeriodLineChart periodId={selected.id} />
+            )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg font-extrabold">Daftar transaksi</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <CategoryPeriodTransactionList periodId={selected.id} />
+          </CardContent>
+        </Card>
+      </div>
+    </div>
   );
 }

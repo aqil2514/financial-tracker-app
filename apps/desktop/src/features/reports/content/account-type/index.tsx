@@ -1,132 +1,69 @@
 "use client";
 
-import { useMemo } from "react";
-import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
-
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { QueryState } from "@/components/query-state";
-import { formatCurrency } from "@/lib/format-currency";
 import { ACCOUNT_TYPE_OPTIONS } from "@/lib/account-types";
+import { formatCurrency } from "@/lib/format-currency";
+import { cn } from "@/lib/utils";
+import { BarList } from "../bar-list";
 import { useBalancesByAccountType } from "./use-balances-by-account-type";
-import { CHART_COLORS } from "@/lib/kantong-palette";
-
-const COLORS = CHART_COLORS;
 
 function accountTypeLabel(accountType: string) {
   return ACCOUNT_TYPE_OPTIONS.find((option) => option.value === accountType)?.label ?? accountType;
 }
 
-function ChartTooltip({
-  active,
-  payload,
-}: {
-  active?: boolean;
-  payload?: { payload: { label: string; total: number; percent: number } }[];
-}) {
-  if (!active || !payload?.length) return null;
-  const row = payload[0].payload;
-
-  return (
-    <div className="bg-popover rounded-lg border p-3 text-sm shadow-md">
-      <p className="font-medium">{row.label}</p>
-      <p className="text-muted-foreground">
-        {formatCurrency(row.total, "IDR")} ({row.percent.toFixed(1)}%)
-      </p>
-    </div>
-  );
-}
-
 export function AccountTypeSection() {
   const { data, isLoading, error } = useBalancesByAccountType();
 
-  const total = useMemo(
-    () => data?.reduce((sum, row) => sum + row.total, 0) ?? 0,
-    [data]
-  );
+  if (isLoading || error || !data) {
+    return <QueryState isLoading={isLoading} error={error} />;
+  }
 
-  const chartData = useMemo(() => {
-    if (!data) return undefined;
-    return data.map((row, index) => ({
-      ...row,
-      label: accountTypeLabel(row.account_type),
-      percent: total > 0 ? (row.total / total) * 100 : 0,
-      color: COLORS[index % COLORS.length],
-    }));
-  }, [data, total]);
+  if (data.length === 0) {
+    return <p className="text-muted-foreground text-sm">Belum ada akun.</p>;
+  }
+
+  const total = data.reduce((sum, row) => sum + row.total, 0);
+  // Untung/rugi belum terealisasi cuma relevan utk tipe investment — MURNI
+  // informasional, tidak ikut `total` (docs/concept/konsep-investasi.md).
+  const investment = data.find((row) => row.total_market_value != null);
+  const profit =
+    investment?.total_market_value != null ? investment.total_market_value - investment.total : null;
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Per Tipe Akun</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-6">
-        <QueryState isLoading={isLoading} error={error} />
-        {chartData && chartData.length === 0 && (
-          <p className="text-muted-foreground text-sm">Belum ada akun.</p>
-        )}
+    <div className="space-y-4">
+      <div className="bg-navy rounded-3xl px-6 py-5 text-white">
+        <p className="text-[13px] text-white/80">Total saldo semua akun</p>
+        <p className="text-3xl font-extrabold sm:text-4xl">{formatCurrency(total, "IDR")}</p>
+      </div>
 
-        {chartData && chartData.length > 0 && (
-          <>
-            <div className="h-64">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={chartData}
-                    dataKey="total"
-                    nameKey="label"
-                    innerRadius="55%"
-                    outerRadius="90%"
-                    paddingAngle={2}
-                  >
-                    {chartData.map((row) => (
-                      <Cell key={row.account_type} fill={row.color} />
-                    ))}
-                  </Pie>
-                  <Tooltip content={<ChartTooltip />} />
-                </PieChart>
-              </ResponsiveContainer>
+      <Card>
+        <CardContent>
+          <BarList
+            items={data.map((row) => ({
+              key: row.account_type,
+              label: accountTypeLabel(row.account_type),
+              total: row.total,
+            }))}
+          />
+        </CardContent>
+      </Card>
+
+      {profit != null && (
+        <Card>
+          <CardContent className="flex flex-wrap items-center gap-3">
+            <div className="flex-[1_1_260px]">
+              <h2 className="text-lg font-extrabold">Investasi: untung atau rugi belum terealisasi</h2>
+              <p className="text-muted-foreground text-[13px]">
+                Hanya informasi, tidak ikut dihitung dalam total saldo.
+              </p>
             </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              {chartData.map((row) => {
-                // Unrealized P/L cuma relevan utk tipe investment (lihat
-                // use-balances-by-account-type.ts) -- MURNI informasional,
-                // TIDAK pernah ikut ke `row.total`/pie chart (prinsip
-                // "agregat kekayaan tetap berbasis modal", lihat
-                // docs/concept/konsep-investasi.md).
-                const pl = row.total_market_value != null ? row.total_market_value - row.total : null;
-                const plColor = pl != null && pl >= 0 ? "text-income" : "text-expense";
-
-                return (
-                  <Card key={row.account_type}>
-                    <CardHeader>
-                      <CardTitle className="flex items-center gap-2 text-sm font-normal">
-                        <span
-                          className="size-2.5 rounded-full"
-                          style={{ backgroundColor: row.color }}
-                        />
-                        <span className="text-muted-foreground">{row.label}</span>
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-2xl font-semibold">{formatCurrency(row.total, "IDR")}</p>
-                      <p className="text-muted-foreground text-sm">
-                        {row.percent.toFixed(0)}% dari total
-                      </p>
-                      {pl != null && (
-                        <p className={`mt-1 text-sm ${plColor}`}>
-                          Unrealized P/L: {pl >= 0 ? "+" : ""}
-                          {formatCurrency(pl, "IDR")}
-                        </p>
-                      )}
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </div>
-          </>
-        )}
-      </CardContent>
-    </Card>
+            <p className={cn("text-2xl font-extrabold", profit >= 0 ? "text-income" : "text-expense")}>
+              {profit >= 0 ? "+" : "-"} {formatCurrency(Math.abs(profit), "IDR")}
+            </p>
+          </CardContent>
+        </Card>
+      )}
+    </div>
   );
 }

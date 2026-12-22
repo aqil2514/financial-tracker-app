@@ -9,6 +9,13 @@ export type BalanceTrendPoint = {
   balance: number;
 };
 
+export type BalanceTrend = {
+  /** Saldo sebelum tanggal `from`. */
+  openingBalance: number;
+  /** Saldo di akhir tiap titik yang punya transaksi. */
+  points: BalanceTrendPoint[];
+};
+
 export const balanceTrendQueryKey = ["reports", "balance-trend"];
 
 export type BalanceTrendFilter = {
@@ -83,7 +90,7 @@ export function useBalanceTrend(
 ) {
   return useQuery({
     queryKey: [...balanceTrendQueryKey, from, to, granularity, filter],
-    queryFn: async () => {
+    queryFn: async (): Promise<BalanceTrend> => {
       const db = await getDb();
       const strftimeFormat = STRFTIME_FORMAT[granularity];
 
@@ -153,10 +160,11 @@ export function useBalanceTrend(
       );
 
       let running = openingBalance;
-      return rows.map((row) => {
+      const points = rows.map((row) => {
         running += row.net;
         return { label: row.point, balance: running };
-      }) satisfies BalanceTrendPoint[];
+      });
+      return { openingBalance, points };
     },
   });
 }
