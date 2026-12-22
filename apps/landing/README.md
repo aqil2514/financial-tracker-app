@@ -23,9 +23,9 @@ npm run build:landing    # hasil statis di apps/landing/out/
 
 ## Tautan unduh
 
-Semua tombol unduh (Windows, macOS, Linux, Android) menuju halaman rilis terbaru di GitHub Releases, bukan ke nama berkas langsung, supaya tautannya tidak perlu diubah tiap versi.
+Tombol Windows, macOS, dan Linux menuju halaman rilis terbaru di GitHub Releases karena nama berkasnya ikut versi. Tombol Android mengunduh langsung `Kantong.Warna_android.apk` dari rilis terbaru.
 
-APK Android dibangun lewat workflow "Build Mobile APK (Release)" yang terpisah dari rilis desktop. **Lampirkan APK-nya ke setiap rilis sebelum dipublikasikan**, kalau tidak tombol Android mengarah ke halaman tanpa APK.
+Installer desktop dan APK dibangun serta dilampirkan otomatis oleh workflow rilis (tag `v*`). Sebelum mempublikasikan draft, pastikan APK-nya sudah terlampir; kalau tidak, tombol Android akan 404.
 
 ## Deploy
 

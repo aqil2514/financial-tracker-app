@@ -366,7 +366,7 @@ function Downloads() {
         pill="Unduh"
         pillClass="bg-white text-mint"
         title="Pilih perangkatmu"
-        lead="Gratis. Semua berkas diambil langsung dari GitHub Releases."
+        lead="Gratis, diambil langsung dari GitHub Releases. Aplikasi memberi tahu kalau ada versi baru dan memasangnya setelah kamu setuju."
       />
       <div className="mt-10 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4 lg:gap-[18px]">
         {PLATFORMS.map((p) => {
