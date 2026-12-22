@@ -36,24 +36,22 @@ export function ExpenseEnvelopes() {
       {data && data.length === 0 && (
         <p className="text-muted-foreground bg-card rounded-3xl p-5 text-sm">Belum ada pengeluaran bulan ini.</p>
       )}
-      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3">
         {data?.slice(0, MAX_ENVELOPES).map((row, index) => {
           const share = total > 0 ? row.total / total : 0;
           const color = CHART_COLORS[index % CHART_COLORS.length];
           return (
-            <div key={row.category_id ?? "none"} className="bg-card ring-border/70 rounded-3xl p-4 ring-1">
-              <div className="flex items-start justify-between gap-2">
-                <EnvelopeRing fraction={share} color={color}>
-                  <span className="text-xs font-extrabold" style={{ color }}>
-                    {Math.round(share * 100)}%
-                  </span>
-                </EnvelopeRing>
-              </div>
+            <Link
+              key={row.category_id ?? "none"}
+              href="/reports"
+              className="bg-card ring-border/70 hover:ring-grape/50 focus-visible:ring-ring/50 block rounded-3xl p-4 ring-1 outline-none focus-visible:ring-3"
+            >
+              <EnvelopeRing fraction={share} color={color}>
+                <span className="text-xs font-extrabold">{Math.round(share * 100)}%</span>
+              </EnvelopeRing>
               <p className="mt-3 truncate font-bold">{categoryName(row.category_id)}</p>
-              <p className="text-muted-foreground text-xs tabular-nums">
-                <span className="text-foreground font-bold">{formatCurrency(row.total, "IDR")}</span> bulan ini
-              </p>
-            </div>
+              <p className="text-muted-foreground text-sm tabular-nums">{formatCurrency(row.total, "IDR")}</p>
+            </Link>
           );
         })}
       </div>

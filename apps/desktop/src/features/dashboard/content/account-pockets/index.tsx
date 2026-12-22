@@ -32,7 +32,7 @@ export function AccountPockets() {
       {data && data.length === 0 && (
         <p className="text-muted-foreground text-sm">Belum ada akun kas/bank.</p>
       )}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(210px,1fr))]">
         {data?.slice(0, MAX_POCKETS).map((account, index) => {
           const Icon = resolveAccountIcon(account.icon);
           return (
@@ -40,13 +40,12 @@ export function AccountPockets() {
               key={account.id}
               href={`/accounts/detail?id=${account.id}`}
               style={{ backgroundColor: pocketColor(account.color, index) }}
-              className="relative flex h-32 flex-col justify-between overflow-hidden rounded-3xl p-4 text-white transition-transform hover:-translate-y-0.5"
+              className="flex h-32 flex-col justify-between rounded-3xl p-4 text-white transition-transform hover:-translate-y-0.5"
             >
-              <span className="pointer-events-none absolute inset-x-0 top-0 h-8 rounded-b-[50%] bg-white/15" />
-              <span className="relative flex size-8 items-center justify-center rounded-xl bg-white/25">
+              <span className="flex size-8 items-center justify-center rounded-xl bg-white/25">
                 <Icon className="size-4" />
               </span>
-              <span className="relative">
+              <span>
                 <span className="block truncate text-sm font-semibold opacity-90">{account.name}</span>
                 <span className="block truncate text-lg font-extrabold tracking-tight tabular-nums">
                   {formatCurrency(account.balance, "IDR")}

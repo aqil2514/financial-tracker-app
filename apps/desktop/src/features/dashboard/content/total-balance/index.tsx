@@ -2,14 +2,27 @@
 
 import { QueryState } from "@/components/query-state";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ACCOUNT_TYPE_OPTIONS } from "@/lib/account-types";
+import { ACCOUNT_TYPE_OPTIONS, type AccountType } from "@/lib/account-types";
 import { formatCurrency } from "@/lib/format-currency";
 import { formatCompactNotation } from "@/lib/format";
 import { CHART_COLORS } from "@/lib/kantong-palette";
 import { useAccountBalances } from "@/features/reports";
 import { useBalancesByAccountType } from "@/features/reports/content/account-type/use-balances-by-account-type";
 
-const TYPE_COLORS = [CHART_COLORS[2], CHART_COLORS[4], CHART_COLORS[3], CHART_COLORS[5], CHART_COLORS[0]];
+// Warna per tipe akun dibuat tetap, supaya tidak bertukar saat urutan nilainya berubah.
+const TYPE_COLORS: Record<AccountType, string> = {
+  cash: CHART_COLORS[0],
+  investment: CHART_COLORS[2],
+  forex: CHART_COLORS[1],
+  debt: CHART_COLORS[4],
+  third_party: CHART_COLORS[3],
+};
+
+// Nama pendek untuk legenda; tipe lain memakai label standarnya.
+const SHORT_LABELS: Partial<Record<AccountType, string>> = {
+  debt: "Piutang",
+  third_party: "Titipan",
+};
 
 export function TotalBalanceCard() {
   const { data, isLoading, error } = useAccountBalances();
@@ -19,11 +32,14 @@ export function TotalBalanceCard() {
   const total = data?.reduce((sum, row) => sum + row.balance, 0) ?? 0;
   const parts = (byType ?? [])
     .filter((row) => row.total > 0)
-    .map((row, index) => ({
+    .map((row) => ({
       key: row.account_type,
-      label: ACCOUNT_TYPE_OPTIONS.find((option) => option.value === row.account_type)?.label ?? row.account_type,
+      label:
+        SHORT_LABELS[row.account_type] ??
+        ACCOUNT_TYPE_OPTIONS.find((option) => option.value === row.account_type)?.label ??
+        row.account_type,
       value: row.total,
-      color: TYPE_COLORS[index % TYPE_COLORS.length],
+      color: TYPE_COLORS[row.account_type],
     }));
 
   return (
