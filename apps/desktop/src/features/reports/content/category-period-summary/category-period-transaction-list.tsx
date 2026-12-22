@@ -43,7 +43,7 @@ export function CategoryPeriodTransactionList({ periodId }: { periodId: string }
           <div className="space-y-3 pr-4">
             {transactionsByDay.map((group) => (
               <div key={group.date}>
-                <p className="bg-card text-muted-foreground sticky top-0 py-1 text-xs font-extrabold">
+                <p className="bg-card text-muted-foreground sticky top-0 z-10 py-1 text-xs font-extrabold">
                   {group.displayDate}
                 </p>
                 <div className="divide-y">

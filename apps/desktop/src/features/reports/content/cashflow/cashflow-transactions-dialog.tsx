@@ -185,7 +185,7 @@ export function CashflowTransactionsDialog({
                   <div className="space-y-4">
                     {transactionsByDay.map((group) => (
                       <div key={group.date}>
-                        <p className="text-muted-foreground sticky top-0 bg-popover py-1 text-xs font-medium">
+                        <p className="text-muted-foreground sticky top-0 z-10 bg-popover py-1 text-xs font-medium">
                           {group.displayDate}
                         </p>
                         <div className="divide-y">
