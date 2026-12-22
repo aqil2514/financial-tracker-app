@@ -61,7 +61,7 @@ Kalau secret `ANDROID_KEYSTORE_BASE64` nanti terhapus, workflow diam-diam kembal
 
 Kunci rilis `apps/pos` Retailku (kalau secret-nya di repo multitenant-retail memang `ANDROID_KEY_BASE64`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`; belum dicek dari repo ini) bisa dipakai juga, asalkan file `.jks` aslinya dan password-nya masih ada: GitHub tidak bisa menampilkan isi secret yang sudah disimpan, jadi nilainya harus diambil dari file aslimu. Pemetaannya: `ANDROID_KEY_BASE64` → `ANDROID_KEYSTORE_BASE64`, alias → `ANDROID_KEY_ALIAS`, dan password → `ANDROID_KEYSTORE_PASSWORD` sekaligus `ANDROID_KEY_PASSWORD` (untuk keystore PKCS12 keduanya sama). Kunci terpisah per aplikasi tetap lebih rapi: kalau satu bocor, aplikasi lain tidak ikut terdampak.
 
-Workflow manual "Build Mobile APK (Release)" memakai secret yang sama, jadi APK uji coba juga bisa dipasang di atas versi rilis.
+Workflow manual "Build Mobile APK (Release)" memakai secret yang sama (kunci yang sama), tetapi tidak mengatur versionCode dari tag sehingga tetap 1. APK uji coba itu tidak bisa dipasang di atas versi rilis (Android menolak versionCode yang lebih kecil); pakai untuk uji di HP yang belum terpasang atau setelah mencopot aplikasi.
 
 ## Langkah rilis
 
