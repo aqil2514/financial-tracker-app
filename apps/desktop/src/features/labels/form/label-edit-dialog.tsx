@@ -14,15 +14,15 @@ export function LabelEditDialog({ label }: { label: LabelWithUsage }) {
   return (
     <EntityFormDialog
       trigger={
-        <Button variant="ghost" size="icon-sm">
+        <Button variant="ghost" size="icon-sm" aria-label="Ubah label">
           <Pencil className="size-4" />
         </Button>
       }
-      title="Edit Label"
+      title="Ubah label"
       open={open}
       onOpenChange={setOpen}
     >
-      <LabelForm form={form} onSubmit={onSubmit} isPending={isPending} submitLabel="Simpan Perubahan" lockScope />
+      <LabelForm form={form} onSubmit={onSubmit} isPending={isPending} submitLabel="Simpan perubahan" lockScope />
     </EntityFormDialog>
   );
 }

@@ -27,7 +27,7 @@ export function AccountGroupForm({
       <FormFieldText
         form={form}
         name="name"
-        label="Nama Group"
+        label="Nama grup"
         placeholder="Contoh: Aset Lancar"
       />
     </EntityForm>

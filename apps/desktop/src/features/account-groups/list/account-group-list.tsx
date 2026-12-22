@@ -1,61 +1,79 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import Link from "next/link";
 
-import { Input } from "@/components/ui/input";
+import { LetterAvatar, ListCard, ListRow, SearchInput } from "@/components/master-list";
 import { QueryState } from "@/components/query-state";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { AccountGroupEditDialog } from "../form/account-group-edit-dialog";
+import { Button } from "@/components/ui/button";
 import { useAccountGroups } from "@/hooks/resources/use-account-groups";
+import { useAccounts } from "@/hooks/resources/use-accounts";
+import { formatCurrency } from "@/lib/format-currency";
+import { AccountGroupEditDialog } from "../form/account-group-edit-dialog";
 import { DeleteAccountGroupDialog } from "./delete-account-group-dialog";
 
 export function AccountGroupList() {
   const { data: groups, isLoading, error } = useAccountGroups();
+  const { data: accounts } = useAccounts();
   const [search, setSearch] = useState("");
 
-  const filtered = useMemo(() => {
-    if (!search) return groups;
-    return groups?.filter((group) =>
-      group.name.toLowerCase().includes(search.toLowerCase())
-    );
-  }, [groups, search]);
+  if (isLoading || error || !groups) {
+    return <QueryState isLoading={isLoading} error={error} />;
+  }
+
+  const query = search.trim().toLowerCase();
+  const filtered = groups.filter((group) => group.name.toLowerCase().includes(query));
+  const ungrouped = (accounts ?? []).filter((account) => account.group_id == null);
+  // "Tanpa grup" bukan grup sungguhan, jadi ikut tersembunyi saat mencari.
+  const showUngrouped = !query && ungrouped.length > 0;
 
   return (
     <div className="space-y-3">
-      <Input
-        placeholder="Cari group akun..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        className="max-w-56"
-      />
+      <div className="flex">
+        <SearchInput placeholder="Cari grup akun..." value={search} onChange={setSearch} />
+      </div>
+      <ListCard
+        empty={
+          filtered.length === 0 &&
+          !showUngrouped &&
+          (query ? "Tidak ada grup yang cocok dengan pencarian." : "Belum ada grup. Tambahkan lewat tombol di atas.")
+        }
+      >
+        {filtered.map((group) => {
+          const members = (accounts ?? []).filter((account) => account.group_id === group.id);
+          // Sama dengan halaman Akun: saldo grup hanya menghitung akun aktif.
+          const total = members.filter((a) => a.is_active).reduce((sum, a) => sum + a.balance, 0);
 
-      <QueryState isLoading={isLoading} error={error} />
-      <ScrollArea className="h-80">
-        <div className="space-y-2 pr-4">
-          {filtered?.map((group) => (
-            <div
+          return (
+            <ListRow
               key={group.id}
-              className="flex items-center justify-between rounded-lg border p-3"
+              leading={<LetterAvatar name={group.name} />}
+              title={group.name}
+              subtitle={members.length > 0 ? members.map((a) => a.name).join(", ") : "Belum ada akun"}
             >
-              <p className="text-sm font-medium">{group.name}</p>
-              <div className="flex items-center gap-1">
+              <div className="text-right whitespace-nowrap">
+                <p className="font-bold">{formatCurrency(total, "IDR")}</p>
+                <p className="text-muted-foreground text-xs">{members.length} akun</p>
+              </div>
+              <div className="flex gap-1">
                 <AccountGroupEditDialog group={group} />
                 <DeleteAccountGroupDialog group={group} />
               </div>
-            </div>
-          ))}
-          {filtered && filtered.length === 0 && groups && groups.length > 0 && (
-            <p className="text-muted-foreground text-sm">
-              Tidak ada group yang cocok dengan pencarian.
-            </p>
-          )}
-          {groups && groups.length === 0 && (
-            <p className="text-muted-foreground text-sm">
-              Belum ada group. Tambahkan lewat tombol di atas.
-            </p>
-          )}
-        </div>
-      </ScrollArea>
+            </ListRow>
+          );
+        })}
+        {showUngrouped && (
+          <ListRow
+            leading={<LetterAvatar name="–" className="bg-muted text-muted-foreground" />}
+            title="Tanpa grup"
+            subtitle={`${ungrouped.length} akun belum dikelompokkan`}
+          >
+            <Button variant="outline" nativeButton={false} render={<Link href="/master-data/accounts" />}>
+              Atur di halaman Akun
+            </Button>
+          </ListRow>
+        )}
+      </ListCard>
     </div>
   );
 }

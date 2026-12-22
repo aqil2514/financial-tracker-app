@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { parseAsString, useQueryState } from "nuqs";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -26,7 +27,8 @@ const CHIP_LIMIT = 5;
 
 export function CategoryPeriodSummarySection() {
   const { data: periods, isLoading, error } = useCategoryPeriods();
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  // Di URL supaya tautan "Lihat di Laporan" bisa memilih periodenya.
+  const [selectedId, setSelectedId] = useQueryState("periode", parseAsString);
   const [chartType, setChartType] = useState<ChartType>("detail");
 
   if (isLoading || error || !periods) {

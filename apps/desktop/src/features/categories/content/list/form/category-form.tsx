@@ -3,7 +3,7 @@
 import type { UseFormReturn } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
-import { DialogFooter } from "@/components/ui/dialog";
+import { DialogClose, DialogFooter } from "@/components/ui/dialog";
 import {
   FormFieldText,
   FormFieldSelect,
@@ -42,7 +42,7 @@ export function CategoryForm({
       <FormFieldToggleGroup
         form={form}
         name="type"
-        label="Tipe Kategori"
+        label="Tipe"
         options={[
           { value: "income", label: "Pemasukan" },
           { value: "expense", label: "Pengeluaran" },
@@ -51,16 +51,16 @@ export function CategoryForm({
       <FormFieldText
         form={form}
         name="name"
-        label="Nama Kategori"
+        label="Nama kategori"
         placeholder="Contoh: Makanan"
       />
       <FormFieldSelect
         form={form}
         name="parent_id"
-        label="Kategori Induk"
+        label="Kategori induk (opsional)"
         placeholder="Pilih kategori induk..."
         allowClear
-        clearLabel="Tanpa Kategori Induk"
+        clearLabel="Tanpa kategori induk"
         options={parentOptions}
       />
       <FormFieldToggleGroup
@@ -75,9 +75,10 @@ export function CategoryForm({
       <LabelField
         control={form.control}
         scope="transaction_category"
-        label="Label"
+        label="Label (opsional)"
       />
       <DialogFooter>
+        <DialogClose render={<Button type="button" variant="ghost" />}>Batal</DialogClose>
         <Button type="submit" disabled={isPending}>
           {isPending ? "Menyimpan..." : submitLabel}
         </Button>

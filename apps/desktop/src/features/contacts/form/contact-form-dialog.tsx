@@ -1,5 +1,7 @@
 "use client";
 
+import { Plus } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { EntityFormDialog } from "@/components/forms/entity-form-dialog";
 import { ContactForm } from "./contact-form";
@@ -10,8 +12,13 @@ export function ContactFormDialog() {
 
   return (
     <EntityFormDialog
-      trigger={<Button size="sm">Tambah Kontak</Button>}
-      title="Tambah Kontak"
+      trigger={
+        <Button>
+          <Plus className="size-4" />
+          Tambah nama
+        </Button>
+      }
+      title="Tambah nama pihak"
       open={open}
       onOpenChange={setOpen}
     >

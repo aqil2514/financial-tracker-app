@@ -15,7 +15,7 @@ function describeUsage(label: LabelWithUsage) {
     label.account_count > 0 ? `${label.account_count} akun` : null,
   ].filter(Boolean);
   return parts.length > 0
-    ? `Label ini akan dilepas dari ${parts.join(", ")}. Datanya sendiri TIDAK ikut terhapus.`
+    ? `Label ini akan dilepas dari ${parts.join(", ")}. Datanya sendiri tidak ikut terhapus.`
     : "Label ini belum dipakai di mana pun.";
 }
 
@@ -25,7 +25,7 @@ export function DeleteLabelDialog({ label }: { label: LabelWithUsage }) {
 
   return (
     <>
-      <Button variant="ghost" size="icon-sm" onClick={() => setOpen(true)}>
+      <Button variant="ghost" size="icon-sm" aria-label="Hapus label" onClick={() => setOpen(true)}>
         <Trash2 className="text-destructive size-4" />
       </Button>
       <ConfirmDeleteDialog

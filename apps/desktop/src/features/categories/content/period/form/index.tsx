@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Button } from "@/components/ui/button";
-import { DialogFooter } from "@/components/ui/dialog";
+import { DialogClose, DialogFooter } from "@/components/ui/dialog";
 import {
   FormFieldText,
   FormFieldComboboxMulti,
@@ -68,16 +68,17 @@ export function CategoryContentPeriodForm({
       <FormFieldText
         form={form}
         name="name"
-        label="Nama Periode"
+        label="Nama periode"
         placeholder="Contoh: Panen 2025"
       />
       <FormFieldDateRange
         form={form}
         name="date_range"
-        label="Rentang Tanggal"
+        label="Rentang tanggal"
         description="Belum tahu kapan berakhir? Isi tanggal akhir dengan perkiraan dulu, nanti bisa diubah lagi setelah periode ini benar-benar selesai."
       />
       <DialogFooter>
+        <DialogClose render={<Button type="button" variant="ghost" />}>Batal</DialogClose>
         <Button type="submit" disabled={isPending}>
           {isPending ? "Menyimpan..." : submitLabel}
         </Button>

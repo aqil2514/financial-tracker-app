@@ -15,11 +15,11 @@ export function CategoryEditDialog({ category }: { category: Category }) {
   return (
     <EntityFormDialog
       trigger={
-        <Button variant="ghost" size="icon-sm">
+        <Button variant="ghost" size="icon-sm" aria-label="Ubah kategori">
           <Pencil className="size-4" />
         </Button>
       }
-      title="Edit Kategori"
+      title="Ubah kategori"
       open={open}
       onOpenChange={setOpen}
     >
@@ -27,7 +27,7 @@ export function CategoryEditDialog({ category }: { category: Category }) {
         form={form}
         onSubmit={onSubmit}
         isPending={isPending}
-        submitLabel="Simpan Perubahan"
+        submitLabel="Simpan perubahan"
         excludeId={category.id}
       />
     </EntityFormDialog>

@@ -14,7 +14,7 @@ Penjelasan tiap temuan ada di bagian "Temuan" di bawah.
 - [x] Valas beserta dialognya.
 - [x] Isi halaman Utang piutang beserta dialognya.
 - [x] Dana pihak ketiga beserta dialognya.
-- [ ] Master Data.
+- [x] Master Data.
 - [ ] Pengaturan.
 - [ ] Kontak bisa dikosongkan di "Tambah utang/piutang".
 - [ ] Sisa titipan ikut menghitung baris yang sudah dihapus lewat sinkronisasi.

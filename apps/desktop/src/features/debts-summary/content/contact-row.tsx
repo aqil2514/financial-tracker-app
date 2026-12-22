@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import type { ContactDebtSummary } from "@/shared/debts/use-contact-summary";
 import type { DebtListRow } from "@/shared/debts/use-debts-list";
 import { PayDebtDialog } from "@/shared/debts/pay-debt-form/pay-debt-dialog";
-import { ContactDetailDialog } from "./contact-detail/detail-dialog";
+import { ContactDetailDialog } from "@/shared/debts/contact-detail/detail-dialog";
 
 export function ContactRow({
   contact,

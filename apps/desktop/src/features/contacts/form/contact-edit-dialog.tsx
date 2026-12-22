@@ -14,11 +14,11 @@ export function ContactEditDialog({ contact }: { contact: Contact }) {
   return (
     <EntityFormDialog
       trigger={
-        <Button variant="ghost" size="icon-sm">
+        <Button variant="ghost" size="icon-sm" aria-label="Ubah nama">
           <Pencil className="size-4" />
         </Button>
       }
-      title="Edit Kontak"
+      title="Ubah nama pihak"
       open={open}
       onOpenChange={setOpen}
     >
@@ -26,7 +26,7 @@ export function ContactEditDialog({ contact }: { contact: Contact }) {
         form={form}
         onSubmit={onSubmit}
         isPending={isPending}
-        submitLabel="Simpan Perubahan"
+        submitLabel="Simpan perubahan"
       />
     </EntityFormDialog>
   );
