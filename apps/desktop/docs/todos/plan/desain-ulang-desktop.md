@@ -15,7 +15,7 @@ Penjelasan tiap temuan ada di bagian "Temuan" di bawah.
 - [x] Isi halaman Utang piutang beserta dialognya.
 - [x] Dana pihak ketiga beserta dialognya.
 - [x] Master Data.
-- [ ] Pengaturan.
+- [x] Pengaturan.
 - [ ] Kontak bisa dikosongkan di "Tambah utang/piutang".
 - [ ] Sisa titipan ikut menghitung baris yang sudah dihapus lewat sinkronisasi.
 - [ ] Batas "bulan ini" di Beranda memakai UTC.

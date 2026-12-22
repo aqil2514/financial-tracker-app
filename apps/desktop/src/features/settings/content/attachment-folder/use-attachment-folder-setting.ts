@@ -7,7 +7,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { useAttachmentFolder, useSetAttachmentFolder } from "@/shared/attachments/use-attachment-folder";
 
 /**
- * State + logic untuk `AttachmentFolderSetting` — folder tersimpan
+ * State + logic untuk `AttachmentFolderSection` — folder tersimpan
  * dari `useAttachmentFolder` (null berarti pakai default), plus
  * `defaultDir` yang diselesaikan di sisi Rust (`get_default_attachment_dir`)
  * hanya untuk ditampilkan sebagai informasi saat folder belum di-set.
