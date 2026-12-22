@@ -48,9 +48,7 @@ export const assetsNavGroup: NavGroup = {
   items: [
     { title: "Investasi", url: "/investments", activePrefixes: ["/investments/"] },
     { title: "Valas", url: "/forex", activePrefixes: ["/forex/"] },
-    { title: "Ringkasan utang piutang", url: "/debts" },
-    { title: "Piutang", url: "/debts/receivables" },
-    { title: "Utang", url: "/debts/payables" },
+    { title: "Utang piutang", url: "/debts" },
     { title: "Dana pihak ketiga", url: "/third-party" },
   ],
 };

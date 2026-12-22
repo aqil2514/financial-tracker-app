@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Settings } from "lucide-react";
+import { ChevronDown, Plus, Settings } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -15,7 +15,7 @@ import { AppBrand } from "./brand";
 import { isGroupActive, isLinkActive, navGroups, primaryNav, type NavGroup } from "./nav-config";
 
 const pillBase =
-  "flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold whitespace-nowrap transition-colors";
+  "flex items-center gap-1.5 rounded-full px-2.5 py-2 lg:px-3.5 text-sm font-semibold whitespace-nowrap transition-colors";
 const pillIdle = "text-muted-foreground hover:bg-card hover:text-foreground";
 const pillActive = "bg-primary text-primary-foreground";
 
@@ -26,7 +26,7 @@ function GroupMenu({ group }: { group: NavGroup }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className={`${pillBase} ${active ? pillActive : pillIdle} outline-none`}>
-        <group.icon className="size-4" />
+        <group.icon className="hidden size-4 lg:block" />
         {group.title}
         <ChevronDown className="size-3.5 opacity-70" />
       </DropdownMenuTrigger>
@@ -51,7 +51,7 @@ export function AppTopNav() {
 
   return (
     <header className="bg-card/95 sticky top-0 z-40 hidden border-b backdrop-blur md:block">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-3 lg:gap-4 lg:px-6">
         <AppBrand />
         <nav className="bg-background mx-auto flex items-center gap-1 overflow-x-auto rounded-full p-1">
           {primaryNav.map((item) => (
@@ -60,7 +60,7 @@ export function AppTopNav() {
               href={item.url}
               className={`${pillBase} ${isLinkActive(pathname, item) ? pillActive : pillIdle}`}
             >
-              <item.icon className="size-4" />
+              <item.icon className="hidden size-4 lg:block" />
               {item.title}
             </Link>
           ))}
@@ -68,6 +68,10 @@ export function AppTopNav() {
             <GroupMenu key={group.title} group={group} />
           ))}
         </nav>
+        <Button nativeButton={false} render={<Link href="/transactions?new=1" aria-label="Catat transaksi" />}>
+          <Plus />
+          <span className="hidden lg:inline">Catat</span>
+        </Button>
         <Button
           variant={pathname === "/settings" ? "default" : "secondary"}
           size="icon"

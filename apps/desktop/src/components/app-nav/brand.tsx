@@ -24,7 +24,7 @@ export function AppBrand() {
   return (
     <Link href="/dashboard" className="flex shrink-0 items-center gap-2.5">
       <KantongMark className="size-9 shrink-0" />
-      <span className="text-lg font-extrabold tracking-tight whitespace-nowrap">Kantong Warna</span>
+      <span className="text-lg font-extrabold tracking-tight whitespace-nowrap md:hidden xl:inline">Kantong Warna</span>
     </Link>
   );
 }
