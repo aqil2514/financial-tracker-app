@@ -44,7 +44,7 @@ export function DeleteAccountDialog({
           <DialogTitle>Hapus akun &quot;{account.name}&quot;?</DialogTitle>
           <DialogDescription>
             {hasThirdPartyFunds
-              ? `Akun ini masih punya ${thirdPartyFundCount} riwayat titip/ambil. Hapus atau pindahkan riwayatnya dulu lewat tab Data sebelum menghapus akun ini.`
+              ? `Akun ini masih punya ${thirdPartyFundCount} riwayat titip/ambil. Hapus atau pindahkan riwayatnya dulu di tab Riwayat pada halaman Dana pihak ketiga.`
               : hasTransactions
                 ? `Akun ini masih dipakai oleh ${transactionCount} transaksi. Pilih apa yang terjadi pada transaksi tersebut.`
                 : "Tindakan ini tidak bisa dibatalkan."}
@@ -62,16 +62,22 @@ export function DeleteAccountDialog({
         )}
 
         <DialogFooter>
-          <Button variant="outline" onClick={() => setOpen(false)} disabled={isPending}>
-            Batal
-          </Button>
-          <Button
-            variant="destructive"
-            onClick={handleConfirm}
-            disabled={!canConfirm || isPending}
-          >
-            {isPending ? "Menghapus..." : "Hapus"}
-          </Button>
+          {hasThirdPartyFunds ? (
+            <Button onClick={() => setOpen(false)}>Mengerti</Button>
+          ) : (
+            <>
+              <Button variant="outline" onClick={() => setOpen(false)} disabled={isPending}>
+                Batal
+              </Button>
+              <Button
+                variant="destructive"
+                onClick={handleConfirm}
+                disabled={!canConfirm || isPending}
+              >
+                {isPending ? "Menghapus..." : "Hapus"}
+              </Button>
+            </>
+          )}
         </DialogFooter>
       </DialogContent>
     </Dialog>

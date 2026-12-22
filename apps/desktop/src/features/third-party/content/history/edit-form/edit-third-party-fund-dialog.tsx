@@ -32,12 +32,12 @@ export function EditThirdPartyFundDialog({
 
   return (
     <EntityFormDialog
-      title="Edit Riwayat Titip/Ambil"
+      title="Ubah riwayat"
       open={controlledOpen}
       onOpenChange={onOpenChange}
       contentClassName="sm:!max-w-lg"
     >
-      <EditThirdPartyFundForm form={form} onSubmit={onSubmit} isPending={isPending} />
+      <EditThirdPartyFundForm fund={fund} form={form} onSubmit={onSubmit} isPending={isPending} />
     </EntityFormDialog>
   );
 }

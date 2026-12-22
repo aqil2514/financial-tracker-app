@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
 import { QueryState } from "@/components/query-state";
-import { useThirdPartySummary } from "@/features/third-party/content/summary/use-third-party-summary";
+import { useThirdPartySummary } from "@/features/third-party/content/balances/use-third-party-summary";
 import { formatCurrency } from "@/lib/format-currency";
 import { useContactSummary } from "@/shared/debts/use-contact-summary";
 

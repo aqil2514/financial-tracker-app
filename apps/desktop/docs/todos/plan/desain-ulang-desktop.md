@@ -13,10 +13,11 @@ Penjelasan tiap temuan ada di bagian "Temuan" di bawah.
 - [x] Investasi beserta dialognya.
 - [x] Valas beserta dialognya.
 - [x] Isi halaman Utang piutang beserta dialognya.
-- [ ] Dana pihak ketiga.
+- [x] Dana pihak ketiga beserta dialognya.
 - [ ] Master Data.
 - [ ] Pengaturan.
 - [ ] Kontak bisa dikosongkan di "Tambah utang/piutang".
+- [ ] Sisa titipan ikut menghitung baris yang sudah dihapus lewat sinkronisasi.
 - [ ] Batas "bulan ini" di Beranda memakai UTC.
 - [ ] "Rata-rata beli" berbeda antara detail investasi dan dialog Jual/Write-off.
 - [ ] Keputusan isian "unit yang sudah dimiliki" di tambah akun investasi.
@@ -31,6 +32,10 @@ Mockup dibuat lebih dulu untuk semua halaman desktop, lalu diterapkan ke kode sa
 ### Kontak bisa dikosongkan di "Tambah utang/piutang"
 
 Label isian berbunyi "Nama kontak (wajib)", tapi `contact_name` di `shared/debts/new-debt-form/schema.ts` bertipe `.nullable()` sehingga nilai kosong lolos validasi. Dari pembacaan kode, catatan yang tersimpan tanpa kontak tidak akan muncul di tab Per kontak. Belum diuji. Perilaku ini sudah ada sebelum desain ulang.
+
+### Sisa titipan dan baris terhapus
+
+`getRemainingThirdPartyFund` dan `getRemainingThirdPartyFundExcluding` di `shared/third-party-funds/remaining-third-party-fund-sql.ts` tidak menyaring `deleted_at IS NULL`, sedangkan ringkasan dan riwayat menyaringnya. Baris yang ditandai terhapus oleh sinkronisasi dari perangkat lain akan ikut terhitung saat validasi "ambil" dan "pindahkan". Ditemukan dari pembacaan kode, belum diuji. Perilaku ini sudah ada sebelum desain ulang.
 
 ### Batas "bulan ini" di Beranda
 

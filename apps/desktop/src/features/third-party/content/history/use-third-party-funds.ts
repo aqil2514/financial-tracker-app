@@ -44,7 +44,7 @@ export type ThirdPartyFundRow = {
   note: string | null;
 };
 
-/** Riwayat titip/ambil lintas SEMUA akun `third_party` — tab "Data" (lihat
+/** Riwayat titip/ambil lintas SEMUA akun `third_party` — tab "Riwayat" (lihat
  * docs/todos/plan/account-type-third-party.md, Tab Data Read). Filter
  * (arah, akun) & sort (tanggal, jumlah) dibangun lewat builder generik yang
  * sama dgn Transaksi (`buildWhereClause`/`buildOrderClause`) — volume data

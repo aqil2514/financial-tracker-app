@@ -2,7 +2,12 @@
 
 import { createDialogQueryContext } from "@/provider/dialog-query-state";
 
-export type ThirdPartyDialogType = "create" | "transfer";
+export type ThirdPartyDialogType =
+  | "record"
+  | "transfer"
+  | "create-account"
+  | "edit-account"
+  | "delete-account";
 
 const { DialogProvider, useDialog } = createDialogQueryContext<ThirdPartyDialogType>();
 

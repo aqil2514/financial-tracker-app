@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ArrowDownCircle, ArrowUpCircle, Pencil, Trash2 } from "lucide-react";
+import { Fragment, useMemo, useState } from "react";
+import { ArrowDown, ArrowUp, Pencil, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -15,6 +15,7 @@ import { useAccounts } from "@/hooks/resources";
 import { useDeleteTransaction } from "@/features/transactions";
 import { formatCurrency } from "@/lib/format-currency";
 import { formatDate } from "@/lib/format-date";
+import { cn } from "@/lib/utils";
 import { EditThirdPartyFundDialog } from "./edit-form/edit-third-party-fund-dialog";
 import { useThirdPartyFunds, type ThirdPartyFundRow } from "./use-third-party-funds";
 
@@ -53,7 +54,7 @@ function useFilterSelectOptions(): SelectOptionsMap {
   );
 }
 
-export function ThirdPartyFundList() {
+export function ThirdPartyHistoryList() {
   const [filters, setFilters] = useState<FilterConfig[]>([]);
   const [sorts, setSorts] = useState<SortConfig[]>([]);
   const selectOptions = useFilterSelectOptions();
@@ -74,100 +75,53 @@ export function ThirdPartyFundList() {
     </div>
   );
 
-  if (isLoading || error) {
-    return (
-      <div className="space-y-4">
-        {toolbar}
-        <Card>
-          <CardContent>
-            <QueryState isLoading={isLoading} error={error} />
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
+  // Judul tanggal hanya masuk akal kalau urutannya menurut tanggal.
+  const groupByDay = !sorts.some((sort) => sort.sortKey === "third_party_funds.amount");
 
-  if (!funds || funds.length === 0) {
-    return (
-      <div className="space-y-4">
-        {toolbar}
-        <Card>
-          <CardContent>
+  return (
+    <div className="space-y-3">
+      {toolbar}
+      <Card>
+        <CardContent>
+          {isLoading || error ? (
+            <QueryState isLoading={isLoading} error={error} />
+          ) : !funds || funds.length === 0 ? (
             <p className="text-muted-foreground text-sm">
               {filters.length > 0
                 ? "Tidak ada riwayat yang cocok dengan filter."
                 : "Belum ada riwayat titip/ambil. Catat lewat tombol di atas."}
             </p>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
+          ) : (
+            <ul>
+              {funds.map((fund, index) => {
+                const day = fund.date.slice(0, 10);
+                const showDay = groupByDay && day !== funds[index - 1]?.date.slice(0, 10);
 
-  return (
-    <>
-      {toolbar}
-      <Card>
-        <CardContent className="p-0">
-          <ul className="divide-y">
-            {funds.map((fund) => {
-              const Icon = fund.direction === "in" ? ArrowUpCircle : ArrowDownCircle;
-              const iconColor = fund.direction === "in" ? "text-emerald-600" : "text-expense";
-              // Edit HANYA utk baris direct (income/expense, 1 baris per
-              // transaksi) -- baris transfer (2 baris berpasangan out+in)
-              // BELUM didukung dialog edit ringkas ini, lihat
-              // docs/todos/plan/account-type-third-party.md.
-              const canEdit = fund.transaction_type === "income" || fund.transaction_type === "expense";
-
-              return (
-                <li key={fund.id} className="flex items-center justify-between gap-2 p-3 text-sm">
-                  <div className="flex items-center gap-2">
-                    <Icon className={`size-5 shrink-0 ${iconColor}`} />
-                    <div>
-                      <p className="font-medium">
-                        {DIRECTION_LABEL[fund.direction]} — {fund.contact_name}
-                      </p>
-                      <p className="text-muted-foreground text-xs">
-                        {fund.account_name} · {formatDate(fund.date, "date-time")}
-                      </p>
-                      {fund.note && <p className="text-muted-foreground text-xs">{fund.note}</p>}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <p className={`font-medium ${iconColor}`}>
-                      {fund.direction === "in" ? "+" : "-"}
-                      {formatCurrency(fund.amount, "IDR")}
-                    </p>
-                    {canEdit && (
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="size-7"
-                        onClick={() => setEditingFund(fund)}
-                      >
-                        <Pencil className="size-3.5" />
-                      </Button>
+                return (
+                  <Fragment key={fund.id}>
+                    {showDay && (
+                      <li className="text-muted-foreground pt-4 pb-1.5 text-xs font-extrabold first:pt-0">
+                        {formatDate(day, "date-only")}
+                      </li>
                     )}
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="text-destructive size-7"
-                      onClick={() => setDeletingFund(fund)}
-                    >
-                      <Trash2 className="size-3.5" />
-                    </Button>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+                    <FundRow
+                      fund={fund}
+                      when={formatDate(fund.date, groupByDay ? "time-only" : "date-time")}
+                      onEdit={() => setEditingFund(fund)}
+                      onDelete={() => setDeletingFund(fund)}
+                    />
+                  </Fragment>
+                );
+              })}
+            </ul>
+          )}
         </CardContent>
       </Card>
 
       {editingFund && (
         <EditThirdPartyFundDialog
           fund={editingFund}
-          open={editingFund != null}
+          open
           onOpenChange={(next) => {
             if (!next) setEditingFund(null);
           }}
@@ -186,13 +140,60 @@ export function ThirdPartyFundList() {
           });
         }}
         isPending={deleteTransaction.isPending}
-        title="Hapus riwayat ini?"
+        title={deletingFund?.transaction_type === "transfer" ? "Hapus perpindahan ini?" : "Hapus riwayat ini?"}
         description={
           deletingFund?.transaction_type === "transfer"
-            ? "Ini bagian dari perpindahan tempat/kepemilikan — baris pasangannya (sisi keluar/masuk) ikut terhapus sekaligus. Tindakan ini tidak bisa dibatalkan."
-            : "Transaksi jejaknya ikut terhapus. Tindakan ini tidak bisa dibatalkan."
+            ? "Ini bagian dari perpindahan titipan. Sisi keluar dan masuk terhapus sekaligus. Tidak bisa dibatalkan."
+            : "Transaksi jejaknya ikut terhapus. Tidak bisa dibatalkan."
         }
       />
-    </>
+    </div>
+  );
+}
+
+function FundRow({
+  fund,
+  when,
+  onEdit,
+  onDelete,
+}: {
+  fund: ThirdPartyFundRow;
+  when: string;
+  onEdit: () => void;
+  onDelete: () => void;
+}) {
+  const isIn = fund.direction === "in";
+  const Icon = isIn ? ArrowDown : ArrowUp;
+  const tone = isIn ? "text-income" : "text-expense";
+  // Baris perpindahan (sepasang keluar dan masuk) belum bisa diubah dari sini.
+  const canEdit = fund.transaction_type === "income" || fund.transaction_type === "expense";
+
+  return (
+    <li className="flex min-h-16 items-center gap-3 border-t text-sm">
+      <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-full", isIn ? "bg-income/10" : "bg-expense/10", tone)}>
+        <Icon className="size-4" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="font-bold">
+          {DIRECTION_LABEL[fund.direction]} · {fund.contact_name}
+        </p>
+        <p className="text-muted-foreground text-xs">
+          {[fund.account_name, when, fund.note].filter(Boolean).join(" · ")}
+        </p>
+      </div>
+      <p className={cn("font-bold", tone)}>
+        {isIn ? "+" : "-"} {formatCurrency(fund.amount, "IDR")}
+      </p>
+      <div className="flex w-16 justify-end gap-1">
+        {canEdit && (
+          <Button variant="ghost" size="icon-sm" aria-label="Ubah riwayat" onClick={onEdit}>
+            <Pencil className="size-4" />
+          </Button>
+        )}
+        <Button variant="ghost" size="icon-sm" aria-label="Hapus riwayat" className="text-destructive" onClick={onDelete}>
+          <Trash2 className="size-4" />
+        </Button>
+      </div>
+    </li>
   );
 }
