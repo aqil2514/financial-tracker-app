@@ -26,7 +26,7 @@ jobs:
       - name: Accept Android SDK licenses
         run: yes | sdkmanager --licenses > /dev/null || true
 
-      # Same key as the tagged release build, so a test APK installs over the released app.
+      # Same key as the tagged release build. versionCode stays 1 here, so this test APK cannot replace an installed release.
       - name: Prepare signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
