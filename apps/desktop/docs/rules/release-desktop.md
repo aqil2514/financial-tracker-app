@@ -21,6 +21,8 @@ Rilis desktop dibangun oleh workflow `.github/workflows/release-desktop.yml` set
 2. Push tag `vX.Y.Z`. Workflow membuat rilis draft berisi installer, berkas `.sig`, dan `latest.json`, ditambah APK Android dan `latest-android.json` (lihat `apps/mobile/docs/rules/release-android.md`).
 3. Cek draft, lalu publikasikan. Setelah itu aplikasi desktop dan Android yang terpasang mendeteksi versi baru.
 
+Job macOS kadang tidak mendapat runner GitHub dan dibatalkan setelah 15 menit. Workflow `.github/workflows/release-retry.yml` menjalankan ulang job seperti itu, paling banyak sampai percobaan ketiga. Sebelum publikasi, pastikan `latest.json` di draft sudah memuat entri `darwin`; tanpa itu pengguna macOS tidak mendapat update. Kalau belum, jalankan `gh run rerun <run-id> --failed`.
+
 ## Batasan
 
 - Hanya versi yang sudah membawa plugin updater (mulai v0.1.9) yang bisa update otomatis. Versi sebelumnya harus dipasang manual satu kali.
