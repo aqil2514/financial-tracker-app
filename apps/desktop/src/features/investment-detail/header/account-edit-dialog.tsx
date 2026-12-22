@@ -1,11 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Pencil } from "lucide-react";
-
 import type { Account } from "@/lib/db";
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useInvestmentAccount } from "@/shared/investments/use-investment-account";
 import { useAccountLabels } from "@/shared/labels/use-account-labels";
 import {
@@ -15,27 +11,26 @@ import {
 } from "@/features/accounts";
 import { useAccountIsUsed } from "./use-account-is-used";
 
-export function AccountEditDialog({ account }: { account: Account }) {
-  const [open, setOpen] = useState(false);
-
+export function AccountEditDialog({
+  account,
+  open,
+  onOpenChange,
+}: {
+  account: Account;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   const { data: investmentAccount } = useInvestmentAccount(account.id);
   const { data: labelNames } = useAccountLabels(account.id);
   const { data: accountTypeLocked } = useAccountIsUsed(account.id);
 
-  const { onSubmit, isPending } = useUpdateAccount(account, () => setOpen(false));
+  const { onSubmit, isPending } = useUpdateAccount(account, () => onOpenChange(false));
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger
-        render={
-          <Button variant="ghost" size="icon-sm">
-            <Pencil className="size-4" />
-          </Button>
-        }
-      />
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-2xl!">
         <DialogHeader>
-          <DialogTitle>Edit Akun</DialogTitle>
+          <DialogTitle>Ubah akun</DialogTitle>
         </DialogHeader>
         <AccountForm
           defaultValues={accountValuesFromEntity(account, {

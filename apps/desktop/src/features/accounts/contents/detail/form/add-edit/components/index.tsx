@@ -1,6 +1,6 @@
 "use client";
 
-import type { DefaultValues } from "react-hook-form";
+import { useWatch, type DefaultValues } from "react-hook-form";
 
 import { BaseForm } from "@/components/forms/base-form";
 import {
@@ -27,7 +27,16 @@ type AccountFormProps = {
   /** true kalau akun ini sudah punya transaksi/piutang-utang terkait —
    * field "Tipe Akun" dikunci read-only, lihat README.md. */
   accountTypeLocked?: boolean;
+  /** true kalau tipe akun sudah ditentukan pemanggil (mis. halaman
+   * Investasi) — pilihan tipe tidak ditampilkan. */
+  hideAccountType?: boolean;
 };
+
+/** Grup akun akun investasi sudah ditampilkan di FieldInvestment. */
+function FieldGroupUnlessInvestment() {
+  const accountType = useWatch({ name: "account_type" });
+  return accountType === "investment" ? null : <FieldGroup />;
+}
 
 export function AccountForm({
   defaultValues,
@@ -35,6 +44,7 @@ export function AccountForm({
   isPending,
   submitLabel,
   accountTypeLocked = false,
+  hideAccountType = false,
 }: AccountFormProps) {
   return (
     <BaseForm<AccountFormValues, AccountFormOutput>
@@ -48,14 +58,14 @@ export function AccountForm({
       {() => (
         // Hanya isian yang digulir, supaya tombol Simpan selalu terlihat.
         <div className="max-h-[65vh] space-y-4 overflow-y-auto p-1">
-          <FieldAccountType locked={accountTypeLocked} />
+          {!hideAccountType && <FieldAccountType locked={accountTypeLocked} />}
           <FieldIdentity />
           <FieldColor />
           <FieldInitialBalance />
           <FieldInvestment />
           <FieldDebt />
           <FieldForex />
-          <FieldGroup />
+          <FieldGroupUnlessInvestment />
           <div className="flex flex-wrap items-start justify-between gap-3">
             <FieldDescription />
             <FieldIsActive />

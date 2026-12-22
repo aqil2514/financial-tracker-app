@@ -1,34 +1,42 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { useEffect } from "react";
+
 import { EntityFormDialog } from "@/components/forms/entity-form-dialog";
 import { WriteOffInvestmentForm } from "./write-off-investment-form";
 import { useWriteOffInvestment } from "./use-write-off-investment";
 
 type WriteOffInvestmentDialogProps = {
-  /** Akun investasi — pola PERSIS SellInvestmentDialog
-   * (investmentAccountId), dipanggil dari header /investments/detail
-   * dengan akun yang sedang dilihat. */
+  /** Akun investasi yang sedang dilihat di /investments/detail. */
   investmentAccountId: string;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
 };
 
-/** Dialog "Write-off Unit" — catat unit yang hilang/dilepas tanpa kas
- * yang berpindah (hibah ke orang lain, delisting, biaya admin dipotong
- * dalam bentuk unit). Pola PERSIS SellInvestmentDialog, jauh lebih
- * sederhana. Lihat use-write-off-investment.ts untuk logic di baliknya.
- * Tombol `variant="outline"` (bukan primary) — write-off bukan aksi
- * utama halaman ini, sama alasan tombol "Jual Investasi". */
-export function WriteOffInvestmentDialog({ investmentAccountId }: WriteOffInvestmentDialogProps) {
-  const { open, setOpen, form, onSubmit, isPending } = useWriteOffInvestment({
+/** Dialog "Write-off Unit" — unit yang hilang/dilepas tanpa kas yang
+ * berpindah. Dikontrol dari luar karena dibuka lewat menu aksi header
+ * (dialog tidak bisa dipicu langsung dari item menu). Lihat
+ * use-write-off-investment.ts untuk logic-nya. */
+export function WriteOffInvestmentDialog({
+  investmentAccountId,
+  open,
+  onOpenChange,
+}: WriteOffInvestmentDialogProps) {
+  const { setOpen, form, onSubmit, isPending } = useWriteOffInvestment({
     investmentAccountId,
+    onSuccess: () => onOpenChange(false),
   });
+
+  // State `open` milik useEntityForm yang memicu reset form tiap dibuka.
+  useEffect(() => {
+    setOpen(open);
+  }, [open, setOpen]);
 
   return (
     <EntityFormDialog
-      trigger={<Button variant="outline">Write-off Unit</Button>}
-      title="Write-off Unit Investasi"
+      title="Write-off unit"
       open={open}
-      onOpenChange={setOpen}
+      onOpenChange={onOpenChange}
       contentClassName="sm:!max-w-2xl"
     >
       <WriteOffInvestmentForm form={form} onSubmit={onSubmit} isPending={isPending} investmentAccountLocked />

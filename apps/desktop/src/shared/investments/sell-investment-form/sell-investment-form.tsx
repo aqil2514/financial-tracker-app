@@ -5,20 +5,22 @@ import type { UseFormReturn } from "react-hook-form";
 import CurrencyInput from "react-currency-input-field";
 
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { DialogFooter } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import {
-  FormFieldCombobox,
-  FormFieldDate,
-  FormFieldText,
-  FormFieldToggleGroup,
-} from "@/components/forms/form-fields";
+import { SegmentedControl } from "@/components/segmented-control";
+import { FormFieldCombobox, FormFieldText } from "@/components/forms/form-fields";
+import { FormFieldDateShortcuts } from "@/components/forms/form-fields/form-field-date-shortcuts";
 import { useAccounts } from "@/features/accounts";
 import { cn } from "@/lib/utils";
 import { formatCurrency } from "@/lib/format-currency";
+import {
+  Figures,
+  FormBody,
+  FormFooter,
+  StatusToggle,
+  profitFigure,
+  useAccountName,
+} from "@/shared/investments/form-parts";
 import { UnitAmountField } from "@/shared/investments/unit-amount-field";
 import { useInvestmentAccount } from "@/shared/investments/use-investment-account";
 import { useInvestmentHoldingSummary } from "@/shared/investments/use-investment-holding-summary";
@@ -56,6 +58,7 @@ export function SellInvestmentForm({
   const pricePerUnit = form.watch("price_per_unit");
   const status = form.watch("status");
   const isSettled = status === "settled";
+  const accountName = useAccountName(investmentAccountId ? String(investmentAccountId) : undefined);
 
   const { data: holding } = useInvestmentHoldingSummary(
     investmentAccountId ? String(investmentAccountId) : undefined,
@@ -162,7 +165,7 @@ export function SellInvestmentForm({
     setTotalPriceManual(nextTotal);
   }
 
-  // "Jual Semua Unit" -- derived dari field unit itu sendiri (BUKAN state
+  // "Semua" -- derived dari field unit itu sendiri (BUKAN state
   // terpisah yang bisa desync), supaya tidak ada bug "checkbox dicentang
   // tapi unit sudah diubah manual lagi tanpa ke-uncheck otomatis". Dicek
   // SAMA PERSIS (===), bukan toleransi epsilon -- holding.remainingUnit
@@ -206,36 +209,15 @@ export function SellInvestmentForm({
   const displayAmount =
     unit && pricePerUnit ? Number(unit) * Number(pricePerUnit) : 0;
 
+  const unitName = investmentAccount?.unit_label ?? "unit";
+  const estimatedProfit =
+    holding && unit && pricePerUnit
+      ? (Number(pricePerUnit) - holding.averageCostPerUnit) * Number(unit)
+      : null;
+
   return (
     <form className="space-y-4" onSubmit={form.handleSubmit(onSubmit)}>
-      <div className="grid grid-cols-2 gap-4">
-        <FormFieldText
-          form={form}
-          name="note"
-          label="Catatan"
-          placeholder="Mis. Jual sebagian reksadana"
-        />
-        <FormFieldDate form={form} name="date" label="Tanggal" />
-      </div>
-      <FormFieldToggleGroup
-        form={form}
-        name="status"
-        label="Status"
-        description={
-          isSettled
-            ? "Nilainya sudah pasti saat ini."
-            : "Order masih diproses -- unit sudah dikurangi dari saldo sekarang (optimis), bisa diubah ke Settled belakangan."
-        }
-        options={[
-          { value: "pending", label: "Pending" },
-          { value: "settled", label: "Settled" },
-        ]}
-      />
-      <div
-        className={
-          investmentAccountLocked && !isSettled ? "" : "grid grid-cols-2 gap-4"
-        }
-      >
+      <FormBody subtitle={investmentAccountLocked ? accountName : undefined}>
         {!investmentAccountLocked && (
           <FormFieldCombobox
             form={form}
@@ -245,156 +227,137 @@ export function SellInvestmentForm({
             options={investmentAccountOptions}
           />
         )}
-        {isSettled && (
-          <div className="col-span-2">
-            <FormFieldCombobox
-              form={form}
-              name="cash_account_id"
-              label="Akun Kas"
-              placeholder="Cari akun kas..."
-              options={cashAccountOptions}
-            />
+        {holding && (
+          <div className="bg-muted flex flex-wrap gap-x-7 gap-y-1 rounded-2xl px-4 py-3 text-sm">
+            <span>
+              Sisa <b>{holding.remainingUnit.toLocaleString("id-ID", { maximumFractionDigits: 4 })} {unitName}</b>
+            </span>
+            <span>
+              Rata-rata beli <b>{formatCurrency(holding.averageCostPerUnit, "IDR")}</b> / {unitName}
+            </span>
           </div>
         )}
-      </div>
-      {holding && (
-        <div className="grid grid-cols-2 gap-4 rounded-lg border p-3 text-sm">
-          <p>
-            Sisa unit:{" "}
-            <span className="font-medium">{holding.remainingUnit}</span>
-          </p>
-          <p>
-            Avg. cost/unit:{" "}
-            <span className="font-medium">
-              {formatCurrency(holding.averageCostPerUnit, "IDR")}
-            </span>
-          </p>
-        </div>
-      )}
-      {holding && holding.remainingUnit > 0 && (
-        <label className="flex cursor-pointer items-center gap-2 text-sm">
-          <Checkbox
-            checked={isSellingAll}
-            onCheckedChange={(checked) => {
-              // setValue dengan number ASLI dari query (bukan diketik ulang
-              // lewat CurrencyInput yang decimalsLimit={4}) -- menghindari
-              // sisa unit presisi tinggi (mis. 99.99999999994 akibat
-              // akumulasi pembagian average cost) terpotong jadi 4 desimal
-              // lalu dianggap BEDA dari remainingUnit asli saat validasi
-              // oversell (getRemainingUnit, investment-holding-math.ts).
-              // Uncheck -> kosongkan lagi (bukan dibiarkan terkunci ke
-              // remainingUnit) supaya user bisa ketik manual lagi, field
-              // unit otomatis ikut ENABLED lagi (isSellingAll jadi false).
-              form.setValue("unit", (checked ? holding.remainingUnit : null) as never, {
-                shouldValidate: true,
-                shouldDirty: true,
-              });
-            }}
+        <div className="space-y-2">
+          <Label htmlFor="current_price_per_unit">Harga satuan terkini (Rp per {unitName})</Label>
+          <CurrencyInput
+            id="current_price_per_unit"
+            value={currentPrice ?? ""}
+            onValueChange={(_raw, _name, values) => setCurrentPriceDisplay(values?.float ?? null)}
+            placeholder="Harga pasar per unit"
+            prefix="Rp "
+            decimalsLimit={2}
+            groupSeparator="."
+            decimalSeparator=","
+            className={currencyInputClassName}
           />
-          Jual Semua Unit ({holding.remainingUnit})
-        </label>
-      )}
-      {/* Mode Otomatis: persentase (dari remainingUnit) jadi sumber
-          kebenaran yang menjembatani Unit <-> Harga Total -- geser/ketik
-          salah satu, yang lain ikut menyesuaikan. Mode Manual: keduanya
-          independen (perilaku form sebelum ada sinkron) -- utk koreksi
-          presisi begitu ada yang meleset dari aplikasi investasi aslinya.
-          Mengubah Harga Satuan Terkini TIDAK PERNAH mengubah Unit, cuma
-          Harga Total (mode Otomatis) yang ikut dihitung ulang. Menggantikan
-          toggle Satuan/Total lama (PricePerUnitField) khusus di form Jual
-          Investasi ini -- komponen itu TETAP dipakai apa adanya di form
-          lain (Catat Pembelian, edit transaksi, dst). */}
-      <div className="flex items-center justify-between gap-4">
-        <Label>Mode Perhitungan</Label>
-        <ToggleGroup
-          value={[mode]}
-          onValueChange={(values: string[]) => {
-            if (values.length === 0) return;
-            const nextMode = values[values.length - 1] as "auto" | "manual";
-            // Pindah Otomatis -> Manual: bawa nilai Harga Total TERAKHIR
-            // dari mode Otomatis sebagai titik awal manual (bukan reset ke
-            // kosong) -- Unit TIDAK perlu disentuh, field itu sudah sama
-            // di form terlepas dari mode mana yang aktif.
-            if (nextMode === "manual" && mode === "auto") {
-              setTotalPriceManual(totalPrice);
-            }
-            setMode(nextMode);
-          }}
-          size="sm"
-        >
-          <ToggleGroupItem value="auto">Otomatis</ToggleGroupItem>
-          <ToggleGroupItem value="manual">Manual</ToggleGroupItem>
-        </ToggleGroup>
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="current_price_per_unit">Harga Satuan Terkini</Label>
-        <CurrencyInput
-          id="current_price_per_unit"
-          value={currentPrice ?? ""}
-          onValueChange={(_raw, _name, values) => setCurrentPriceDisplay(values?.float ?? null)}
-          placeholder="Harga pasar per unit"
-          prefix="Rp "
-          decimalsLimit={2}
-          groupSeparator="."
-          decimalSeparator=","
-          className={currencyInputClassName}
-        />
-      </div>
-      <div className="grid grid-cols-2 gap-4">
-        <div className="space-y-3">
-          <UnitAmountField form={form} name="unit" optional={false} disabled={isSellingAll} />
+          {form.formState.errors.price_per_unit && (
+            <p className="text-destructive text-sm">{form.formState.errors.price_per_unit.message}</p>
+          )}
+        </div>
+
+        <div className="space-y-3 rounded-3xl border p-4">
+          {/* Otomatis: Jumlah dan Harga total saling mengikuti. Manual:
+              keduanya berdiri sendiri, untuk koreksi presisi. */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-muted-foreground text-[13px] font-bold">Mode perhitungan</span>
+            <SegmentedControl
+              label="Mode perhitungan"
+              options={[
+                { value: "auto", label: "Otomatis" },
+                { value: "manual", label: "Manual" },
+              ]}
+              value={mode}
+              onChange={(nextMode) => {
+                // Bawa Harga total terakhir sebagai titik awal mode Manual.
+                if (nextMode === "manual" && mode === "auto") setTotalPriceManual(totalPrice);
+                setMode(nextMode);
+              }}
+            />
+          </div>
+          <div className="grid items-start gap-4 sm:grid-cols-2">
+            <UnitAmountField
+              form={form}
+              name="unit"
+              label={`Jumlah ${unitName}`}
+              optional={false}
+              disabled={isSellingAll}
+            />
+            <div className="space-y-2">
+              <Label htmlFor="total_price">Harga total</Label>
+              <CurrencyInput
+                id="total_price"
+                value={totalPrice ?? ""}
+                onValueChange={(_raw, _name, values) => handleTotalPriceChange(values?.float ?? 0)}
+                placeholder="Nominal total jual"
+                prefix="Rp "
+                decimalsLimit={2}
+                groupSeparator="."
+                decimalSeparator=","
+                className={currencyInputClassName}
+              />
+            </div>
+          </div>
           <Slider
+            aria-label="Porsi yang dijual"
             min={0}
             max={remainingUnit > 0 ? remainingUnit : 1}
             step={0.0001}
             value={[Number(unit) || 0]}
-            disabled={isSellingAll || remainingUnit <= 0}
-            onValueChange={(next) => {
-              const nextUnit = Array.isArray(next) ? next[0] : next;
-              handleUnitChange(nextUnit);
-            }}
+            disabled={remainingUnit <= 0}
+            onValueChange={(next) => handleUnitChange(Array.isArray(next) ? next[0] : next)}
           />
-        </div>
-        <div className="space-y-3">
-          <div className="space-y-2">
-            <Label htmlFor="total_price">Harga Total</Label>
-            <CurrencyInput
-              id="total_price"
-              value={totalPrice ?? ""}
-              onValueChange={(_raw, _name, values) => handleTotalPriceChange(values?.float ?? 0)}
-              placeholder="Nominal total jual"
-              prefix="Rp "
-              decimalsLimit={2}
-              groupSeparator="."
-              decimalSeparator=","
-              className={currencyInputClassName}
-            />
+          <div className="grid grid-cols-4 gap-2">
+            {[0.25, 0.5, 0.75, 1].map((portion) => {
+              // 1 * sisa = angka asli dari query, jadi "Semua" tidak
+              // terpotong batas 4 desimal input (validasi oversell).
+              const active = remainingUnit > 0 && Number(unit) === portion * remainingUnit;
+              return (
+                <Button
+                  key={portion}
+                  type="button"
+                  variant={active ? "default" : "outline"}
+                  aria-pressed={active}
+                  disabled={remainingUnit <= 0}
+                  onClick={() => handleUnitChange(portion * remainingUnit)}
+                >
+                  {portion === 1 ? "Semua" : `${portion * 100}%`}
+                </Button>
+              );
+            })}
           </div>
-          <Slider
-            min={0}
-            max={totalMarketValueAtCurrentPrice > 0 ? totalMarketValueAtCurrentPrice : 1}
-            step={1000}
-            value={[totalPrice ?? 0]}
-            disabled={mode === "auto" && totalMarketValueAtCurrentPrice <= 0}
-            onValueChange={(next) => {
-              const nextValue = Array.isArray(next) ? next[0] : next;
-              handleTotalPriceChange(nextValue);
-            }}
-          />
         </div>
-      </div>
-      <p className="text-muted-foreground text-xs">
-        Nominal yang masuk ke akun kas:{" "}
-        <span className="font-medium">
-          {formatCurrency(displayAmount, "IDR")}
-        </span>{" "}
-        (otomatis dari unit × harga jual).
-      </p>
-      <DialogFooter>
-        <Button type="submit" disabled={isPending}>
-          {isPending ? "Menyimpan..." : "Simpan"}
-        </Button>
-      </DialogFooter>
+
+        <StatusToggle
+          form={form}
+          name="status"
+          hint={
+            isSettled
+              ? "Nilainya sudah pasti saat ini."
+              : `Order masih diproses. Jumlah ${unitName} langsung berkurang, akun kas dipilih nanti saat Settle.`
+          }
+        />
+        {isSettled && (
+          <FormFieldCombobox
+            form={form}
+            name="cash_account_id"
+            label="Akun Kas"
+            placeholder="Cari akun kas..."
+            options={cashAccountOptions}
+          />
+        )}
+        <Figures
+          items={[
+            {
+              label: isSettled ? "Masuk ke akun kas" : "Akan diterima saat Settle",
+              value: formatCurrency(displayAmount, "IDR"),
+            },
+            profitFigure("Perkiraan untung/rugi", estimatedProfit),
+          ]}
+        />
+        <FormFieldText form={form} name="note" label="Catatan" placeholder="Mis. Jual sebagian" />
+        <FormFieldDateShortcuts form={form} name="date" />
+      </FormBody>
+      <FormFooter isPending={isPending} />
     </form>
   );
 }

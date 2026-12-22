@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { PeriodChips } from "../period-chips";
-import { SegmentedControl } from "../segmented-control";
+import { SegmentedControl } from "@/components/segmented-control";
 import { usePeriodPreset } from "../use-period-preset";
 import { CashflowColumn } from "./cashflow-column";
 import { CashflowSummaryCards } from "./cashflow-summary-cards";

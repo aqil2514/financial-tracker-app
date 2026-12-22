@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { Plus } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { AccountForm, defaultAccountValues, useCreateAccount } from "@/features/accounts";
@@ -21,15 +23,23 @@ export function NewInvestmentAccountDialog() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button variant="outline">Tambah Akun Investasi</Button>} />
+      <DialogTrigger
+        render={
+          <Button>
+            <Plus />
+            Tambah akun investasi
+          </Button>
+        }
+      />
       <DialogContent className="sm:max-w-2xl!">
         <DialogHeader>
-          <DialogTitle>Tambah Akun Investasi</DialogTitle>
+          <DialogTitle>Tambah akun investasi</DialogTitle>
         </DialogHeader>
         <AccountForm
           defaultValues={{ ...defaultAccountValues(), account_type: "investment" }}
           onSubmit={onSubmit}
           isPending={isPending}
+          hideAccountType
         />
       </DialogContent>
     </Dialog>

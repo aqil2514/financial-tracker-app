@@ -5,7 +5,7 @@ import type { FilterKeyOption, SelectOptionsMap } from "@/components/query/filte
 import type { FilterConfig } from "@/components/query/filters/filter.interface";
 import { ACCOUNT_TYPE_OPTIONS } from "@/lib/account-types";
 import { useAccounts, useAccountGroups } from "@/hooks/resources";
-import { SegmentedControl } from "../segmented-control";
+import { SegmentedControl } from "@/components/segmented-control";
 import type { Granularity } from "./use-balance-trend";
 
 const FILTER_CONFIG: FilterKeyOption[] = [

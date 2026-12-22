@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { QueryState } from "@/components/query-state";
-import { BarList } from "../bar-list";
+import { BarList } from "@/components/bar-list";
 import { useCashflowBreakdown, type CashflowGroupBy } from "./use-cashflow-breakdown";
 
 export function CashflowColumn({

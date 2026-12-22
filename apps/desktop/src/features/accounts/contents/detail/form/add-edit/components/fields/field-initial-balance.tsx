@@ -14,6 +14,9 @@ export function FieldInitialBalance() {
   const accountType = useWatch({ control: form.control, name: "account_type" });
   const note = NO_BALANCE_NOTES[accountType];
 
+  // Akun investasi menaruh saldo awal di samping nilai pasar (FieldInvestment).
+  if (accountType === "investment") return null;
+
   if (note) {
     return <p className="rounded-2xl bg-amber-500/10 px-4 py-3 text-sm">{note}</p>;
   }

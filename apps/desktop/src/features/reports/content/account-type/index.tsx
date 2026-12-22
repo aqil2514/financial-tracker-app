@@ -5,7 +5,7 @@ import { QueryState } from "@/components/query-state";
 import { ACCOUNT_TYPE_OPTIONS } from "@/lib/account-types";
 import { formatCurrency } from "@/lib/format-currency";
 import { cn } from "@/lib/utils";
-import { BarList } from "../bar-list";
+import { BarList } from "@/components/bar-list";
 import { useBalancesByAccountType } from "./use-balances-by-account-type";
 
 function accountTypeLabel(accountType: string) {

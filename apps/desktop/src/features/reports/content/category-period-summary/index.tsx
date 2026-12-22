@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { QueryState } from "@/components/query-state";
 import { useCategoryPeriods } from "@/features/categories/content/period/hooks/use-category-periods";
 import { formatDate } from "@/lib/format-date";
-import { SegmentedControl } from "../segmented-control";
+import { SegmentedControl } from "@/components/segmented-control";
 import { CategoryPeriodExpenseBars } from "./category-period-expense-bars";
 import { CategoryPeriodLineChart } from "./category-period-line-chart";
 import { CategoryPeriodPicker } from "./category-period-picker";

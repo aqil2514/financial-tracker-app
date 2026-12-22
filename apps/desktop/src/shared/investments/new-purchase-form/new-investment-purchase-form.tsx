@@ -2,18 +2,13 @@
 
 import type { UseFormReturn } from "react-hook-form";
 
-import { Button } from "@/components/ui/button";
-import { DialogFooter } from "@/components/ui/dialog";
-import {
-  FormFieldCombobox,
-  FormFieldCurrency,
-  FormFieldDate,
-  FormFieldText,
-  FormFieldToggleGroup,
-} from "@/components/forms/form-fields";
+import { FormFieldCombobox, FormFieldText } from "@/components/forms/form-fields";
+import { FormFieldDateShortcuts } from "@/components/forms/form-fields/form-field-date-shortcuts";
 import { useAccounts } from "@/features/accounts";
+import { AmountHero, FormBody, FormFooter, StatusToggle, useAccountName } from "@/shared/investments/form-parts";
 import { PricePerUnitField } from "@/shared/investments/price-per-unit-field";
 import { UnitAmountField } from "@/shared/investments/unit-amount-field";
+import { useInvestmentAccount } from "@/shared/investments/use-investment-account";
 import type { NewInvestmentPurchaseFormOutput, NewInvestmentPurchaseFormValues } from "./schema";
 
 type NewInvestmentPurchaseFormProps = {
@@ -35,6 +30,10 @@ export function NewInvestmentPurchaseForm({
   const { data: accounts } = useAccounts();
   const status = form.watch("status");
   const isSettled = status === "settled";
+  const investmentAccountId = String(form.watch("investment_account_id") ?? "") || undefined;
+  const accountName = useAccountName(investmentAccountId);
+  const { data: investmentAccount } = useInvestmentAccount(investmentAccountId);
+  const unitName = investmentAccount?.unit_label ?? "unit";
 
   const cashAccountOptions =
     accounts
@@ -54,25 +53,8 @@ export function NewInvestmentPurchaseForm({
 
   return (
     <form className="space-y-4" onSubmit={form.handleSubmit(onSubmit)}>
-      <div className="grid grid-cols-2 gap-4">
-        <FormFieldText form={form} name="note" label="Catatan" placeholder="Mis. Beli reksadana rutin" />
-        <FormFieldDate form={form} name="date" label="Tanggal" />
-      </div>
-      <FormFieldToggleGroup
-        form={form}
-        name="status"
-        label="Status"
-        description={
-          isSettled
-            ? "Nilainya sudah pasti saat ini — jumlah unit & harga per unit wajib diisi."
-            : "Order masih diproses, unit & harga final belum diketahui — boleh dikosongkan dulu, isi belakangan lewat edit baris di riwayat pembelian."
-        }
-        options={[
-          { value: "pending", label: "Pending" },
-          { value: "settled", label: "Settled" },
-        ]}
-      />
-      <div className={!investmentAccountLocked ? "grid grid-cols-2 gap-4" : ""}>
+      <FormBody subtitle={investmentAccountLocked ? accountName : undefined}>
+        <AmountHero form={form} name="amount" label="Nominal" hint="Uang yang keluar dari akun kas saat ini." />
         <FormFieldCombobox
           form={form}
           name="cash_account_id"
@@ -89,20 +71,29 @@ export function NewInvestmentPurchaseForm({
             options={investmentAccountOptions}
           />
         )}
-      </div>
-      <div className="space-y-1">
-        <FormFieldCurrency form={form} name="amount" label="Nominal" useCalculator />
-        <p className="text-muted-foreground text-xs">Uang yang keluar dari akun kas saat ini.</p>
-      </div>
-      <div className="grid grid-cols-2 gap-4">
-        <UnitAmountField form={form} name="unit" optional={!isSettled} />
-        <PricePerUnitField form={form} name="price_per_unit" unitFieldName="unit" optional={!isSettled} />
-      </div>
-      <DialogFooter>
-        <Button type="submit" disabled={isPending}>
-          {isPending ? "Menyimpan..." : "Simpan"}
-        </Button>
-      </DialogFooter>
+        <StatusToggle
+          form={form}
+          name="status"
+          hint={
+            isSettled
+              ? `Nilainya sudah pasti: jumlah ${unitName} dan harga wajib diisi.`
+              : `Order masih diproses. Jumlah ${unitName} dan harga boleh diisi belakangan dari riwayat pembelian.`
+          }
+        />
+        <div className="grid items-start gap-4 sm:grid-cols-2">
+          <UnitAmountField form={form} name="unit" label={`Jumlah ${unitName}`} optional={!isSettled} />
+          <PricePerUnitField
+            form={form}
+            name="price_per_unit"
+            unitFieldName="unit"
+            label={`Harga per ${unitName}`}
+            optional={!isSettled}
+          />
+        </div>
+        <FormFieldText form={form} name="note" label="Catatan" placeholder="Mis. Beli rutin" />
+        <FormFieldDateShortcuts form={form} name="date" />
+      </FormBody>
+      <FormFooter isPending={isPending} />
     </form>
   );
 }

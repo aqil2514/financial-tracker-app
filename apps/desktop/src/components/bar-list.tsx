@@ -1,5 +1,5 @@
 import { formatCurrency } from "@/lib/format-currency";
-import { toBars, type BarItem } from "./to-bars";
+import { toBars, type BarItem } from "@/lib/to-bars";
 
 export function BarList({
   items,
@@ -14,7 +14,14 @@ export function BarList({
         const body = (
           <>
             <span className="flex flex-wrap items-baseline gap-x-2.5 text-sm">
-              <span className="flex-1 font-semibold">{bar.label}</span>
+              <span className="flex-1 font-semibold">
+                {bar.label}
+                {bar.detail && (
+                  <span className={`ml-2 text-xs font-bold ${bar.detail.className ?? ""}`}>
+                    {bar.detail.text}
+                  </span>
+                )}
+              </span>
               <span className="text-muted-foreground">{bar.percent.toFixed(0)}%</span>
               <span className="min-w-28 text-right font-bold">{formatCurrency(bar.total, "IDR")}</span>
             </span>

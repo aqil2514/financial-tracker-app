@@ -1,6 +1,12 @@
 import { CHART_COLORS } from "@/lib/kantong-palette";
 
-export type BarItem = { key: string; label: string; total: number };
+export type BarItem = {
+  key: string;
+  label: string;
+  total: number;
+  /** Keterangan kecil di samping label, mis. untung/rugi. */
+  detail?: { text: string; className?: string };
+};
 
 export type Bar = BarItem & { percent: number; width: number; color: string };
 

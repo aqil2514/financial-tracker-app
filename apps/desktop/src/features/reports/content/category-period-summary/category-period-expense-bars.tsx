@@ -2,7 +2,7 @@
 
 import { QueryState } from "@/components/query-state";
 import { useCategories } from "@/hooks/resources";
-import { BarList } from "../bar-list";
+import { BarList } from "@/components/bar-list";
 import { sumExpenseByCategory } from "./sum-expense-by-category";
 import { useCategoryPeriodTransactions } from "./use-category-period-transactions";
 
