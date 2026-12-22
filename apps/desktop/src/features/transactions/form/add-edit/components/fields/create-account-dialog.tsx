@@ -8,7 +8,7 @@ export function CreateAccountDialog() {
 
   return (
     <Dialog open={createAccountOpen} onOpenChange={setCreateAccountOpen}>
-      <DialogContent>
+      <DialogContent className="sm:max-w-2xl!">
         <DialogHeader>
           <DialogTitle>Tambah Akun Baru</DialogTitle>
         </DialogHeader>

@@ -2,11 +2,12 @@ import { useMemo } from "react";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { QueryState } from "@/components/query-state";
-import { CardContent } from "@/components/ui/card";
 import { formatCurrency } from "@/lib/format-currency";
 import { AccountWithBalance } from "../../../calculate-balance";
+import { groupColor } from "../../summary/group-color";
+import { useAccountGroupBalances } from "../../summary/use-account-group-balances";
 import { useAccountsList } from "../context";
-import { AccountCard } from "./account-card";
+import { AccountRow } from "./account-row";
 
 // Dipakai sebagai group_id akun yang group_id-nya null — group_id asli
 // selalu UUID (lihat migrations/0027), jadi string ini tidak pernah
@@ -23,15 +24,16 @@ interface AccountGroupSection {
 export function AccountListContent() {
   const { error, isLoading } = useAccountsList();
   return (
-    <CardContent>
+    <>
       <QueryState isLoading={isLoading} error={error} />
       <AccountGroupedList />
-    </CardContent>
+    </>
   );
 }
 
 function AccountGroupedList() {
   const { accounts } = useAccountsList();
+  const { data: groupBalances } = useAccountGroupBalances();
 
   const groups = useMemo<AccountGroupSection[]>(() => {
     if (!accounts) return [];
@@ -60,7 +62,7 @@ function AccountGroupedList() {
 
   if (accounts && accounts.length === 0) {
     return (
-      <p className="text-muted-foreground text-sm">
+      <p className="text-muted-foreground bg-card rounded-3xl p-5 text-sm">
         Belum ada akun. Tambahkan lewat tombol di atas.
       </p>
     );
@@ -79,33 +81,33 @@ function AccountGroupedList() {
       key={groupsKey}
       multiple
       defaultValue={groups.map((group) => group.key)}
-      className="gap-4"
+      className="gap-3"
     >
       {groups.map((group) => (
         <AccordionItem
           key={group.key}
           value={group.key}
-          className="not-last:border-b-0 rounded-lg border bg-muted/30 px-4"
+          className="bg-card ring-border/70 overflow-hidden rounded-3xl px-4 ring-1 not-last:border-b-0"
         >
-          <AccordionTrigger className="py-3 text-base font-semibold hover:no-underline">
-            <span className="flex flex-1 flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pr-2">
-              <span>
-                {group.name}
-                <span className="text-muted-foreground ml-2 text-sm font-normal">
-                  {group.accounts.length} akun
-                </span>
+          <AccordionTrigger className="items-center py-3 text-base font-bold hover:no-underline">
+            <span className="flex flex-1 items-center gap-2.5 pr-2">
+              <span
+                className="size-3 shrink-0 rounded"
+                style={{ backgroundColor: groupColor(groupBalances, group.name) }}
+              />
+              <span>{group.name}</span>
+              <span className="text-muted-foreground flex-1 text-sm font-normal whitespace-nowrap">
+                {group.accounts.length} akun
               </span>
-              <span className="text-sm font-normal">
-                {formatCurrency(group.totalBalance, "IDR")}
-              </span>
+              <span className="tabular-nums">{formatCurrency(group.totalBalance, "IDR")}</span>
             </span>
           </AccordionTrigger>
-          <AccordionContent>
-            <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <AccordionContent className="pb-1">
+            <ul className="divide-border/70 border-border/70 divide-y border-t">
               {group.accounts.map((account) => (
-                <AccountCard account={account} key={account.id} />
+                <AccountRow account={account} key={account.id} />
               ))}
-            </div>
+            </ul>
           </AccordionContent>
         </AccordionItem>
       ))}

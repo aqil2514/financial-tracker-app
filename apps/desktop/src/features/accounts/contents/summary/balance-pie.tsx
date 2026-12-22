@@ -21,11 +21,15 @@ export function BalancePie({
   isLoading,
   error,
   emptyMessage,
+  compact = false,
 }: {
   data: BalanceRow[] | undefined;
   isLoading: boolean;
   error: Error | null;
   emptyMessage: string;
+  /** Diagram lebih kecil dan legenda tanpa nominal, untuk kolom sempit.
+   * Nominalnya tetap ada di tooltip. */
+  compact?: boolean;
 }) {
   const chartData = useMemo(() => {
     if (!data) return undefined;
@@ -49,7 +53,7 @@ export function BalancePie({
 
       {chartData && chartData.length > 0 && (
         <>
-          <div className="h-64">
+          <div className={compact ? "h-48" : "h-64"}>
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
@@ -69,26 +73,34 @@ export function BalancePie({
             </ResponsiveContainer>
           </div>
 
-          <ul className="divide-y">
-            {chartData.map((row) => (
-              <li
-                key={row.name}
-                className="flex items-center justify-between gap-3 py-2 text-sm"
-              >
-                <div className="flex items-center gap-2">
-                  <span
-                    className="rounded-full px-2 py-0.5 text-xs font-medium text-white"
-                    style={{ backgroundColor: row.color }}
-                  >
-                    {row.percent.toFixed(0)}%
+          <ul className={compact ? "space-y-2" : "divide-y"}>
+            {chartData.map((row) =>
+              compact ? (
+                <li key={row.name} className="flex items-center gap-2 text-sm">
+                  <span className="size-2.5 shrink-0 rounded-sm" style={{ backgroundColor: row.color }} />
+                  <span className="min-w-0 flex-1 truncate">{row.name}</span>
+                  <span className="font-bold tabular-nums">{row.percent.toFixed(0)}%</span>
+                </li>
+              ) : (
+                <li
+                  key={row.name}
+                  className="flex items-center justify-between gap-3 py-2 text-sm"
+                >
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="rounded-full px-2 py-0.5 text-xs font-medium text-white"
+                      style={{ backgroundColor: row.color }}
+                    >
+                      {row.percent.toFixed(0)}%
+                    </span>
+                    <span>{row.name}</span>
+                  </div>
+                  <span className="text-muted-foreground">
+                    {formatCurrency(row.balance, "IDR")}
                   </span>
-                  <span>{row.name}</span>
-                </div>
-                <span className="text-muted-foreground">
-                  {formatCurrency(row.balance, "IDR")}
-                </span>
-              </li>
-            ))}
+                </li>
+              )
+            )}
           </ul>
         </>
       )}

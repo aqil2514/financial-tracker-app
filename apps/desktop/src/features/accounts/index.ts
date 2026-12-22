@@ -1,6 +1,6 @@
 export { AccountsHeader } from "./header";
 export { AccountsContent } from "./contents";
-export { AccountsSummarySection } from "./contents/summary";
+export { AccountsDialogProvider, AccountsDialogs } from "./contents/detail/dialog";
 export { useAccounts, accountsQueryKey, type AccountWithBalance } from "@/hooks/resources/use-accounts";
 export {
   AccountForm,
