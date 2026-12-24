@@ -83,18 +83,28 @@ describe("transaksi", () => {
     accountId: "acc-1",
   };
 
-  it("tidak menyimpan apa pun kalau akun belum ada di cloud", async () => {
+  it("menolak 422 kalau akun belum ada di cloud", async () => {
     const response = await send("POST", "/transactions", transaction);
 
-    expect(response.ok).toBe(false);
+    expect(response.status).toBe(422);
+    expect(await response.json()).toEqual({ error: expect.stringContaining("Akun belum ditemukan") });
     expect(db.prepare("SELECT COUNT(*) AS total FROM transactions").get()).toMatchObject({ total: 0 });
   });
 
-  // Bug yang sudah ada: POST /transactions belum memakai findMissingParent,
-  // jadi FK yang gagal keluar sebagai 500. `it.fails` akan merah begitu bug ini
-  // diperbaiki; saat itu ganti jadi `it` biasa.
-  it.fails("seharusnya menolak 422 (bukan 500) kalau akun belum ada", async () => {
-    expect((await send("POST", "/transactions", transaction)).status).toBe(422);
+  it("menolak 422 kalau akun tujuan transfer atau akun pada PATCH belum ada", async () => {
+    await send("POST", "/accounts", { id: "acc-1", name: "Dompet", accountType: "cash", initialBalance: 0 });
+
+    const transfer = { ...transaction, type: "transfer", transferAccountId: "acc-2" };
+    expect((await send("POST", "/transactions", transfer)).status).toBe(422);
+
+    expect((await send("POST", "/transactions", transaction)).status).toBe(201);
+    const patch = await send("PATCH", "/transactions/trx-1", {
+      ...transaction,
+      accountId: "acc-2",
+      updatedAt: "2099-01-01 00:00:00", // pasti lebih baru, supaya tidak diabaikan LWW
+    });
+    expect(patch.status).toBe(422);
+    expect(db.prepare("SELECT account_id FROM transactions").get()).toMatchObject({ account_id: "acc-1" });
   });
 
   it("tersimpan dan muncul di /sync setelah akunnya ada", async () => {

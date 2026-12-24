@@ -42,6 +42,7 @@ import {
   getTransactionThirdPartyFundId,
 } from "../third-party-funds/service";
 import { resolveContactId } from "../contacts/service";
+import { findMissingParent } from "../../shared/parent-check";
 import { detachAttachmentsForDeletedTransaction } from "../attachments/service";
 import { nowText, resolveIncomingUpdatedAt, decideLww } from "../../shared/lww";
 import { cleanupStaleDomainOnAccountChange } from "./cleanup-stale-domain";
@@ -134,6 +135,19 @@ async function validateResolvedContactExists(
   };
 }
 
+// Akun yang belum sampai di D1 membuat FK gagal (500) -- tolak 422 lebih dulu,
+// sama seperti modul lain (lihat shared/parent-check.ts). Kategori & kontak punya precheck sendiri.
+async function validateAccountsExist(
+  env: Env,
+  payload: Pick<PushTransactionPayload, "accountId" | "transferAccountId">
+): Promise<{ status: "ok" } | { status: "rejected"; reason: string }> {
+  const reason = await findMissingParent(env, [
+    { table: "accounts", id: payload.accountId, label: "Akun" },
+    { table: "accounts", id: payload.transferAccountId, label: "Akun tujuan" },
+  ]);
+  return reason ? { status: "rejected", reason } : { status: "ok" };
+}
+
 // UPSERT dgn LWW (lihat shared/lww.ts). `id` sudah ada di D1 -> delegasi
 // ke updateTransactionRow (logic sama persis dgn jalur PATCH, krn
 // semantiknya memang sama: "tulis baris ini kalau lebih baru dari yg
@@ -173,6 +187,9 @@ async function createTransactionRow(
   updatedAt: string,
   syncSource: SyncSource
 ): Promise<InsertTransactionResult> {
+  const accountsPrecheck = await validateAccountsExist(env, payload);
+  if (accountsPrecheck.status === "rejected") return accountsPrecheck;
+
   // Pertanyaan #4 audit-kepatuhan-konsep-tipe-akun.md: kombinasi tipe
   // akun di luar cash/debt (misal cash->investment) HARUS ditolak SEBELUM
   // insert, bukan ketahuan belakangan di applyDebtTransaction (sama
@@ -511,6 +528,9 @@ async function updateTransactionRow(
     .bind(id)
     .first<ExistingTransactionRow>();
   if (!existing) return { status: "not_found" };
+
+  const accountsPrecheck = await validateAccountsExist(env, payload);
+  if (accountsPrecheck.status === "rejected") return accountsPrecheck;
 
   // Pertanyaan #4 audit-kepatuhan-konsep-tipe-akun.md -- sama alasannya
   // dgn createTransactionRow: cegah UPDATE tersimpan dgn kombinasi tipe
