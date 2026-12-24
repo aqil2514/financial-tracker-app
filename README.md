@@ -38,7 +38,7 @@ npm run dev:landing     # situs, di http://localhost:3000
 
 Aplikasi Android memakai modul native sehingga tidak bisa dijalankan di Expo Go. Lihat [README mobile](apps/mobile/README.md).
 
-Test aplikasi desktop: `npm run test:desktop`.
+Test: `npm run test:desktop`, `npm run test:mobile`, `npm run test:worker` (butuh Node 22.13 ke atas), dan `npm run test:mcp`.
 
 ## Sinkronisasi dan asisten AI (opsional)
 

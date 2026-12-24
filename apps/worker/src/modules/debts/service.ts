@@ -215,7 +215,7 @@ export async function getAccountType(env: Env, accountId: string): Promise<strin
 // punya baris `debt_accounts` sama sekali (migrasi lama belum sempat
 // backfill, atau akun dibuat lewat caller yang belum kirim field
 // `direction` -- lihat accounts/service.ts upsertAccount).
-async function getDebtAccountDirection(
+export async function getDebtAccountDirection(
   env: Env,
   accountId: string
 ): Promise<"receivable" | "payable" | null> {

@@ -1,4 +1,4 @@
-import { forwardRef, useImperativeHandle } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useWatch, type UseFormReturn } from "react-hook-form";
@@ -98,6 +98,14 @@ function TransactionFormFields({
   const accountId = useWatch({ control: form.control, name: "account_id" });
   const transferAccountId = useWatch({ control: form.control, name: "transfer_account_id" });
   const contactId = useWatch({ control: form.control, name: "contact_id" });
+
+  // Kategori milik tipe lama tidak boleh ikut tersimpan.
+  const previousType = useRef(type);
+  useEffect(() => {
+    if (previousType.current === type) return;
+    previousType.current = type;
+    form.setValue("category_id", null);
+  }, [form, type]);
 
   const {
     involvesDebtAccount,
