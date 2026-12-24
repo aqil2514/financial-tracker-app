@@ -20,8 +20,8 @@ export function TrendCard() {
         <>
           <MonthlyBarChart rows={data} />
           <View className="flex-row items-center justify-center gap-4">
-            <Legend color="#22B88F" label="Pemasukan" />
-            <Legend color="#FF7A59" label="Pengeluaran" />
+            <Legend color="#22B88F" label="Masuk" />
+            <Legend color="#FF7A59" label="Keluar" />
           </View>
         </>
       )}

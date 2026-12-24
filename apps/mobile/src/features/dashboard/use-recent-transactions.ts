@@ -4,7 +4,7 @@ import { toListItem, type TransactionRow } from "@/features/transactions/content
 import type { TransactionListItem } from "@/features/transactions/types";
 import { useReportQuery } from "@/features/reports/shared/use-report-query";
 
-const RECENT_LIMIT = 5;
+const RECENT_LIMIT = 7;
 const EMPTY: TransactionListItem[] = [];
 
 export function useRecentTransactions() {

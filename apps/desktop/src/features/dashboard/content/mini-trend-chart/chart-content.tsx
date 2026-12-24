@@ -18,7 +18,7 @@ export function ChartContent() {
 
   if (!data) return null;
 
-  if (data.length === 0) {
+  if (data.every((row) => row.income === 0 && row.expense === 0)) {
     return <p className="text-muted-foreground text-sm">Belum ada data.</p>;
   }
 

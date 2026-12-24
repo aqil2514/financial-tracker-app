@@ -6,41 +6,35 @@ import { ACCOUNT_TYPE_OPTIONS, type AccountType } from "@/lib/account-types";
 import { formatCurrency } from "@/lib/format-currency";
 import { formatCompactNotation } from "@/lib/format";
 import { CHART_COLORS } from "@/lib/kantong-palette";
-import { useAccountBalances } from "@/features/reports";
 import { useBalancesByAccountType } from "@/features/reports/content/account-type/use-balances-by-account-type";
+import { summarizeBalance } from "./summarize-balance";
 
 // Warna per tipe akun dibuat tetap, supaya tidak bertukar saat urutan nilainya berubah.
-const TYPE_COLORS: Record<AccountType, string> = {
+const TYPE_COLORS: Record<Exclude<AccountType, "third_party">, string> = {
   cash: CHART_COLORS[0],
   investment: CHART_COLORS[2],
   forex: CHART_COLORS[1],
   debt: CHART_COLORS[4],
-  third_party: CHART_COLORS[3],
 };
 
 // Nama pendek untuk legenda; tipe lain memakai label standarnya.
 const SHORT_LABELS: Partial<Record<AccountType, string>> = {
   debt: "Piutang",
-  third_party: "Titipan",
 };
 
 export function TotalBalanceCard() {
-  const { data, isLoading, error } = useAccountBalances();
-  const { data: byType } = useBalancesByAccountType();
+  const { data, isLoading, error } = useBalancesByAccountType();
 
-  // Angka utama tetap sama dengan kartu "Total Saldo" lama.
-  const total = data?.reduce((sum, row) => sum + row.balance, 0) ?? 0;
-  const parts = (byType ?? [])
-    .filter((row) => row.total > 0)
-    .map((row) => ({
-      key: row.account_type,
-      label:
-        SHORT_LABELS[row.account_type] ??
-        ACCOUNT_TYPE_OPTIONS.find((option) => option.value === row.account_type)?.label ??
-        row.account_type,
-      value: row.total,
-      color: TYPE_COLORS[row.account_type],
-    }));
+  const { total, parts: ownParts } = summarizeBalance(data ?? []);
+  const parts = ownParts.map((row) => ({
+    key: row.account_type,
+    label:
+      SHORT_LABELS[row.account_type] ??
+      ACCOUNT_TYPE_OPTIONS.find((option) => option.value === row.account_type)?.label ??
+      row.account_type,
+    value: row.total,
+    color: TYPE_COLORS[row.account_type],
+  }));
 
   return (
     <Card className="rounded-3xl">
