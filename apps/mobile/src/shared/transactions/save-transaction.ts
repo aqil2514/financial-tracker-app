@@ -10,9 +10,17 @@ import { cleanupStaleDebtOnAccountChange } from "@/shared/debts/cleanup-stale-de
 import { getTransactionDebtStatus } from "@/shared/debts/transaction-debt-status";
 import { applyInvestmentTransactionEdit } from "@/shared/investments/apply-investment-transaction-edit";
 import { getTransactionInvestmentSale } from "@/shared/investments/investment-sale";
-import { getTransactionForex } from "@/shared/forex";
+import { assertForexChange, findForexRecord, getForexKind, writeForexRecord } from "@/shared/forex";
 import { getTransactionThirdPartyFund } from "@/shared/third-party-funds";
 import { assertTransactionRules, TransactionRuleError } from "./assert-transaction-rules";
+
+// Nominal transaksi valas selalu unit × kurs, tanpa kategori.
+async function prepareForex(db: SQLiteDatabase, values: TransactionFormOutput) {
+  const kind = await getForexKind(db, values);
+  if (!kind) return { kind, values };
+  const amount = (values.unit ?? 0) * (values.rate ?? 0);
+  return { kind, values: { ...values, amount, category_id: null } };
+}
 
 // Field yang hanya milik satu tipe dibuang, supaya sisa isian tipe sebelumnya tidak ikut tersimpan.
 function normalize(values: TransactionFormOutput): TransactionFormOutput {
@@ -29,7 +37,8 @@ async function isDebtAccount(db: SQLiteDatabase, accountId: string) {
 }
 
 export async function createTransaction(db: SQLiteDatabase, input: TransactionFormOutput): Promise<string> {
-  const values = normalize(input);
+  const { kind: forexKind, values } = await prepareForex(db, normalize(input));
+  if (forexKind) await assertForexChange(db, null, forexKind, values);
   await assertTransactionRules(db, values);
   const transactionId = generateId();
 
@@ -69,6 +78,8 @@ export async function createTransaction(db: SQLiteDatabase, input: TransactionFo
     } else if (await isDebtAccount(db, values.account_id)) {
       await applyDirectDebtTransaction({ ...debtInput, type: values.type });
     }
+
+    if (forexKind) await writeForexRecord(db, transactionId, null, forexKind, values);
   });
 
   return transactionId;
@@ -89,7 +100,10 @@ export async function updateTransaction(
   input: TransactionFormOutput,
   originalContactId: string | null
 ): Promise<void> {
-  const values = normalize(input);
+  // Membuka leg selisih kurs sebuah penjualan valas = mengubah penjualannya (transaksi utama).
+  const previousForex = await findForexRecord(db, id);
+  if (previousForex) id = previousForex.transactionId;
+  const { kind: forexKind, values } = await prepareForex(db, normalize(input));
   const original = await db.getFirstAsync<StoredTransaction>("SELECT * FROM transactions WHERE id = ?", [id]);
   if (!original) return;
 
@@ -99,18 +113,13 @@ export async function updateTransaction(
       "Transaksi ini bagian dari penjualan investasi. Hapus transaksinya (penjualan ikut terhapus), lalu catat ulang dari layar Investasi."
     );
   }
-  // Beli/jual valas menyimpan unit, kurs, dan average cost sendiri.
-  if ((await getTransactionForex(db, id)).role !== "none") {
-    throw new TransactionRuleError(
-      "Transaksi ini bagian dari riwayat Valas. Hapus transaksinya (riwayat ikut terhapus), lalu catat ulang dari layar Valas."
-    );
-  }
   // third_party_funds menyimpan akun, kontak, arah, dan nominal sendiri.
   if ((await getTransactionThirdPartyFund(db, id)).role === "fund") {
     throw new TransactionRuleError(
       "Transaksi ini bagian dari riwayat Dana Pihak Ketiga. Ubah nominal/tanggal/catatannya dari layar Dana Pihak Ketiga, atau hapus lalu catat ulang."
     );
   }
+  if (forexKind || previousForex) await assertForexChange(db, previousForex, forexKind, values);
   await assertTransactionRules(db, values);
 
   const dangerousFieldsChanged =
@@ -179,5 +188,7 @@ export async function updateTransaction(
     } else if (await isDebtAccount(db, values.account_id)) {
       await applyDirectDebtTransactionEdit({ ...debtInput, type: values.type });
     }
+
+    if (forexKind || previousForex) await writeForexRecord(db, id, previousForex, forexKind, values);
   });
 }

@@ -27,6 +27,9 @@ export const transactionSchema = z
     contact_id: z.string().nullable(),
     settle_debt_ids: z.array(z.string()),
     label_names: z.array(z.string()),
+    // Hanya untuk beli/jual valas: jumlah unit dan kurs per unit.
+    unit: z.coerce.number().nullable().optional(),
+    rate: z.coerce.number().nullable().optional(),
   })
   .superRefine((values, ctx) => {
     if (values.type === "transfer") {

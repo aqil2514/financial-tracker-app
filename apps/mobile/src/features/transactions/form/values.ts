@@ -14,5 +14,7 @@ export function emptyTransactionValues(): TransactionFormValues {
     contact_id: null,
     settle_debt_ids: [],
     label_names: [],
+    unit: null,
+    rate: null,
   };
 }

@@ -2,7 +2,7 @@ import type { SQLiteDatabase } from "expo-sqlite";
 import { detachDebtForDeletedTransaction } from "@/shared/debts/detach-debt-for-deleted-transaction";
 import { detachInvestmentPurchaseForDeletedTransaction } from "@/shared/investments/detach-investment-purchase-for-deleted-transaction";
 import { detachInvestmentSaleForDeletedTransaction } from "@/shared/investments/investment-sale";
-import { detachForexForDeletedTransaction } from "@/shared/forex";
+import { detachForexForDeletedTransaction, recalculateForexSales } from "@/shared/forex";
 import { detachThirdPartyFundsForDeletedTransaction } from "@/shared/third-party-funds";
 
 // Hapus transaksi beserta catatan turunannya dalam satu transaksi SQLite. Hasilnya dipakai layar untuk memberi tahu
@@ -17,6 +17,7 @@ export async function deleteTransaction(db: SQLiteDatabase, id: string) {
     deletedPurchaseIds: [],
     deletedSaleIds: [],
     deletedPairedTransactionIds: [],
+    affectedAccountIds: [],
   } as Awaited<ReturnType<typeof detachForexForDeletedTransaction>>;
 
   await db.withTransactionAsync(async () => {
@@ -26,6 +27,8 @@ export async function deleteTransaction(db: SQLiteDatabase, id: string) {
     fundResult = await detachThirdPartyFundsForDeletedTransaction(db, id);
     forexResult = await detachForexForDeletedTransaction(db, id);
     await db.runAsync("DELETE FROM transactions WHERE id = ?", [id]);
+    // Penjualan yang tersisa dihitung ulang supaya saldo cocok dengan unit.
+    for (const accountId of forexResult.affectedAccountIds) await recalculateForexSales(db, accountId);
   });
 
   return { result, investmentResult, saleResult, fundResult, forexResult };

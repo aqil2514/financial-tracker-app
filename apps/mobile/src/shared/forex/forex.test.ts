@@ -7,7 +7,6 @@ import {
   ForexPurchaseDeleteBlockedError,
   getForexAverageCostPerUnit,
   getForexRemainingUnit,
-  getTransactionForex,
   InsufficientForexUnitsError,
   recordForexPurchase,
   sellForex,
@@ -202,24 +201,7 @@ describe("detachForexForDeletedTransaction", () => {
   it("transaksi biasa tanpa riwayat valas: tidak ada yang terhapus", async () => {
     await db.runAsync("INSERT INTO transactions (id, note, type, amount, date, account_id) VALUES ('t', 'x', 'expense', 1, ?, 'cash')", [DATE]);
     const info = await detachForexForDeletedTransaction(db, "t");
-    expect(info).toEqual({ deletedPurchaseIds: [], deletedSaleIds: [], deletedPairedTransactionIds: [] });
-  });
-});
-
-describe("getTransactionForex", () => {
-  it("mengenali pembelian, kedua leg penjualan, dan transaksi biasa", async () => {
-    const purchase = await buy(10, 16000);
-    const sale = await sell(5, 17000);
-    await db.runAsync("INSERT INTO transactions (id, note, type, amount, date, account_id) VALUES ('biasa', 'x', 'expense', 1, ?, 'cash')", [DATE]);
-    expect(await getTransactionForex(db, purchase.transactionId)).toEqual({ role: "purchase" });
-    expect(await getTransactionForex(db, sale.transactionId)).toEqual({ role: "sale" });
-    expect(await getTransactionForex(db, sale.adjustmentTransactionId as string)).toEqual({ role: "sale" });
-    expect(await getTransactionForex(db, "biasa")).toEqual({ role: "none" });
-  });
-
-  it("transaksi yang menyentuh akun valas tanpa riwayat tetap ditandai", async () => {
-    await db.runAsync("INSERT INTO transactions (id, note, type, amount, date, account_id) VALUES ('liar', 'x', 'income', 1, ?, 'fx')", [DATE]);
-    expect(await getTransactionForex(db, "liar")).toEqual({ role: "forex-account" });
+    expect(info).toEqual({ deletedPurchaseIds: [], deletedSaleIds: [], deletedPairedTransactionIds: [], affectedAccountIds: [] });
   });
 });
 

@@ -32,9 +32,6 @@ export async function assertTransactionRules(db: SQLiteDatabase, values: Values)
     if (type === "third_party") {
       throw new TransactionRuleError("Dana titipan dicatat dari layar Dana Pihak Ketiga supaya pemiliknya tercatat");
     }
-    if (type === "forex") {
-      throw new TransactionRuleError("Beli dan jual valas dicatat dari layar Valas");
-    }
   }
 
   let categoryType: "income" | "expense" | null = null;
