@@ -6,27 +6,25 @@ import {
   useBalancesByAccountType,
   type AccountTypeBalanceRow,
 } from "@/features/reports/account-type/use-balances-by-account-type";
+import { summarizeBalance } from "./summarize-balance";
 
 // Warna per tipe akun dibuat tetap (sama dengan desktop), supaya tidak bertukar saat urutan nilainya berubah.
-const TYPE_COLORS: Record<AccountTypeBalanceRow["account_type"], string> = {
+const TYPE_COLORS: Record<Exclude<AccountTypeBalanceRow["account_type"], "third_party">, string> = {
   cash: "#7C5CFF",
   investment: "#3FA9F5",
   forex: "#FF7A59",
   debt: "#FFBE2E",
-  third_party: "#22B88F",
 };
 
 // Nama pendek untuk legenda; tipe lain memakai label standarnya.
 const SHORT_LABELS: Partial<Record<AccountTypeBalanceRow["account_type"], string>> = {
   debt: "Piutang",
-  third_party: "Titipan",
 };
 
-// Total semua akun aktif beserta porsinya per tipe akun, sama dengan desktop.
+// Total akun aktif milik sendiri (tanpa titipan) beserta porsinya per tipe akun, sama dengan desktop.
 export function TotalBalance() {
   const { data, isLoading } = useBalancesByAccountType();
-  const total = data.reduce((sum, row) => sum + row.total, 0);
-  const parts = data.filter((row) => row.total > 0);
+  const { total, parts } = summarizeBalance(data);
 
   return (
     <View className="gap-3 rounded-3xl bg-white p-4">
