@@ -43,6 +43,7 @@ import {
 } from "../third-party-funds/service";
 import { resolveContactId } from "../contacts/service";
 import { findMissingParent } from "../../shared/parent-check";
+import { validateDirectRules } from "./validate-direct-rules";
 import { detachAttachmentsForDeletedTransaction } from "../attachments/service";
 import { nowText, resolveIncomingUpdatedAt, decideLww } from "../../shared/lww";
 import { cleanupStaleDomainOnAccountChange } from "./cleanup-stale-domain";
@@ -189,6 +190,11 @@ async function createTransactionRow(
 ): Promise<InsertTransactionResult> {
   const accountsPrecheck = await validateAccountsExist(env, payload);
   if (accountsPrecheck.status === "rejected") return accountsPrecheck;
+
+  if (syncSource !== "pc") {
+    const reason = await validateDirectRules(env, payload, { isNew: true });
+    if (reason) return { status: "rejected", reason };
+  }
 
   // Pertanyaan #4 audit-kepatuhan-konsep-tipe-akun.md: kombinasi tipe
   // akun di luar cash/debt (misal cash->investment) HARUS ditolak SEBELUM
@@ -531,6 +537,11 @@ async function updateTransactionRow(
 
   const accountsPrecheck = await validateAccountsExist(env, payload);
   if (accountsPrecheck.status === "rejected") return accountsPrecheck;
+
+  if (syncSource !== "pc") {
+    const reason = await validateDirectRules(env, payload, { isNew: false });
+    if (reason) return { status: "rejected", reason };
+  }
 
   // Pertanyaan #4 audit-kepatuhan-konsep-tipe-akun.md -- sama alasannya
   // dgn createTransactionRow: cegah UPDATE tersimpan dgn kombinasi tipe

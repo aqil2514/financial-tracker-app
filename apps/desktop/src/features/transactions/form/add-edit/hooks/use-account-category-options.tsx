@@ -26,12 +26,12 @@ export function useAccountCategoryOptions({
 }: UseAccountCategoryOptionsParams) {
   const accountOptions =
     accounts
-      ?.filter(
-        (account) =>
-          account.is_active ||
-          String(account.id) === accountId ||
-          String(account.id) === transferAccountId
-      )
+      ?.filter((account) => {
+        const selected = String(account.id) === accountId || String(account.id) === transferAccountId;
+        // Titipan dan valas punya halaman sendiri (mencatat pemilik / unit); yang sudah terpilih tetap tampil.
+        const hasOwnPage = account.account_type === "third_party" || account.account_type === "forex";
+        return selected || (account.is_active && !hasOwnPage);
+      })
       .map((account) => ({
         value: String(account.id),
         label: account.group_name

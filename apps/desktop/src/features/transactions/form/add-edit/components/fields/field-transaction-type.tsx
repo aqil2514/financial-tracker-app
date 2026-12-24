@@ -24,7 +24,11 @@ export function FieldTransactionType() {
               type="button"
               aria-pressed={field.value === option.value}
               disabled={debtFieldsLocked}
-              onClick={() => field.onChange(option.value)}
+              onClick={() => {
+                // Kategori milik tipe lama tidak boleh ikut tersimpan.
+                if (field.value !== option.value) form.setValue("category_id", null);
+                field.onChange(option.value);
+              }}
               className={cn(
                 "h-10 flex-1 rounded-xl text-sm font-bold transition-colors disabled:opacity-50",
                 field.value === option.value ? option.activeClass : "text-muted-foreground hover:bg-card"

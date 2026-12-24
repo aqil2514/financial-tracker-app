@@ -2,16 +2,16 @@ import { useRef, useState } from "react";
 import { Alert } from "react-native";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import { generateId, useDatabase } from "@/lib/database";
+import { useDatabase } from "@/lib/database";
 import { TransactionForm, type TransactionFormRef } from "@/features/transactions/form/transaction-form";
 import { emptyTransactionValues } from "@/features/transactions/form/values";
 import type { TransactionFormOutput, TransactionFormValues } from "@/features/transactions/form/schema";
-import { applyEntityLabels } from "@/features/labels/entity-labels";
 import { PendingAttachmentUploader } from "@/shared/attachments/pending-attachment-uploader";
 import { saveAttachmentToTransaction } from "@/shared/attachments/save-pending-attachment";
 import type { PendingAttachment } from "@/shared/attachments/pending-attachment";
-import { applyDebtTransaction } from "@/shared/debts/apply-debt-transaction";
-import { applyDirectDebtTransaction } from "@/shared/debts/apply-direct-debt-transaction";
+import { DebtAccountDirectionMissingError } from "@/shared/debts/create-debt";
+import { TransactionRuleError } from "@/shared/transactions/assert-transaction-rules";
+import { createTransaction } from "@/shared/transactions/save-transaction";
 
 // Draft "Bayar" dari row di halaman Utang Piutang (app/debts/list.tsx)
 // — tombol per-row push ke sini dengan query params alih-alih dialog
@@ -64,63 +64,19 @@ export default function NewTransactionPage() {
 
     setIsPending(true);
     try {
-      const transactionId = generateId();
-      await db.runAsync(
-        `INSERT INTO transactions
-          (id, note, description, type, amount, date, category_id, account_id, transfer_account_id, contact_id)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [
-          transactionId,
-          values.note,
-          values.description,
-          values.type,
-          values.amount,
-          values.date,
-          values.category_id,
-          values.account_id,
-          values.transfer_account_id,
-          values.contact_id,
-        ]
-      );
-
-      await applyEntityLabels(db, "transaction", transactionId, values.label_names);
-
-      if (values.type === "transfer") {
-        await applyDebtTransaction({
-          db,
-          transactionId,
-          type: values.type,
-          accountId: values.account_id,
-          transferAccountId: values.transfer_account_id,
-          contactId: values.contact_id,
-          amount: values.amount,
-          date: values.date,
-          settleDebtIds: values.settle_debt_ids,
-        });
-      } else {
-        const sourceAccount = await db.getFirstAsync<{ account_type: "cash" | "debt" }>(
-          "SELECT account_type FROM accounts WHERE id = ?",
-          [values.account_id]
-        );
-        if (sourceAccount?.account_type === "debt") {
-          await applyDirectDebtTransaction({
-            db,
-            transactionId,
-            type: values.type,
-            accountId: values.account_id,
-            contactId: values.contact_id,
-            amount: values.amount,
-            date: values.date,
-            settleDebtIds: values.settle_debt_ids,
-          });
-        }
-      }
+      const transactionId = await createTransaction(db, values);
 
       for (const pending of pendingAttachments) {
         await saveAttachmentToTransaction(db, transactionId, pending.input);
       }
 
       router.back();
+    } catch (error) {
+      if (error instanceof TransactionRuleError || error instanceof DebtAccountDirectionMissingError) {
+        Alert.alert("Tidak bisa disimpan", error.message);
+        return;
+      }
+      throw error;
     } finally {
       setIsPending(false);
     }
