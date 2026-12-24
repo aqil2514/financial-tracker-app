@@ -284,6 +284,31 @@ describe("ubah dan hapus pembelian", () => {
     expect(balance("kas")).toBe(5_000_000);
   });
 
+  it("ganti catatan saja: unit, harga, dan status tetap", async () => {
+    await ok(await send("POST", "/transactions", settledBuy()));
+
+    await ok(await send("PATCH", "/transactions/beli", trx({ note: "ganti", updatedAt: LATER })));
+
+    expect(purchases()).toMatchObject([{ unit: 100, price_per_unit: 10_000, status: "settled" }]);
+  });
+
+  it("ganti catatan saja pada pembelian yang sebagian sudah terjual tidak ditolak", async () => {
+    await ok(await send("POST", "/transactions", settledBuy()));
+    await ok(await send("POST", "/transactions", sell()));
+
+    await ok(await send("PATCH", "/transactions/beli", trx({ note: "ganti", updatedAt: LATER })));
+
+    expect(purchases()).toMatchObject([{ unit: 100, status: "settled" }]);
+  });
+
+  it("pembelian langsung tanpa catatan diberi catatan bawaan", async () => {
+    const body = { id: "p1", accountId: "saham", amount: 0, unit: 10, pricePerUnit: 500, date: DATE };
+
+    await ok(await send("POST", "/investments/purchases/direct", body));
+
+    expect(rows("SELECT note FROM transactions")).toEqual([{ note: "Pembelian investasi langsung" }]);
+  });
+
   it("ubah pembelian langsung tetap menyimpan unit dan harganya", async () => {
     const body = { id: "p1", accountId: "saham", amount: 5_000, unit: 10, pricePerUnit: 500, date: DATE, note: "uji" };
     const { transactionId } = await ok(await send("POST", "/investments/purchases/direct", body));
@@ -316,6 +341,34 @@ describe("write-off", () => {
     expect(sales()).toMatchObject([{ price_per_unit: 0, realized_pl: -300_000, status: "settled" }]);
     expect(balance("saham")).toBe(700_000);
     expect(balance("kas")).toBe(4_000_000);
+  });
+
+  it("tanpa catatan diberi catatan bawaan dan tidak dihitung sebagai arus kas", async () => {
+    await ok(await send("POST", "/investments/write-off", writeOff({ note: undefined })));
+
+    expect(rows("SELECT note, is_cash_neutral FROM transactions WHERE type = 'expense'")).toEqual([
+      { note: "Write-off unit investasi", is_cash_neutral: 1 },
+    ]);
+  });
+
+  it("hapus transaksinya mengembalikan unit dan saldo", async () => {
+    const { transactionId } = await ok(await send("POST", "/investments/write-off", writeOff()));
+
+    await ok(await send("DELETE", `/transactions/${transactionId}`));
+
+    expect(sales()).toHaveLength(0);
+    expect(balance("saham")).toBe(1_000_000);
+    await ok(await send("POST", "/transactions", sell({ unit: 100 })));
+  });
+
+  it("dipindah ke akun kas: jadi pengeluaran biasa, unit kembali", async () => {
+    const { transactionId } = await ok(await send("POST", "/investments/write-off", writeOff()));
+
+    const patch = { type: "expense", amount: 5_000, note: "salah akun", date: DATE, accountId: "kas", updatedAt: LATER };
+    await ok(await send("PATCH", `/transactions/${transactionId}`, patch));
+
+    expect(sales()).toHaveLength(0);
+    expect(transactions()[1]).toMatchObject({ amount: 5_000, account_id: "kas" });
   });
 
   it.each<[string, Record<string, unknown>, RegExp]>([
@@ -358,6 +411,7 @@ describe("koreksi saldo investasi", () => {
 
     expect(transactions()[1]).toMatchObject({ type: "income", amount: 110_000, account_id: "saham" });
     expect(purchases()[1]).toMatchObject({ unit: 10, price_per_unit: 11_000, status: "settled" });
+    expect(rows("SELECT is_cash_neutral FROM transactions WHERE type = 'income'")).toEqual([{ is_cash_neutral: 1 }]);
   });
 
   it("unit lebih sedikit: penjualan tanpa kas dengan P/L dari harga manual", async () => {
@@ -366,6 +420,7 @@ describe("koreksi saldo investasi", () => {
     expect(transactions()[1]).toMatchObject({ type: "expense", amount: 90_000, account_id: "saham" });
     expect(sales()).toMatchObject([{ unit: 10, realized_pl: -10_000, adjustment_transaction_id: null }]);
     expect(balance("kas")).toBe(4_000_000);
+    expect(rows("SELECT is_cash_neutral FROM transactions WHERE type = 'expense'")).toEqual([{ is_cash_neutral: 1 }]);
   });
 
   it("unit sama: tidak ada yang ditulis", async () => {
