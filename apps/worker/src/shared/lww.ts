@@ -14,6 +14,14 @@ export function nowText(): string {
   return new Date().toISOString().slice(0, 19).replace("T", " ");
 }
 
+// Untuk kolom `date` (bukan `updated_at`): waktu lokal WIB "YYYY-MM-DDTHH:mm",
+// sama dengan yang ditulis desktop/mobile/MCP. Worker berjalan di UTC dan tidak
+// tahu zona waktu user, jadi offset +7 ditetapkan di sini (lihat dateField di
+// mcp-server).
+export function nowDateWib(): string {
+  return new Date(Date.now() + 7 * 60 * 60 * 1000).toISOString().slice(0, 16);
+}
+
 // Caller (PC/MCP) KIRIM `updatedAt` opsional -- kalau tidak dikirim
 // (client lama/belum update), Worker pakai now() sendiri (SELALU
 // dianggap "paling baru", backward compatible dgn perilaku sebelum LWW

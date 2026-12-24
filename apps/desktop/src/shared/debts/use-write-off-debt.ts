@@ -6,6 +6,10 @@ import { useDbMutation } from "@/hooks/use-db-mutation";
 import { QUERY_DEPENDENCIES } from "@/lib/query-dependencies";
 import type { DebtListRow } from "./use-debts-list";
 
+/** Waktu lokal dengan format kolom `date` (`YYYY-MM-DDTHH:mm`), sama seperti
+ * form lain -- `datetime('now')` SQLite bernilai UTC. */
+const LOCAL_NOW_SQL = "strftime('%Y-%m-%dT%H:%M', 'now', 'localtime')";
+
 /**
  * Tandai piutang/utang `status='written_off'` — kasus "dihapuskan" yang
  * BUKAN pelunasan penuh (mis. diikhlaskan), lihat "Status 'lunas'" di
@@ -41,7 +45,7 @@ export function useWriteOffDebt() {
 
       await db.execute(
         `INSERT INTO transactions (id, type, amount, category_id, account_id, transfer_account_id, note, description, date, contact_id, is_cash_neutral)
-         VALUES ($1, $2, $3, NULL, $4, NULL, $5, NULL, datetime('now'), $6, 1)`,
+         VALUES ($1, $2, $3, NULL, $4, NULL, $5, NULL, ${LOCAL_NOW_SQL}, $6, 1)`,
         [
           transactionId,
           transactionType,
@@ -54,7 +58,7 @@ export function useWriteOffDebt() {
 
       await db.execute(
         `INSERT INTO debt_payments (id, debt_id, amount, account_id, transaction_id, date)
-         VALUES ($1, $2, $3, $4, $5, datetime('now'))`,
+         VALUES ($1, $2, $3, $4, $5, ${LOCAL_NOW_SQL})`,
         [newId(), debt.id, debt.remaining, debt.account_id, transactionId]
       );
 

@@ -20,9 +20,15 @@ import { z } from "zod";
 export const thirdPartyTransferSchema = z.object({
   kind: z.enum(["move_location", "move_ownership", "both"]),
   source_account_id: z.string().min(1, "Akun asal wajib dipilih"),
-  source_contact_name: z.string().min(1, "Nama kontak asal wajib diisi").nullable(),
+  source_contact_name: z
+    .string()
+    .nullable()
+    .refine((value) => Boolean(value?.trim()), "Nama kontak asal wajib diisi"),
   destination_account_id: z.string().min(1, "Akun tujuan wajib dipilih"),
-  destination_contact_name: z.string().min(1, "Nama kontak tujuan wajib diisi").nullable(),
+  destination_contact_name: z
+    .string()
+    .nullable()
+    .refine((value) => Boolean(value?.trim()), "Nama kontak tujuan wajib diisi"),
   amount: z.coerce.number().positive("Nominal harus lebih dari 0"),
   date: z.string().min(1, "Tanggal wajib diisi"),
   note: z.string().min(1, "Catatan wajib diisi"),

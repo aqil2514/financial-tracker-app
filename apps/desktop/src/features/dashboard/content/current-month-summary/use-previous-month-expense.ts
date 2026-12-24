@@ -20,8 +20,8 @@ export function usePreviousMonthExpense() {
          WHERE type = 'expense'
            AND is_cash_neutral = 0
            AND accounts.account_type != 'third_party'
-           AND strftime('%Y-%m', date) = strftime('%Y-%m', 'now', 'start of month', '-1 month')
-           AND strftime('%d', date) <= strftime('%d', 'now')`
+           AND strftime('%Y-%m', date) = strftime('%Y-%m', 'now', 'localtime', 'start of month', '-1 month')
+           AND strftime('%d', date) <= strftime('%d', 'now', 'localtime')`
       );
       return rows[0]?.total ?? 0;
     },

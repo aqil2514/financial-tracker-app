@@ -6,7 +6,10 @@ export const newDebtSchema = z
      * 'payable' = saya berutang (kas masuk dari akun debt). Menentukan
      * arah transfer yang dibuat di baliknya — lihat use-create-debt.ts. */
     debt_type: z.enum(["receivable", "payable"]),
-    contact_name: z.string().min(1, "Nama kontak wajib diisi").nullable(),
+    contact_name: z
+      .string()
+      .nullable()
+      .refine((value) => Boolean(value?.trim()), "Nama kontak wajib diisi"),
     amount: z.coerce.number().positive("Nominal harus lebih dari 0"),
     cash_account_id: z.string().nullable(),
     debt_account_id: z.string().nullable(),

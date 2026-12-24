@@ -23,7 +23,7 @@ export function useMonthlySummary(months: number) {
          WHERE type IN ('income', 'expense')
            AND is_cash_neutral = 0
            AND accounts.account_type != 'third_party'
-           AND date >= strftime('%Y-%m', 'now', '-' || $1 || ' months') || '-01'
+           AND date >= strftime('%Y-%m', 'now', 'localtime', '-' || $1 || ' months') || '-01'
          GROUP BY month, type
          ORDER BY month ASC`,
         [months]
