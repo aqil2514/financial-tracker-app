@@ -9,6 +9,7 @@ import {
   resolveDebtTransactionOutcome,
   validateDebtSettlementAmount,
   validateDebtSelfSettlement,
+  getAccountType,
   validateAccountPairSupported,
   detachDebtForDeletedTransaction,
   DebtEditBlockedError,
@@ -689,7 +690,10 @@ async function updateTransactionRow(
   // dihitung ulang dari averageCost x unit SAAT INI -- unit sendiri
   // dipakai apa adanya dari baris lama (form transaksi utama desktop
   // tidak pernah mengirim unit utk kasus ini, field itu tersembunyi).
-  const writeOffSale = await getTransactionWriteOff(env, id);
+  // Kalau transaksinya dipindah keluar dari akun investasi, ia bukan write-off lagi: barisnya dilepas oleh
+  // cleanupStaleDomainOnAccountChange dan nominalnya kembali dari kiriman.
+  const staysWriteOff = payload.type !== "transfer" && (await getAccountType(env, payload.accountId)) === "investment";
+  const writeOffSale = staysWriteOff ? await getTransactionWriteOff(env, id) : null;
   const resolvedWriteOffAmount =
     writeOffSale != null ? (await getAverageCostPerUnit(env, payload.accountId)) * writeOffSale.unit : null;
 

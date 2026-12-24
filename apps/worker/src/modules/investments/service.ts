@@ -254,8 +254,8 @@ export async function validateInvestmentPurchaseEdit(
   const existing = await getTransactionInvestmentPurchaseRow(env, transactionId);
   if (existing == null || existing.status !== "settled") return { status: "ok" };
 
-  const unitAfterEdit = type === "transfer" ? unit : (unit ?? existing.unit);
-  const statusAfterEdit = type === "transfer" ? (status ?? "pending") : "settled";
+  const unitAfterEdit = unit ?? existing.unit;
+  const statusAfterEdit = type === "transfer" ? (status ?? existing.status) : "settled";
   const unitContributionAfterEdit = statusAfterEdit === "settled" ? (unitAfterEdit ?? 0) : 0;
   const remainingUnitExcludingThis = (await getRemainingUnit(env, existing.account_id)) - (existing.unit ?? 0);
   const remainingUnitAfterEdit = remainingUnitExcludingThis + unitContributionAfterEdit;
@@ -321,7 +321,13 @@ export async function applyInvestmentTransactionEdit(
     .bind(now, existing.id)
     .run();
 
-  const result = await applyInvestmentTransaction(env, input);
+  // Unit/harga/status yang tidak dikirim (mis. MCP cuma mengganti catatan) diambil dari baris lama.
+  const result = await applyInvestmentTransaction(env, {
+    ...input,
+    unit: input.unit ?? existing.unit,
+    pricePerUnit: input.pricePerUnit ?? existing.price_per_unit,
+    status: input.status ?? existing.status,
+  });
   return {
     investmentPurchaseIds: result.investmentPurchaseIds,
     deletedInvestmentPurchaseIds: [existing.id, ...result.deletedInvestmentPurchaseIds],
@@ -701,7 +707,13 @@ export async function detachInvestmentSaleForDeletedTransaction(
   env: Env,
   transactionId: string
 ): Promise<DeletedTransactionInvestmentSaleInfo> {
-  const existing = await getTransactionInvestmentSale(env, transactionId);
+  // Sengaja tanpa filter price_per_unit (beda dari getTransactionInvestmentSale): write-off (harga 0) juga
+  // harus ikut terlepas, kalau tidak unitnya tetap terpotong setelah transaksinya dihapus.
+  const existing = await env.DB.prepare(
+    "SELECT id FROM investment_sales WHERE transaction_id = ?1 AND deleted_at IS NULL"
+  )
+    .bind(transactionId)
+    .first<{ id: string }>();
   if (existing == null) return { role: "none" };
 
   const adjustmentTransactionId = await deleteInvestmentSaleAndAdjustment(env, existing.id);
@@ -1038,7 +1050,7 @@ export async function createDirectInvestmentPurchase(
         created_at, updated_at, sync_source)
      VALUES (?1, 'income', ?2, NULL, ?3, NULL, ?4, ?5, NULL, ?6, ?6, ?7)`
   )
-    .bind(transactionId, payload.amount, payload.accountId, payload.note ?? null, payload.date, now, syncSource)
+    .bind(transactionId, payload.amount, payload.accountId, payload.note?.trim() || "Pembelian investasi langsung", payload.date, now, syncSource)
     .run();
 
   await env.DB.prepare(
@@ -1106,10 +1118,10 @@ export async function writeOffInvestment(
   await env.DB.prepare(
     `INSERT INTO transactions
        (id, type, amount, category_id, account_id, transfer_account_id, note, date, description,
-        created_at, updated_at, sync_source)
-     VALUES (?1, 'expense', ?2, NULL, ?3, NULL, ?4, ?5, NULL, ?6, ?6, ?7)`
+        created_at, updated_at, sync_source, is_cash_neutral)
+     VALUES (?1, 'expense', ?2, NULL, ?3, NULL, ?4, ?5, NULL, ?6, ?6, ?7, 1)`
   )
-    .bind(transactionId, amount, payload.accountId, payload.note ?? null, payload.date, now, syncSource)
+    .bind(transactionId, amount, payload.accountId, payload.note?.trim() || "Write-off unit investasi", payload.date, now, syncSource)
     .run();
 
   await env.DB.prepare(
@@ -1269,8 +1281,8 @@ export async function correctInvestmentBalance(
     await env.DB.prepare(
       `INSERT INTO transactions
          (id, type, amount, category_id, account_id, transfer_account_id, note, date, description,
-          created_at, updated_at, sync_source)
-       VALUES (?1, 'income', ?2, NULL, ?3, NULL, ?4, ?5, NULL, ?6, ?6, ?7)`
+          created_at, updated_at, sync_source, is_cash_neutral)
+       VALUES (?1, 'income', ?2, NULL, ?3, NULL, ?4, ?5, NULL, ?6, ?6, ?7, 1)`
     )
       .bind(transactionId, amount, accountId, payload.note, payload.date, now, syncSource)
       .run();
@@ -1310,8 +1322,8 @@ export async function correctInvestmentBalance(
   await env.DB.prepare(
     `INSERT INTO transactions
        (id, type, amount, category_id, account_id, transfer_account_id, note, date, description,
-        created_at, updated_at, sync_source)
-     VALUES (?1, 'expense', ?2, NULL, ?3, NULL, ?4, ?5, NULL, ?6, ?6, ?7)`
+        created_at, updated_at, sync_source, is_cash_neutral)
+     VALUES (?1, 'expense', ?2, NULL, ?3, NULL, ?4, ?5, NULL, ?6, ?6, ?7, 1)`
   )
     .bind(transactionId, amount, accountId, payload.note, payload.date, now, syncSource)
     .run();
