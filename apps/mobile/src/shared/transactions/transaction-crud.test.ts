@@ -4,6 +4,8 @@ import { createSqliteTestDb } from "@/lib/database/testing/sqlite-test-db";
 import type { TransactionFormOutput } from "@/features/transactions/form/schema";
 import { createTransaction, updateTransaction } from "./save-transaction";
 import { deleteTransaction } from "./delete-transaction";
+import { recordInvestmentPurchase } from "@/shared/investments/record-investment-purchase";
+import { recordInvestmentSale } from "@/shared/investments/investment-sale";
 
 // Simpan, ubah, hapus dari form transaksi umum di atas SQLite asli dengan semua migrasi.
 let db: SQLiteDatabase;
@@ -99,5 +101,74 @@ describe("aturan saat simpan dan ubah", () => {
 
     await expect(updateTransaction(db, id, values({ amount: 0 }), null)).rejects.toThrow(/Nominal/);
     expect(await rows("SELECT amount FROM transactions")).toEqual([{ amount: 1000 }]);
+  });
+});
+
+// Akun investasi tidak bisa dipilih di form umum; transaksinya lahir di layar Investasi tapi diubah/dihapus dari sini.
+describe("transaksi investasi", () => {
+  beforeEach(async () => {
+    await db.execAsync(`
+      INSERT INTO accounts (id, name, account_type, initial_balance) VALUES ('saham', 'Saham', 'investment', 0);
+      INSERT INTO investment_accounts (account_id, unit_label) VALUES ('saham', 'lembar');
+    `);
+  });
+
+  const buy = () =>
+    recordInvestmentPurchase({
+      db,
+      investmentAccountId: "saham",
+      cashAccountId: "kas",
+      amount: 1000,
+      unit: 10,
+      pricePerUnit: 100,
+      date: "2026-12-24T12:00",
+      note: "beli",
+      status: "settled",
+    });
+
+  const sale = () =>
+    recordInvestmentSale({
+      db,
+      investmentAccountId: "saham",
+      cashAccountId: "kas",
+      unit: 4,
+      pricePerUnit: 150,
+      date: "2026-12-24T12:00",
+      status: "settled",
+    });
+
+  const edit = values({ type: "transfer", transfer_account_id: "saham", date: "2026-12-25T09:00", note: "revisi" });
+
+  it("ubah transaksi beli: tanggal ikut, unit dan status tetap; hapus membuang pembeliannya", async () => {
+    const id = await buy();
+
+    await updateTransaction(db, id, edit, null);
+    expect(await rows("SELECT date, unit, status FROM investment_purchases")).toEqual([
+      { date: "2026-12-25T09:00", unit: 10, status: "settled" },
+    ]);
+
+    await deleteTransaction(db, id);
+    expect(await rows("SELECT id FROM investment_purchases")).toHaveLength(0);
+  });
+
+  it("hapus pembelian yang unitnya sudah terjual ditolak, tidak ada yang berubah", async () => {
+    const id = await buy();
+    await sale();
+
+    await expect(deleteTransaction(db, id)).rejects.toThrow(/sudah terjual/);
+    expect(await rows("SELECT id FROM investment_purchases")).toHaveLength(1);
+    expect(await rows("SELECT id FROM transactions WHERE id = '" + id + "'")).toHaveLength(1);
+  });
+
+  it("transaksi penjualan tidak bisa diubah, tapi menghapusnya membuang kedua leg", async () => {
+    await buy();
+    await sale();
+    const [{ transaction_id }] = await rows<{ transaction_id: string }>("SELECT transaction_id FROM investment_sales");
+
+    await expect(updateTransaction(db, transaction_id, values(), null)).rejects.toThrow(/penjualan investasi/);
+
+    await deleteTransaction(db, transaction_id);
+    expect(await rows("SELECT id FROM investment_sales")).toHaveLength(0);
+    expect(await rows("SELECT id FROM transactions")).toHaveLength(1);
   });
 });
