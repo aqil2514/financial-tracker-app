@@ -28,8 +28,8 @@ export function useAccountCategoryOptions({
     accounts
       ?.filter((account) => {
         const selected = String(account.id) === accountId || String(account.id) === transferAccountId;
-        // Titipan dan valas punya halaman sendiri (mencatat pemilik / unit); yang sudah terpilih tetap tampil.
-        const hasOwnPage = account.account_type === "third_party" || account.account_type === "forex";
+        // Titipan punya halaman sendiri (mencatat pemiliknya); yang sudah terpilih tetap tampil.
+        const hasOwnPage = account.account_type === "third_party";
         return selected || (account.is_active && !hasOwnPage);
       })
       .map((account) => ({

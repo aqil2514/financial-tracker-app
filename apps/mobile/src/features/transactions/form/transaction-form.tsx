@@ -16,6 +16,7 @@ import { FormFieldAccount } from "./fields/form-field-account";
 import { FormFieldContact } from "./fields/form-field-contact";
 import { FieldDebtAction } from "./fields/field-debt-action";
 import { useTransactionDebtFields } from "./use-transaction-debt-fields";
+import { useTransactionForexFields } from "./use-transaction-forex-fields";
 import { LabelsField } from "@/features/labels/field/labels-field";
 
 const TYPE_OPTIONS = [
@@ -116,6 +117,15 @@ function TransactionFormFields({
     validateDebtFields,
   } = useTransactionDebtFields({ type, accountId, transferAccountId, contactId, transactionId });
 
+  // Nominal valas tidak diketik: selalu unit × kurs.
+  const { forexKind, currency } = useTransactionForexFields({ type, accountId, transferAccountId });
+  const unit = useWatch({ control: form.control, name: "unit" });
+  const rate = useWatch({ control: form.control, name: "rate" });
+  useEffect(() => {
+    if (!forexKind) return;
+    form.setValue("amount", Number(unit ?? 0) * Number(rate ?? 0));
+  }, [form, forexKind, unit, rate]);
+
   useImperativeHandle(formRef, () => ({ validateDebtFields }), [validateDebtFields]);
 
   return (
@@ -136,12 +146,12 @@ function TransactionFormFields({
       <FormFieldNumber
         form={form}
         name="amount"
-        label="Jumlah"
+        label={forexKind ? "Jumlah (otomatis dari unit × kurs)" : "Jumlah"}
         placeholder="0"
         prefix="Rp"
         grouped
         useCalculator
-        disabled={debtFieldsLocked}
+        disabled={debtFieldsLocked || forexKind !== null}
       />
 
       <FormFieldAccount
@@ -160,6 +170,26 @@ function TransactionFormFields({
         />
       ) : (
         <FormFieldCategory control={form.control} type={type as "income" | "expense"} />
+      )}
+
+      {forexKind && (
+        <>
+          <FormFieldNumber form={form} name="unit" label={`Jumlah ${currency}`} placeholder="Mis. 50" grouped decimal />
+          <FormFieldNumber
+            form={form}
+            name="rate"
+            label={`Kurs per ${currency}`}
+            placeholder="Mis. 16.250"
+            prefix="Rp"
+            grouped
+            decimal
+          />
+          <Text className="text-xs text-neutral-500">
+            {forexKind === "sale"
+              ? "Modal rata-rata keluar dari akun valas, selisih kursnya dicatat di akun kas."
+              : "Modal akun valas bertambah sebesar jumlah di atas."}
+          </Text>
+        </>
       )}
 
       {involvesDebtAccount && (

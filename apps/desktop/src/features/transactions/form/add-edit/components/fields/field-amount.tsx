@@ -18,9 +18,9 @@ const tone = {
 
 /** Nominal dibuat besar di tengah, warnanya mengikuti tipe transaksi. */
 export function FieldAmount() {
-  const { form, type, debtFieldsLocked, needsInvestmentSellFields, needsInvestmentWriteOffFields } =
+  const { form, type, debtFieldsLocked, needsInvestmentSellFields, needsInvestmentWriteOffFields, forexKind } =
     useTransactionFormFields();
-  const amountIsAutoComputed = needsInvestmentSellFields || needsInvestmentWriteOffFields;
+  const amountIsAutoComputed = needsInvestmentSellFields || needsInvestmentWriteOffFields || forexKind != null;
   const disabled = debtFieldsLocked || amountIsAutoComputed;
   const [calculatorOpen, setCalculatorOpen] = useState(false);
 
@@ -34,7 +34,11 @@ export function FieldAmount() {
         return (
           <div className={cn("flex flex-col items-center gap-1 rounded-3xl p-4", tone[type].box)}>
             <Label htmlFor="amount" className="text-muted-foreground">
-              {amountIsAutoComputed ? "Nominal (otomatis dari unit × average cost)" : "Nominal"}
+              {forexKind
+                ? "Nominal (otomatis dari unit × kurs)"
+                : amountIsAutoComputed
+                  ? "Nominal (otomatis dari unit × average cost)"
+                  : "Nominal"}
             </Label>
             <div className="flex w-full items-center gap-2">
               <span className="size-8 shrink-0" />

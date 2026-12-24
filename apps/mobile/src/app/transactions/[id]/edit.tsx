@@ -13,7 +13,7 @@ import {
   getTransactionDebtStatus,
 } from "@/shared/debts";
 import { InvestmentPurchaseEditBlockedError } from "@/shared/investments";
-import { ForexPurchaseDeleteBlockedError } from "@/shared/forex";
+import { findForexRecord, ForexPurchaseDeleteBlockedError, type ForexRecord } from "@/shared/forex";
 import { ThirdPartyFundEditBlockedError } from "@/shared/third-party-funds";
 import { TransactionRuleError } from "@/shared/transactions/assert-transaction-rules";
 import { updateTransaction } from "@/shared/transactions/save-transaction";
@@ -35,7 +35,8 @@ function toFormValues(
   row: TransactionRow,
   contactId: string | null,
   settleDebtIds: string[],
-  labelNames: string[]
+  labelNames: string[],
+  forex: ForexRecord | null
 ): TransactionFormValues {
   return {
     type: row.type,
@@ -49,6 +50,8 @@ function toFormValues(
     contact_id: contactId,
     settle_debt_ids: settleDebtIds,
     label_names: labelNames,
+    unit: forex?.unit ?? null,
+    rate: forex?.rate ?? null,
   };
 }
 
@@ -69,18 +72,23 @@ export default function EditTransactionPage() {
   const db = useDatabase();
   const formRef = useRef<TransactionFormRef>(null);
   const [defaultValues, setDefaultValues] = useState<TransactionFormValues | null>(null);
+  // Membuka leg selisih kurs sebuah penjualan valas = mengubah penjualannya (transaksi utama).
+  const [mainId, setMainId] = useState(id);
   const [originalContactId, setOriginalContactId] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
 
   useEffect(() => {
     async function load() {
+      const forex = await findForexRecord(db, id);
+      const targetId = forex?.transactionId ?? id;
       const row = await db.getFirstAsync<TransactionRow>(
         "SELECT * FROM transactions WHERE id = ?",
-        [id]
+        [targetId]
       );
       if (!row) return;
+      setMainId(targetId);
 
-      const status = await getTransactionDebtStatus(db, id);
+      const status = await getTransactionDebtStatus(db, targetId);
       let contactId: string | null = null;
       const settleDebtIds: string[] = [];
 
@@ -94,7 +102,8 @@ export default function EditTransactionPage() {
       contactId = row.contact_id ?? contactId;
 
       setOriginalContactId(contactId);
-      setDefaultValues(toFormValues(row, contactId, settleDebtIds, await loadEntityLabelNames(db, "transaction", id)));
+      const labelNames = await loadEntityLabelNames(db, "transaction", targetId);
+      setDefaultValues(toFormValues(row, contactId, settleDebtIds, labelNames, forex));
     }
     load();
   }, [db, id]);
@@ -215,9 +224,9 @@ export default function EditTransactionPage() {
               isPending={isPending}
               submitLabel="Simpan Perubahan"
               onDelete={handleDelete}
-              transactionId={id}
+              transactionId={mainId}
             />
-            <AttachmentUploader transactionId={id} />
+            <AttachmentUploader transactionId={mainId} />
           </>
         )}
       </KeyboardAwareScrollView>

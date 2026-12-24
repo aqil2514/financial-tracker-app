@@ -51,7 +51,7 @@ export async function handleDeleteTransaction(c: Context<AppContext>) {
   const id = c.req.param("id");
   if (!id) return c.json({ error: "Missing transaction id" }, 400);
 
-  const result = await deleteTransaction(c.env, id);
+  const result = await deleteTransaction(c.env, id, c.get("syncSource"));
   if (result.status === "not_found") {
     return c.json({ error: "Transaction not found" }, 404);
   }

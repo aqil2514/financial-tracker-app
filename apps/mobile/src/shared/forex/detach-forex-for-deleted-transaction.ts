@@ -16,6 +16,8 @@ export type DeletedTransactionForexInfo = {
   deletedSaleIds: string[];
   // Transaksi pasangan penjualan (leg transfer atau leg selisih kurs) yang ikut terhapus.
   deletedPairedTransactionIds: string[];
+  // Akun valas yang riwayatnya berubah: penjualannya perlu dihitung ulang (recalculateForexSales).
+  affectedAccountIds: string[];
 };
 
 // Toleransi untuk noise floating point pada unit berdesimal.
@@ -28,7 +30,8 @@ export async function detachForexForDeletedTransaction(
   db: SQLiteDatabase,
   transactionId: string
 ): Promise<DeletedTransactionForexInfo> {
-  const info: DeletedTransactionForexInfo = { deletedPurchaseIds: [], deletedSaleIds: [], deletedPairedTransactionIds: [] };
+  const info: DeletedTransactionForexInfo = { deletedPurchaseIds: [], deletedSaleIds: [], deletedPairedTransactionIds: [], affectedAccountIds: [] };
+  const affected = new Set<string>();
 
   const purchases = await db.getAllAsync<{ id: string; account_id: string; unit: number }>(
     "SELECT id, account_id, unit FROM forex_purchases WHERE transaction_id = ?",
@@ -47,16 +50,18 @@ export async function detachForexForDeletedTransaction(
   for (const purchase of purchases) {
     await db.runAsync("DELETE FROM forex_purchases WHERE id = ?", [purchase.id]);
     info.deletedPurchaseIds.push(purchase.id);
+    affected.add(purchase.account_id);
   }
 
-  const sales = await db.getAllAsync<{ id: string; transaction_id: string | null; adjustment_transaction_id: string | null }>(
-    `SELECT id, transaction_id, adjustment_transaction_id FROM forex_sales
+  const sales = await db.getAllAsync<{ id: string; account_id: string; transaction_id: string | null; adjustment_transaction_id: string | null }>(
+    `SELECT id, account_id, transaction_id, adjustment_transaction_id FROM forex_sales
      WHERE transaction_id = ? OR adjustment_transaction_id = ?`,
     [transactionId, transactionId]
   );
   for (const sale of sales) {
     await db.runAsync("DELETE FROM forex_sales WHERE id = ?", [sale.id]);
     info.deletedSaleIds.push(sale.id);
+    affected.add(sale.account_id);
     for (const otherId of [sale.transaction_id, sale.adjustment_transaction_id]) {
       if (otherId == null || otherId === transactionId) continue;
       await db.runAsync("DELETE FROM transactions WHERE id = ?", [otherId]);
@@ -64,5 +69,6 @@ export async function detachForexForDeletedTransaction(
     }
   }
 
+  info.affectedAccountIds = [...affected];
   return info;
 }
