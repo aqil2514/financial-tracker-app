@@ -11,6 +11,8 @@ import { useAccounts } from "@/features/accounts/content/use-accounts";
 // tetap warna-warni (sama dengan desktop: lib/kantong-palette.ts).
 const FALLBACK_COLORS = ["#7C5CFF", "#FF7A59", "#3FA9F5", "#22B88F", "#F0A417", "#F25C9B"];
 
+const MAX_POCKETS = 5;
+
 function pocketColor(color: string | null, index: number): string {
   if (color && ACCOUNT_COLORS[color]) return ACCOUNT_COLORS[color].hex;
   return FALLBACK_COLORS[index % FALLBACK_COLORS.length];
@@ -28,11 +30,11 @@ export function AccountPockets() {
   return (
     <View className="gap-2">
       <View className="flex-row items-baseline justify-between">
-        <Text className="text-base font-extrabold text-neutral-900">Kantong</Text>
+        <Text className="text-base font-extrabold text-neutral-900">Kantong uang</Text>
         <Link href="/accounts" asChild>
           <Pressable>
             <Text className="text-xs font-bold text-grape">
-              {pockets.length} kantong · {formatCurrency(total)}
+              Total {formatCurrency(total)} · Semua akun
             </Text>
           </Pressable>
         </Link>
@@ -43,7 +45,7 @@ export function AccountPockets() {
         <Text className="text-sm text-neutral-500">Belum ada akun kas/bank.</Text>
       ) : (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="gap-3">
-          {pockets.map((account, index) => (
+          {pockets.slice(0, MAX_POCKETS).map((account, index) => (
             <Pressable
               key={account.id}
               onPress={() => router.push({ pathname: "/accounts/[id]/edit", params: { id: account.id } })}

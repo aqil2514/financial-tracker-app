@@ -1,11 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { getDb } from "@/lib/db";
+import { buildMonthlySummaryRows, type MonthlySummaryRow } from "./monthly-summary-rows";
 
-export type MonthlySummaryRow = {
-  month: string;
-  income: number;
-  expense: number;
-};
+export type { MonthlySummaryRow };
 
 export const monthlySummaryQueryKey = ["reports", "monthly-summary"];
 
@@ -26,23 +23,10 @@ export function useMonthlySummary(months: number) {
            AND date >= strftime('%Y-%m', 'now', '-' || $1 || ' months') || '-01'
          GROUP BY month, type
          ORDER BY month ASC`,
-        [months]
+        [months - 1]
       );
 
-      const byMonth = new Map<string, MonthlySummaryRow>();
-      for (const row of rows) {
-        const entry = byMonth.get(row.month) ?? {
-          month: row.month,
-          income: 0,
-          expense: 0,
-        };
-        entry[row.type] = row.total;
-        byMonth.set(row.month, entry);
-      }
-
-      return Array.from(byMonth.values()).sort((a, b) =>
-        a.month.localeCompare(b.month)
-      );
+      return buildMonthlySummaryRows(rows, months);
     },
   });
 }

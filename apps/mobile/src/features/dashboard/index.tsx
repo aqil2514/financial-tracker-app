@@ -2,14 +2,16 @@ import { Pressable, ScrollView, View } from "react-native";
 import { Link } from "expo-router";
 import { Plus } from "lucide-react-native";
 import { AccountPockets } from "./account-pockets";
+import { ExpenseEnvelopes } from "./expense-envelopes";
 import { MonthHero } from "./month-hero";
+import { OweSummary } from "./owe-summary";
 import { RecentTransactions } from "./recent-transactions";
 import { TotalBalance } from "./total-balance";
 import { TrendCard } from "./trend-card";
 
-// Beranda tema Kantong Warna: kartu selisih bulan ini, total saldo, deretan
-// kantong (akun kas/bank), tren, transaksi terbaru, dan tombol "+" untuk
-// mencatat transaksi.
+// Beranda tema Kantong Warna, isinya sama dengan desktop: kartu selisih bulan ini, total saldo,
+// deretan kantong (akun kas/bank), ringkasan piutang/utang/titipan, amplop pengeluaran per
+// kategori, tren arus kas, transaksi terbaru, dan tombol "+" untuk mencatat transaksi.
 export function DashboardContent() {
   return (
     <View className="flex-1">
@@ -17,6 +19,8 @@ export function DashboardContent() {
         <MonthHero />
         <TotalBalance />
         <AccountPockets />
+        <OweSummary />
+        <ExpenseEnvelopes />
         <TrendCard />
         <RecentTransactions />
       </ScrollView>

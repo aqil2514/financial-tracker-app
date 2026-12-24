@@ -7,8 +7,7 @@ import { buildMonthlySummaryRows, type MonthlySummaryRow, type MonthlyTotalRow }
 
 const EMPTY: MonthlySummaryRow[] = [];
 
-// Filter sama dengan desktop (use-monthly-summary.ts). Beda: desktop mundur `months` bulan penuh
-// (jadi 7 bulan termasuk bulan ini), di sini tepat `months` bulan berakhir di bulan ini.
+// Filter sama dengan desktop (use-monthly-summary.ts): tepat `months` bulan berakhir di bulan ini.
 export function useMonthlySummary(months: number) {
   const db = useDatabase();
   const endMonth = currentMonth();

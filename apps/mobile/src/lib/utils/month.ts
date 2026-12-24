@@ -23,6 +23,11 @@ export const MONTH_NAMES_SHORT = [
   "Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des",
 ];
 
+export const MONTH_NAMES = [
+  "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+  "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+];
+
 // "2026-11-04" -> "4 Nov 2026" (tanpa zona waktu, aman untuk tanggal kalender polos).
 export function formatShortDate(dateKey: string): string {
   const [year, month, day] = dateKey.split("-").map(Number);
