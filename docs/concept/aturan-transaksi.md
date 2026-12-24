@@ -18,7 +18,10 @@ Aturan ini berlaku sama di desktop, mobile, dan worker (dipakai MCP). Fungsi `ch
 ## Dana titipan dan valas
 
 - Dana titipan selalu punya pemilik. Di desktop dan mobile dicatat dari layar Dana Pihak Ketiga, bukan form transaksi umum. Lewat MCP, transaksi biasa di akun titipan wajib menyertakan kontak, dan transfer yang melibatkan akun titipan ditolak.
-- Beli dan jual valas hanya lewat layar Valas.
+- Valas bisa dicatat, diubah, dan dihapus lewat layar Valas maupun form transaksi umum (desktop dan mobile). Di form: beli = transfer Kas → Valas, atau pemasukan ke akun Valas (tanpa kas); jual = transfer Valas → Kas. Jumlah unit dan kurs wajib diisi, nominal = unit × kurs. Kombinasi lain yang menyentuh akun valas ditolak.
+- Setelah riwayat valas diubah atau dihapus, semua penjualan akun itu dihitung ulang menurut tanggal (modal rata-rata, selisih kurs, kedua transaksinya), sehingga sisa 0 unit = saldo 0.
+- Sisa unit tidak boleh negatif: pembelian yang unitnya sudah terjual tidak bisa dihapus atau dikurangi. Sisa unit dibulatkan 8 desimal.
+- Lewat MCP: transaksi biasa tidak bisa membuat atau mengubah valas (tool valas belum ada); menghapus tetap bisa, dan worker yang menghitung ulang.
 
 ## Investasi
 

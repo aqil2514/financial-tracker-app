@@ -11,6 +11,12 @@ import type {
   SellForexPayload,
 } from "./schema";
 
+// Penjumlahan unit desimal tidak pas di biner (0,7 + 0,1 = 0,7999999999999999), sehingga "jual semua" bisa
+// ditolak. Sisa unit dibulatkan ke 8 angka di belakang koma (+ 0 mengubah -0 jadi 0).
+function roundUnit(unit: number): number {
+  return Math.round(unit * 1e8) / 1e8 + 0;
+}
+
 async function getAccountType(env: Env, accountId: string): Promise<string | null> {
   const row = await env.DB.prepare("SELECT account_type FROM accounts WHERE id = ?1 AND deleted_at IS NULL")
     .bind(accountId)
@@ -38,7 +44,7 @@ export async function getForexAverageCostPerUnit(env: Env, accountId: string): P
       .first<{ cost: number | null; unit: number | null }>(),
   ]);
 
-  const remainingUnit = (purchases?.unit ?? 0) - (sales?.unit ?? 0);
+  const remainingUnit = roundUnit((purchases?.unit ?? 0) - (sales?.unit ?? 0));
   if (!(remainingUnit > 0)) return 0;
   return ((purchases?.cost ?? 0) - (sales?.cost ?? 0)) / remainingUnit;
 }
@@ -52,7 +58,7 @@ export async function getForexRemainingUnit(env: Env, accountId: string): Promis
       .bind(accountId)
       .first<{ unit: number | null }>(),
   ]);
-  return (purchases?.unit ?? 0) - (sales?.unit ?? 0);
+  return roundUnit((purchases?.unit ?? 0) - (sales?.unit ?? 0));
 }
 
 export type PushResult = { status: "ok"; id: string } | { status: "stale" } | { status: "rejected"; reason: string };
@@ -466,8 +472,16 @@ export async function sellForex(env: Env, payload: SellForexPayload, syncSource:
 // Dipanggil dari deleteTransaction (tanpa guard syncSource, soft-delete turunan murni). Riwayat beli/jual
 // valas tidak bermakna tanpa transaksi asalnya. Dua transaksi sebuah penjualan saling bergantung: menghapus
 // salah satunya menghapus pasangannya juga (pola sama desktop detachForexForDeletedTransaction).
-export async function detachForexForDeletedTransaction(env: Env, transactionId: string): Promise<void> {
+// Mengembalikan akun valas yang riwayatnya berubah (untuk recalculateForexSales).
+export async function detachForexForDeletedTransaction(env: Env, transactionId: string): Promise<string[]> {
   const now = nowText();
+  const { results: touched } = await env.DB.prepare(
+    `SELECT account_id FROM forex_purchases WHERE transaction_id = ?1 AND deleted_at IS NULL
+     UNION SELECT account_id FROM forex_sales
+       WHERE (transaction_id = ?1 OR adjustment_transaction_id = ?1) AND deleted_at IS NULL`
+  )
+    .bind(transactionId)
+    .all<{ account_id: string }>();
 
   await env.DB.prepare(
     "UPDATE forex_purchases SET deleted_at = ?1, updated_at = ?1 WHERE transaction_id = ?2 AND deleted_at IS NULL"
@@ -493,4 +507,19 @@ export async function detachForexForDeletedTransaction(env: Env, transactionId: 
         .run();
     }
   }
+
+  return touched.map((row) => row.account_id);
+}
+
+// Apakah transaksi ini bagian dari riwayat beli/jual valas.
+export async function hasForexRecord(env: Env, transactionId: string): Promise<boolean> {
+  const row = await env.DB.prepare(
+    `SELECT 1 FROM forex_purchases WHERE transaction_id = ?1 AND deleted_at IS NULL
+     UNION ALL SELECT 1 FROM forex_sales
+       WHERE (transaction_id = ?1 OR adjustment_transaction_id = ?1) AND deleted_at IS NULL
+     LIMIT 1`
+  )
+    .bind(transactionId)
+    .first();
+  return row !== null;
 }

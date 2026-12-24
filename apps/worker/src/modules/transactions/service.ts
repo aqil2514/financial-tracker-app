@@ -31,9 +31,11 @@ import {
 } from "../investments/service";
 import {
   detachForexForDeletedTransaction,
+  hasForexRecord,
   validateForexPurchaseDeletable,
   validateForexTransactionAllowed,
 } from "../forex/service";
+import { recalculateForexSales } from "../forex/recalculate";
 import {
   applyDirectThirdPartyTransaction,
   applyDirectThirdPartyTransactionEdit,
@@ -560,6 +562,21 @@ async function updateTransactionRow(
   });
   if (forexPrecheck.status === "rejected") return forexPrecheck;
 
+  // Riwayat valas (unit, kurs) tidak bisa disesuaikan lewat jalur ini; aplikasi punya jalur tulisnya sendiri.
+  if (
+    syncSource !== "pc" &&
+    (payload.type !== existing.type ||
+      payload.amount !== existing.amount ||
+      (payload.accountId ?? null) !== existing.account_id ||
+      (payload.transferAccountId ?? null) !== existing.transfer_account_id) &&
+    (await hasForexRecord(env, id))
+  ) {
+    return {
+      status: "rejected",
+      reason: "Transaksi ini bagian dari riwayat Valas. Ubah dari aplikasi, atau hapus lalu catat ulang.",
+    };
+  }
+
   const categoryPrecheck = await validateCategoryExists(env, payload.categoryId, payload.type);
   if (categoryPrecheck.status === "rejected") return categoryPrecheck;
 
@@ -855,7 +872,11 @@ export type DeleteTransactionResult =
 // TUNGGAL per role, tidak ada payload pilihan dari client -- lihat
 // detachDebtForDeletedTransaction (debts/service.ts) utk detail
 // lengkap tiap kasus & keputusan desain 2026-10-03.
-export async function deleteTransaction(env: Env, id: string): Promise<DeleteTransactionResult> {
+export async function deleteTransaction(
+  env: Env,
+  id: string,
+  syncSource: SyncSource
+): Promise<DeleteTransactionResult> {
   const existing = await env.DB.prepare("SELECT id FROM transactions WHERE id = ?1 AND deleted_at IS NULL")
     .bind(id)
     .first<{ id: string }>();
@@ -891,12 +912,18 @@ export async function deleteTransaction(env: Env, id: string): Promise<DeleteTra
   // diwiring Tahap 2 tapi detach ini tetap aman no-op kalau tidak ada).
   await detachThirdPartyFundsForDeletedTransaction(env, id);
   // Valas: soft-delete riwayat beli/jual (dan transaksi pasangan penjualan), tanpa guard syncSource.
-  await detachForexForDeletedTransaction(env, id);
+  const forexAccountIds = await detachForexForDeletedTransaction(env, id);
 
   const now = nowText();
   await env.DB.prepare("UPDATE transactions SET deleted_at = ?1, updated_at = ?1 WHERE id = ?2")
     .bind(now, id)
     .run();
+
+  // Penjualan valas yang tersisa dihitung ulang. PC/HP mengirim hasil hitungannya sendiri; menghitung di sini
+  // juga bisa membuat leg selisih kurs dobel.
+  if (syncSource !== "pc") {
+    for (const accountId of forexAccountIds) await recalculateForexSales(env, accountId, syncSource);
+  }
 
   return { status: "ok", debtInfo };
 }
