@@ -5,6 +5,8 @@ import { detachInvestmentPurchaseForDeletedTransaction } from "@/shared/investme
 import { detachInvestmentSaleForDeletedTransaction } from "@/shared/investments/apply-sell-investment-transaction";
 import { assertForexPurchaseDeletable } from "@/shared/forex/assert-forex-purchase-deletable";
 import { detachForexForDeletedTransaction } from "@/shared/forex/detach-forex-for-deleted-transaction";
+import { recalculateForexSales } from "@/shared/forex/recalculate-forex-sales";
+import { pushForexChanges } from "@/shared/forex/forex-changes";
 import { detachThirdPartyFundsForDeletedTransaction } from "@/shared/third-party-funds";
 
 // Hapus transaksi beserta catatan turunannya (utang/piutang, investasi, valas, titipan).
@@ -65,6 +67,10 @@ export async function deleteTransaction(id: string): Promise<DeletedTransactionD
     void pushDeleteOnWrite("third_party_funds", fundId, {});
   }
   await db.execute("DELETE FROM transactions WHERE id = $1", [id]);
+  // Penjualan yang tersisa dihitung ulang supaya saldo cocok dengan unit.
+  for (const accountId of forexInfo.affectedAccountIds) {
+    await pushForexChanges(await recalculateForexSales(db, accountId));
+  }
 
   return debtInfo;
 }

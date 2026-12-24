@@ -8,6 +8,7 @@ import { useContacts } from "@/shared/contacts/use-contacts";
 import { useAccountCategoryOptions } from "./use-account-category-options";
 import { useTransactionDebtFields } from "./use-transaction-debt-fields";
 import { useTransactionInvestmentFields } from "./use-transaction-investment-fields";
+import { useTransactionForexFields } from "./use-transaction-forex-fields";
 import type { TransactionFormOutput, TransactionFormValues } from "../schema";
 
 type UseTransactionFormParams = {
@@ -74,6 +75,13 @@ export function useTransactionForm({
     destinationAccountType: destinationAccount?.account_type,
   });
 
+  const { forexKind, validateForexFields } = useTransactionForexFields({
+    type,
+    sourceAccountType: sourceAccount?.account_type,
+    destinationAccountType: destinationAccount?.account_type,
+  });
+  const forexAccountId = sourceAccount?.account_type === "forex" ? accountId : transferAccountId;
+
   const { accountOptions, categoryOptions, renderAccountOption } = useAccountCategoryOptions({
     accounts,
     categories,
@@ -98,6 +106,11 @@ export function useTransactionForm({
   }
 
   function handleSubmit(values: TransactionFormOutput) {
+    const forexError = validateForexFields(values);
+    if (forexError) {
+      form.setError(forexError.field, { message: forexError.message });
+      return;
+    }
     const error = validateAllFields(values);
     if (error) {
       form.setError(errorFieldFor(values), { message: error });
@@ -120,6 +133,8 @@ export function useTransactionForm({
     needsInvestmentSellFields,
     needsInvestmentDirectBuyFields,
     needsInvestmentWriteOffFields,
+    forexKind,
+    forexAccountId,
     accountOptions,
     categoryOptions,
     renderAccountOption,

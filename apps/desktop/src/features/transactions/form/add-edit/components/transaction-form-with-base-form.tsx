@@ -18,6 +18,7 @@ import { FieldAmount } from "./fields/field-amount";
 import { FieldContactName } from "./fields/field-contact-name";
 import { FieldDebtAction } from "./fields/field-debt-action";
 import { FieldInvestment } from "./fields/field-investment";
+import { FieldForex } from "./fields/field-forex";
 import { FieldDate } from "./fields/field-date";
 import { CreateAccountDialog } from "./fields/create-account-dialog";
 import { CreateCategoryDialog } from "./fields/create-category-dialog";
@@ -80,6 +81,7 @@ export function TransactionFormWithBaseForm({
             <RequiredContact />
             <FieldDebtAction />
             <FieldInvestment />
+            <FieldForex />
             <FieldDate />
             <OptionalFields />
           </div>
