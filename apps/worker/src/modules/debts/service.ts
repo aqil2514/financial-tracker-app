@@ -3,7 +3,7 @@ import type { Env } from "../../shared/env";
 import type { SyncSource } from "../../shared/auth";
 import { classifyAccountPair, UnsupportedAccountPairError } from "./classify-account-pair";
 import { resolveContactId } from "../contacts/service";
-import { nowText, resolveIncomingUpdatedAt, decideLww } from "../../shared/lww";
+import { nowText, nowDateWib, resolveIncomingUpdatedAt, decideLww } from "../../shared/lww";
 import { findMissingParent } from "../../shared/parent-check";
 import type {
   CreateDirectDebtPayload,
@@ -914,19 +914,20 @@ export async function writeOffDebt(
   }
 
   const now = nowText();
+  const date = nowDateWib();
   const transactionId = await createDebtClosingTransaction(env, {
     debt: { ...debt, account_id: debt.account_id },
     amount: remaining,
-    date: now,
+    date,
     note: "Penutup piutang/utang dihapuskan",
     syncSource,
   });
 
   await env.DB.prepare(
     `INSERT INTO debt_payments (id, debt_id, amount, account_id, transaction_id, date, created_at, updated_at, sync_source)
-     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6, ?6, ?7)`
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7, ?8)`
   )
-    .bind(uuidv7(), debtId, remaining, debt.account_id, transactionId, now, syncSource)
+    .bind(uuidv7(), debtId, remaining, debt.account_id, transactionId, date, now, syncSource)
     .run();
 
   await env.DB.prepare("UPDATE debts SET status = 'written_off' WHERE id = ?1").bind(debtId).run();
