@@ -20,7 +20,7 @@ export function useCurrentMonthSummary() {
          WHERE type IN ('income', 'expense')
            AND is_cash_neutral = 0
            AND accounts.account_type != 'third_party'
-           AND strftime('%Y-%m', date) = strftime('%Y-%m', 'now')
+           AND strftime('%Y-%m', date) = strftime('%Y-%m', 'now', 'localtime')
          GROUP BY type`
       );
 

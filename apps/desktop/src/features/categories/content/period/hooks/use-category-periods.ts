@@ -53,11 +53,11 @@ export function useCategoryPeriods(filters: FilterConfig[] = [], sorts: SortConf
 
   if (wantsOngoing && !wantsDone) {
     extraConditions.push({
-      condition: "date('now') BETWEEN category_periods.start_date AND category_periods.end_date",
+      condition: "date('now', 'localtime') BETWEEN category_periods.start_date AND category_periods.end_date",
     });
   } else if (wantsDone && !wantsOngoing) {
     extraConditions.push({
-      condition: "date('now') NOT BETWEEN category_periods.start_date AND category_periods.end_date",
+      condition: "date('now', 'localtime') NOT BETWEEN category_periods.start_date AND category_periods.end_date",
     });
   }
 
@@ -75,7 +75,7 @@ export function useCategoryPeriods(filters: FilterConfig[] = [], sorts: SortConf
       return db.select<CategoryPeriodWithCategories[]>(
         `SELECT category_periods.*,
                 GROUP_CONCAT(categories.name, ', ') AS category_names,
-                (date('now') BETWEEN category_periods.start_date AND category_periods.end_date) AS is_ongoing
+                (date('now', 'localtime') BETWEEN category_periods.start_date AND category_periods.end_date) AS is_ongoing
          FROM category_periods
          JOIN category_period_categories
            ON category_period_categories.period_id = category_periods.id
